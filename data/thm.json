@@ -1,7 +1,7 @@
 {
   "live": true,
   "username": "ernestjraday",
-  "fetchedAt": "2026-11-29T06:10:56.330Z",
+  "fetchedAt": "2026-11-29T23:01:28.123Z",
   "stats": {
     "streak": "0 days",
     "rank": "Top 15%",
@@ -417,15 +417,6 @@
       "localImage": "assets/rooms/aithreatmodellingassessment.jpg"
     },
     {
-      "code": "careersincybersn",
-      "title": "Careers in Cyber",
-      "image": "https://cdn-images.tryhackme.com/room-icons/5de96d9ca744773ea7ef8c00-1782818141370",
-      "url": "https://tryhackme.com/room/careersincybersn",
-      "difficulty": "easy",
-      "completedAt": null,
-      "localImage": "assets/rooms/careersincybersn.jpg"
-    },
-    {
       "code": "defensivesecurityintroexp",
       "title": "Defensive Security Intro",
       "image": "https://cdn-images.tryhackme.com/room-icons/5de96d9ca744773ea7ef8c00-1784059295216",
@@ -460,6 +451,15 @@
       "difficulty": "info",
       "completedAt": null,
       "localImage": "assets/rooms/linuxfundamentalspart2vm.png"
+    },
+    {
+      "code": "careersincybersnwtz",
+      "title": "Careers in Cyber",
+      "image": "https://cdn-images.tryhackme.com/room-icons/8e875a7b45d0b70c5f7f6f8adbbf2794c0bfcd4858fa3bf4481dfffe4da7b56e.5de96d9ca744773ea7ef8c00-1782818141370",
+      "url": "https://tryhackme.com/room/careersincybersnwtz",
+      "difficulty": "easy",
+      "completedAt": null,
+      "localImage": "assets/rooms/careersincybersnwtz.jpg"
     },
     {
       "code": "linuxfundamentalspart3",
@@ -896,15 +896,6 @@
       "localImage": "assets/rooms/aithreatmodellingassessment.jpg"
     },
     {
-      "code": "careersincybersn",
-      "title": "Careers in Cyber",
-      "image": "https://cdn-images.tryhackme.com/room-icons/5de96d9ca744773ea7ef8c00-1782818141370",
-      "url": "https://tryhackme.com/room/careersincybersn",
-      "difficulty": "easy",
-      "completedAt": null,
-      "localImage": "assets/rooms/careersincybersn.jpg"
-    },
-    {
       "code": "defensivesecurityintroexp",
       "title": "Defensive Security Intro",
       "image": "https://cdn-images.tryhackme.com/room-icons/5de96d9ca744773ea7ef8c00-1784059295216",
@@ -939,6 +930,15 @@
       "difficulty": "info",
       "completedAt": null,
       "localImage": "assets/rooms/linuxfundamentalspart2vm.png"
+    },
+    {
+      "code": "careersincybersnwtz",
+      "title": "Careers in Cyber",
+      "image": "https://cdn-images.tryhackme.com/room-icons/8e875a7b45d0b70c5f7f6f8adbbf2794c0bfcd4858fa3bf4481dfffe4da7b56e.5de96d9ca744773ea7ef8c00-1782818141370",
+      "url": "https://tryhackme.com/room/careersincybersnwtz",
+      "difficulty": "easy",
+      "completedAt": null,
+      "localImage": "assets/rooms/careersincybersnwtz.jpg"
     },
     {
       "code": "linuxfundamentalspart3",
