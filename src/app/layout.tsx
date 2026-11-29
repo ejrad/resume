@@ -20,10 +20,10 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
+  const heroBg = assetPath("/aero/grass-bubbles.jpg", basePath);
   const cssVars = {
     ["--font-sans" as string]: `${nunito.style.fontFamily}, "Segoe UI", system-ui, sans-serif`,
-    ["--bg-sky" as string]: `url("${assetPath("/aero/blue-sky-with-clouds.jpg", basePath)}")`,
-    ["--bg-grass" as string]: `url("${assetPath("/aero/grass-bubbles.jpg", basePath)}")`,
+    ["--bg-grass" as string]: `url("${heroBg}")`,
     ["--bg-clear-sky" as string]: `url("${assetPath("/aero/clear-blue-sky.jpg", basePath)}")`,
     ["--bg-vista" as string]: `url("${assetPath("/aero/aero-vista.jpg", basePath)}")`,
     ["--bg-drops" as string]: `url("${assetPath("/aero/water-drops.jpg", basePath)}")`,
@@ -31,6 +31,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
 
   return (
     <html lang="en" className={`${nunito.variable} h-full`}>
+      <head>
+        <link rel="preload" as="image" href={heroBg} />
+      </head>
       <body className="min-h-full" style={cssVars}>
         {children}
       </body>
