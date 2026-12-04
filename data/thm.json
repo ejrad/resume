@@ -1,12 +1,12 @@
 {
   "live": true,
   "username": "ernestjraday",
-  "fetchedAt": "2026-12-03T18:41:21.357Z",
+  "fetchedAt": "2026-12-04T23:41:55.229Z",
   "stats": {
-    "streak": "0 days",
+    "streak": "1 days",
     "rank": "Top 15%",
     "badges": 9,
-    "completedRooms": 53,
+    "completedRooms": 55,
     "level": "[0x7]",
     "profileImage": "https://lh3.googleusercontent.com/a/ACg8ocI-Nk_KQcdfbVeuRAn838R5KVFVWVPeOvlocWiY-MJapExEcA=s200-c"
   },
@@ -487,6 +487,24 @@
       "difficulty": "medium",
       "completedAt": null,
       "localImage": "assets/rooms/exploringwazuh.jpg"
+    },
+    {
+      "code": "passwordsecurity-aoc2026-vo0cxhha12",
+      "title": "Key Under the Mat",
+      "image": "https://cdn-images.tryhackme.com/room-icons/66a0fc10eedec6c761912ac0-1795195008048",
+      "url": "https://tryhackme.com/room/passwordsecurity-aoc2026-vo0cxhha12",
+      "difficulty": "easy",
+      "completedAt": null,
+      "localImage": "assets/rooms/passwordsecurity-aoc2026-vo0cxhha12.jpg"
+    },
+    {
+      "code": "useraccounts-aoc2026-cynuneio91",
+      "title": "Who's Home?",
+      "image": "https://cdn-images.tryhackme.com/room-icons/6228f0d4ca8e57005149c3e3-1794583718136",
+      "url": "https://tryhackme.com/room/useraccounts-aoc2026-cynuneio91",
+      "difficulty": "easy",
+      "completedAt": null,
+      "localImage": "assets/rooms/useraccounts-aoc2026-cynuneio91.jpg"
     }
   ],
   "recentRooms": [
@@ -966,6 +984,24 @@
       "difficulty": "medium",
       "completedAt": null,
       "localImage": "assets/rooms/exploringwazuh.jpg"
+    },
+    {
+      "code": "passwordsecurity-aoc2026-vo0cxhha12",
+      "title": "Key Under the Mat",
+      "image": "https://cdn-images.tryhackme.com/room-icons/66a0fc10eedec6c761912ac0-1795195008048",
+      "url": "https://tryhackme.com/room/passwordsecurity-aoc2026-vo0cxhha12",
+      "difficulty": "easy",
+      "completedAt": null,
+      "localImage": "assets/rooms/passwordsecurity-aoc2026-vo0cxhha12.jpg"
+    },
+    {
+      "code": "useraccounts-aoc2026-cynuneio91",
+      "title": "Who's Home?",
+      "image": "https://cdn-images.tryhackme.com/room-icons/6228f0d4ca8e57005149c3e3-1794583718136",
+      "url": "https://tryhackme.com/room/useraccounts-aoc2026-cynuneio91",
+      "difficulty": "easy",
+      "completedAt": null,
+      "localImage": "assets/rooms/useraccounts-aoc2026-cynuneio91.jpg"
     }
   ]
 }
