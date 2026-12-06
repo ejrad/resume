@@ -4,15 +4,11 @@
     "name": "Obby but you keep getting SMALLER!",
     "allTimePeak": 92,
     "allTimePeakAt": "2026-11-26T18:00:00.000Z",
-    "weeklyPeak": 18,
-    "lastPlaying": 10,
-    "lastVisits": 47469,
-    "lastUpdated": "2026-12-06T04:14:42.261Z",
+    "weeklyPeak": 17,
+    "lastPlaying": 6,
+    "lastVisits": 48297,
+    "lastUpdated": "2026-12-06T13:51:29.853Z",
     "samples": [
-      {
-        "t": "2026-11-29T09:16:37.966Z",
-        "p": 18
-      },
       {
         "t": "2026-11-29T18:08:28.662Z",
         "p": 9
@@ -68,6 +64,10 @@
       {
         "t": "2026-12-06T04:14:42.261Z",
         "p": 10
+      },
+      {
+        "t": "2026-12-06T13:51:29.853Z",
+        "p": 6
       }
     ]
   }
