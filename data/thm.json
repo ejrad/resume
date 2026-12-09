@@ -1,12 +1,12 @@
 {
   "live": true,
   "username": "ernestjraday",
-  "fetchedAt": "2026-12-08T05:34:38.086Z",
+  "fetchedAt": "2026-12-09T02:20:21.543Z",
   "stats": {
-    "streak": "0 days",
+    "streak": "1 days",
     "rank": "Top 15%",
     "badges": 9,
-    "completedRooms": 55,
+    "completedRooms": 56,
     "level": "[0x7]",
     "profileImage": "https://lh3.googleusercontent.com/a/ACg8ocI-Nk_KQcdfbVeuRAn838R5KVFVWVPeOvlocWiY-MJapExEcA=s200-c"
   },
@@ -469,6 +469,15 @@
       "difficulty": "info",
       "completedAt": null,
       "localImage": "assets/rooms/linuxfundamentalspart3.png"
+    },
+    {
+      "code": "windowsfundamentals1xbx",
+      "title": "Windows Fundamentals 1",
+      "image": "https://cdn-images.tryhackme.com/room-icons/windowsfundamentals1xbx-1785241454665.png",
+      "url": "https://tryhackme.com/room/windowsfundamentals1xbx",
+      "difficulty": "info",
+      "completedAt": null,
+      "localImage": "assets/rooms/windowsfundamentals1xbx.png"
     },
     {
       "code": "mrphisher",
@@ -966,6 +975,15 @@
       "difficulty": "info",
       "completedAt": null,
       "localImage": "assets/rooms/linuxfundamentalspart3.png"
+    },
+    {
+      "code": "windowsfundamentals1xbx",
+      "title": "Windows Fundamentals 1",
+      "image": "https://cdn-images.tryhackme.com/room-icons/windowsfundamentals1xbx-1785241454665.png",
+      "url": "https://tryhackme.com/room/windowsfundamentals1xbx",
+      "difficulty": "info",
+      "completedAt": null,
+      "localImage": "assets/rooms/windowsfundamentals1xbx.png"
     },
     {
       "code": "mrphisher",
