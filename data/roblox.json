@@ -5,9 +5,9 @@
     "allTimePeak": 92,
     "allTimePeakAt": "2026-11-26T18:00:00.000Z",
     "weeklyPeak": 17,
-    "lastPlaying": 4,
-    "lastVisits": 52304,
-    "lastUpdated": "2026-12-09T13:31:52.268Z",
+    "lastPlaying": 3,
+    "lastVisits": 52926,
+    "lastUpdated": "2026-12-10T04:58:39.885Z",
     "samples": [
       {
         "t": "2026-12-03T13:44:56.259Z",
@@ -72,6 +72,10 @@
       {
         "t": "2026-12-09T13:31:52.268Z",
         "p": 4
+      },
+      {
+        "t": "2026-12-10T04:58:39.885Z",
+        "p": 3
       }
     ]
   }
