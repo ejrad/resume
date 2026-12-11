@@ -1,14 +1,14 @@
 @import "tailwindcss";
 
 :root {
-  --bg: #f7f8fa;
-  --surface: #ffffff;
-  --surface-subtle: #f1f3f5;
-  --border: #d0d7de;
-  --ink: #111827;
-  --ink-soft: #4b5563;
-  --accent: #1d4ed8;
-  --accent-hover: #1e40af;
+  --bg: #273338;
+  --surface: #2b5748;
+  --surface-subtle: #23473b;
+  --border: #618764;
+  --ink: #f2f6ee;
+  --ink-soft: #c5d3b4;
+  --accent: #9cb080;
+  --accent-hover: #afc295;
   --font-sans: "Inter", system-ui, -apple-system, sans-serif;
 }
 
@@ -104,7 +104,7 @@ a:hover {
   align-items: center;
   justify-content: center;
   font: 600 0.92rem var(--font-sans);
-  color: #ffffff;
+  color: #273338;
   background: var(--accent);
   text-decoration: none;
   padding: 0.55rem 1.15rem;
@@ -124,15 +124,15 @@ a:hover {
 .aero-btn-chrome,
 .aero-btn-pill {
   color: var(--ink);
-  background: var(--surface-subtle);
-  border-color: var(--border);
+  background: #618764;
+  border-color: #9cb080;
 }
 
 .aero-btn-leaf:hover,
 .aero-btn-chrome:hover,
 .aero-btn-pill:hover {
-  background: #e5e7eb;
-  border-color: #9ca3af;
+  background: #709873;
+  border-color: #b4c79a;
 }
 
 /* ── Section bands ─────────────────────────────────────── */
@@ -602,7 +602,7 @@ a:hover {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #9ca3af;
+  background: #618764;
   flex-shrink: 0;
 }
 

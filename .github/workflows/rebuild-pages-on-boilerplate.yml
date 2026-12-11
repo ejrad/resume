@@ -1,8 +1,8 @@
-name: Rebuild Pages from prototype
+name: Rebuild Pages from boilerplate
 
 on:
   push:
-    branches: [prototype]
+    branches: [boilerplate]
 
 permissions:
   actions: write
