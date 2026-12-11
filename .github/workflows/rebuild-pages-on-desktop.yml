@@ -1,8 +1,8 @@
-name: Rebuild Pages from boilerplate
+name: Rebuild Pages from desktop
 
 on:
   push:
-    branches: [boilerplate]
+    branches: [desktop]
 
 permissions:
   actions: write
