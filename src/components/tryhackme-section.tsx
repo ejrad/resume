@@ -47,9 +47,8 @@ export function TryHackMeSection({
           ) : null}
         </div>
 
-        <div className="aero-window aero-window-delay-1" style={{ marginBottom: "1.5rem" }}>
+        <div className="aero-window" style={{ marginBottom: "1.5rem" }}>
           <div className="aero-titlebar">
-            <span className="orb" aria-hidden="true" />
             <span>TryHackMe · Stats</span>
           </div>
           <div className="aero-window-body">
@@ -76,9 +75,8 @@ export function TryHackMeSection({
           </div>
         </div>
 
-        <div className="aero-window aero-window-delay-2">
+        <div className="aero-window">
           <div className="aero-titlebar">
-            <span className="orb" aria-hidden="true" />
             <span>Completed rooms · {rooms.length}</span>
           </div>
           <div className="aero-window-body">

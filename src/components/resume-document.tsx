@@ -31,7 +31,6 @@ export function ResumeDocument({
 
         <div className="aero-window">
           <div className="aero-titlebar">
-            <span className="orb" aria-hidden="true" />
             <span>ErnestRadayResume.pdf</span>
           </div>
           <div className="aero-window-body">

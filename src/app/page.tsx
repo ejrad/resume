@@ -1,4 +1,3 @@
-import { Bubbles } from "@/components/bubbles";
 import { Hero } from "@/components/hero";
 import { ProjectsSection } from "@/components/projects-section";
 import { ResumeDocument } from "@/components/resume-document";
@@ -22,7 +21,6 @@ export default function Home() {
 
   return (
     <div className="aero-page">
-      <Bubbles />
       <SectionScrollRail sections={scrollSections} />
       <main className="aero-content">
         <Hero profile={profile} pdfPath={pdfPath} />
@@ -32,9 +30,8 @@ export default function Home() {
         <footer id="contact" className="aero-band aero-band-footer">
           <div className="aero-band-inner">
             <p className="aero-eyebrow">Contact</p>
-            <div className="aero-window aero-window-delay-1">
+            <div className="aero-window">
               <div className="aero-titlebar">
-                <span className="orb" aria-hidden="true" />
                 <span>
                   {profile.name}
                   {profile.location ? ` · ${profile.location}` : ""}

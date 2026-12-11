@@ -9,9 +9,6 @@ export function Hero({
 }) {
   return (
     <header className="aero-hero">
-      <div className="aero-hero-bg" aria-hidden="true" />
-      <div className="aero-hero-aurora" aria-hidden="true" />
-
       <div className="aero-hero-main">
         <div className="aero-hero-card">
           <h1>{profile.name}</h1>

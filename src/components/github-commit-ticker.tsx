@@ -52,7 +52,6 @@ export function GithubCommitTicker({ repoUrl }: { repoUrl: string }) {
   if (loading) {
     return (
       <span className="aero-commit-ticker aero-commit-ticker-loading" aria-label="Loading latest commit">
-        <span className="aero-pulse-dot" aria-hidden="true" />
         <span className="aero-ticker-text">Syncing latest commit...</span>
       </span>
     );
@@ -68,7 +67,6 @@ export function GithubCommitTicker({ repoUrl }: { repoUrl: string }) {
       className="aero-commit-ticker"
       title={`Latest commit (${commit.shortSha}): "${commit.message}"`}
     >
-      <span className="aero-pulse-dot" aria-hidden="true" />
       <span ref={viewportRef} className="aero-ticker-viewport">
         <span
           className={`aero-ticker-track${isOverflowing ? " aero-ticker-track--scrolling" : ""}`}

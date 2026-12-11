@@ -62,7 +62,6 @@ export function RobloxPlayerTicker({
         className="aero-commit-ticker aero-commit-ticker-loading"
         aria-label="Loading live player count"
       >
-        <span className="aero-pulse-dot" aria-hidden="true" />
         <span className="aero-ticker-msg">Syncing live players...</span>
       </span>
     );
@@ -90,7 +89,6 @@ export function RobloxPlayerTicker({
         .filter(Boolean)
         .join(" · ")}
     >
-      <span className="aero-pulse-dot" aria-hidden="true" />
       <span className="aero-ticker-msg">
         {playing.toLocaleString()} playing
       </span>

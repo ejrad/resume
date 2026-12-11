@@ -34,9 +34,8 @@ export function ProjectsSection({
           ) : null}
         </div>
 
-        <div className="aero-window aero-window-delay-1">
+        <div className="aero-window">
           <div className="aero-titlebar">
-            <span className="orb" aria-hidden="true" />
             <span>Currently Building</span>
           </div>
           <div className="aero-window-body">
@@ -50,7 +49,6 @@ export function ProjectsSection({
                 <li key={project.name} className="project-card">
                   <div className="project-card-titlebar aero-titlebar">
                     <div className="project-card-titlebar-left">
-                      <span className="orb" aria-hidden="true" />
                       <h3 className="project-card-title">{project.name}</h3>
                     </div>
                     <div className="project-card-titlebar-right">
