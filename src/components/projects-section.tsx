@@ -1,4 +1,5 @@
 import { GithubCommitTicker } from "@/components/github-commit-ticker";
+import { Reveal } from "@/components/reveal";
 import { parseProject } from "@/lib/projects";
 import type { Profile } from "@/lib/types";
 
@@ -15,67 +16,74 @@ export function ProjectsSection({
   return (
     <section id="projects" className="aero-band aero-band-projects">
       <div className="aero-band-inner">
-        <div className="aero-section-head">
-          <h2>Projects</h2>
-          {profile.github ? (
-            <a
-              className="aero-btn aero-btn-secondary"
-              href={`https://github.com/${profile.github}`}
-              target="_blank"
-              rel="noreferrer"
-            >
-              @{profile.github}
-            </a>
-          ) : null}
-        </div>
+        <Reveal>
+          <div className="aero-section-head">
+            <div>
+              <p className="sec-label">04 // projects &amp; tooling</p>
+              <h2>Shipped &amp; Building</h2>
+            </div>
+            {profile.github ? (
+              <a
+                className="aero-btn aero-btn-secondary"
+                href={`https://github.com/${profile.github}`}
+                target="_blank"
+                rel="noreferrer"
+              >
+                @{profile.github} ↗
+              </a>
+            ) : null}
+          </div>
+        </Reveal>
 
-        <ul className="project-grid">
-          {parsedProjects.map((project) => {
-            const githubRepoUrl =
-              project.repoUrl ||
-              (project.url.includes("github.com") ? project.url : null);
+        <Reveal delay={80}>
+          <ul className="project-grid">
+            {parsedProjects.map((project) => {
+              const githubRepoUrl =
+                project.repoUrl ||
+                (project.url.includes("github.com") ? project.url : null);
 
-            return (
-              <li key={project.name} className="project-card">
-                <div className="project-card-top">
-                  <h3 className="project-card-title">{project.name}</h3>
-                  {project.dateRange ? (
-                    <span className="project-card-date">{project.dateRange}</span>
-                  ) : null}
-                </div>
-
-                {githubRepoUrl ? (
-                  <div className="project-card-commit-row">
-                    <GithubCommitTicker repoUrl={githubRepoUrl} />
+              return (
+                <li key={project.name} className="project-card">
+                  <div className="project-card-top">
+                    <h3 className="project-card-title">{project.name}</h3>
+                    {project.dateRange ? (
+                      <span className="project-card-date">{project.dateRange}</span>
+                    ) : null}
                   </div>
-                ) : null}
 
-                {project.tags.length > 0 ? (
-                  <ul className="project-tags" aria-label="Technologies used">
-                    {project.tags.map((tag) => (
-                      <li key={tag} className="project-tag">
-                        {tag}
-                      </li>
-                    ))}
-                  </ul>
-                ) : null}
+                  {githubRepoUrl ? (
+                    <div className="project-card-commit-row">
+                      <GithubCommitTicker repoUrl={githubRepoUrl} />
+                    </div>
+                  ) : null}
 
-                <p className="project-card-desc">{project.description}</p>
+                  {project.tags.length > 0 ? (
+                    <ul className="project-tags" aria-label="Technologies used">
+                      {project.tags.map((tag) => (
+                        <li key={tag} className="project-tag">
+                          {tag}
+                        </li>
+                      ))}
+                    </ul>
+                  ) : null}
 
-                <div className="project-card-footer">
-                  <a
-                    className="project-card-link"
-                    href={project.url}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    View project ↗
-                  </a>
-                </div>
-              </li>
-            );
-          })}
-        </ul>
+                  <p className="project-card-desc">{project.description}</p>
+
+                  <div className="project-card-footer">
+                    <a
+                      className="project-card-link"
+                      href={project.url}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      View project ↗
+                    </a>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        </Reveal>
       </div>
     </section>
   );
