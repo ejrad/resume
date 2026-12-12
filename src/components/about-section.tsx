@@ -2,6 +2,21 @@ import { Reveal } from "@/components/reveal";
 import { assetPath } from "@/lib/assets";
 import type { Profile } from "@/lib/types";
 
+function BulletItem({ text }: { text: string }) {
+  const colonIdx = text.indexOf(": ");
+  if (colonIdx > 0 && colonIdx <= 28) {
+    const label = text.slice(0, colonIdx + 1);
+    const rest = text.slice(colonIdx + 1);
+    return (
+      <li>
+        <strong className="timeline-bullet-label">{label}</strong>
+        {rest}
+      </li>
+    );
+  }
+  return <li>{text}</li>;
+}
+
 export function AboutSection({
   profile,
   basePath = "",
@@ -78,25 +93,8 @@ export function AboutSection({
 
         <div className="about-grid">
           <Reveal delay={80} className="about-col">
-            <h3 className="subhead">Experience &amp; Education</h3>
+            <h3 className="subhead">Education &amp; Experience</h3>
             <div className="cyber-timeline">
-              {(profile.experience || []).map((exp) => (
-                <article key={`${exp.title}-${exp.dates}`} className="cyber-card timeline-item">
-                  <div className="timeline-head">
-                    <h4>{exp.title}</h4>
-                    <span className="cyber-date">{exp.dates}</span>
-                  </div>
-                  <p className="timeline-org">{exp.org}</p>
-                  {exp.bullets?.length ? (
-                    <ul className="timeline-bullets">
-                      {exp.bullets.map((b, idx) => (
-                        <li key={idx}>{b}</li>
-                      ))}
-                    </ul>
-                  ) : null}
-                </article>
-              ))}
-
               {(profile.education || []).map((edu) => (
                 <article key={`${edu.school}-${edu.dates}`} className="cyber-card timeline-item">
                   <div className="timeline-head">
@@ -107,7 +105,24 @@ export function AboutSection({
                   {edu.bullets?.length ? (
                     <ul className="timeline-bullets">
                       {edu.bullets.map((b, idx) => (
-                        <li key={idx}>{b}</li>
+                        <BulletItem key={idx} text={b} />
+                      ))}
+                    </ul>
+                  ) : null}
+                </article>
+              ))}
+
+              {(profile.experience || []).map((exp) => (
+                <article key={`${exp.title}-${exp.dates}`} className="cyber-card timeline-item">
+                  <div className="timeline-head">
+                    <h4>{exp.title}</h4>
+                    <span className="cyber-date">{exp.dates}</span>
+                  </div>
+                  <p className="timeline-org">{exp.org}</p>
+                  {exp.bullets?.length ? (
+                    <ul className="timeline-bullets">
+                      {exp.bullets.map((b, idx) => (
+                        <BulletItem key={idx} text={b} />
                       ))}
                     </ul>
                   ) : null}

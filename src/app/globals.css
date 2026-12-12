@@ -650,6 +650,11 @@ a:hover {
   margin-top: 0.25rem;
 }
 
+.timeline-bullet-label {
+  color: var(--ink);
+  font-weight: 700;
+}
+
 .skills-stack {
   flex: 1;
   display: flex;
