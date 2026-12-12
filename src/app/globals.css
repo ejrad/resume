@@ -674,9 +674,11 @@ a:hover {
     transform 220ms var(--ease-spring);
 }
 
-.cyber-card:hover {
-  border-color: var(--accent);
-  transform: translateY(-2px);
+@media (hover: hover) and (pointer: fine) {
+  .cyber-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+  }
 }
 
 .cyber-timeline {
@@ -815,6 +817,58 @@ a:hover {
   color: var(--accent);
 }
 
+.cert-verify svg {
+  transition: transform 180ms var(--ease-out-expo);
+}
+
+.cert-subsection {
+  margin-top: 1.5rem;
+}
+
+.cert-progress-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 0.85rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cert-progress-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.9rem 1.05rem;
+}
+
+.cert-progress-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  opacity: 0.85;
+  flex-shrink: 0;
+}
+
+.cert-progress-item h4 {
+  margin: 0;
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.cert-progress-item p {
+  margin: 0.12rem 0 0;
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cert-card:hover .cert-verify svg {
+    transform: translate(2px, -2px);
+  }
+}
+
 /* ── Resume PDF (Collapsed by default + wipe reveal) ────── */
 
 .resume-shell {
@@ -926,13 +980,15 @@ a:hover {
     transform 220ms var(--ease-spring);
 }
 
-/* Stage the focus: dim non-hovered siblings */
-.room-list:hover li:not(:hover) {
-  opacity: 0.55;
-}
+/* Stage the focus: dim non-hovered siblings on fine-pointer devices */
+@media (hover: hover) and (pointer: fine) {
+  .room-list:hover li:not(:hover) {
+    opacity: 0.55;
+  }
 
-.room-list li:hover {
-  transform: translateY(-2px);
+  .room-list li:hover {
+    transform: translateY(-2px);
+  }
 }
 
 .room-list a {
@@ -1010,14 +1066,16 @@ a:hover {
     transform 220ms var(--ease-spring);
 }
 
-/* Stage the focus: dim the rest */
-.project-grid:hover .project-card:not(:hover) {
-  opacity: 0.55;
-}
+/* Stage the focus: dim the rest on fine-pointer devices */
+@media (hover: hover) and (pointer: fine) {
+  .project-grid:hover .project-card:not(:hover) {
+    opacity: 0.55;
+  }
 
-.project-card:hover {
-  border-color: var(--accent);
-  transform: translateY(-2px);
+  .project-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+  }
 }
 
 .project-card-top {

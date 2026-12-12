@@ -11,6 +11,7 @@ export function CertificationsSection({
   basePath?: string;
 }) {
   const certs = profile.certifications || [];
+  const inProgress = profile.certificationsInProgress || [];
 
   return (
     <section id="certifications" className="aero-band">
@@ -49,12 +50,24 @@ export function CertificationsSection({
                 </li>
               ))}
             </ul>
-          ) : (
-            <p className="muted">
-              Credly certification badges will appear here once added to{" "}
-              <code>config/profile.json</code>.
-            </p>
-          )}
+          ) : null}
+
+          {inProgress.length > 0 ? (
+            <div className="cert-subsection">
+              <h3 className="subhead">Studying For</h3>
+              <ul className="cert-progress-list">
+                {inProgress.map((item) => (
+                  <li key={item.name} className="cyber-card cert-progress-item">
+                    <span className="cert-progress-dot" aria-hidden="true" />
+                    <div>
+                      <h4>{item.name}</h4>
+                      {item.issuer ? <p>{item.issuer}</p> : null}
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
         </Reveal>
       </div>
     </section>

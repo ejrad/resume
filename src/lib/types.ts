@@ -47,6 +47,7 @@ export type Profile = {
   projects: Project[];
   skills: Record<string, string[]>;
   certifications?: Certification[];
+  certificationsInProgress?: { name: string; issuer?: string }[];
   education: Education[];
   recentRoomsLimit?: number;
 };

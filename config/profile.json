@@ -90,7 +90,24 @@
       "HackTheBox Labs"
     ]
   },
-  "certifications": [],
+  "certifications": [
+    {
+      "name": "Pre Security (SEC0)",
+      "issuer": "TryHackMe",
+      "image": "/certs/sec0.png",
+      "credlyUrl": "https://www.credly.com/badges/2be76114-a5d6-43c7-a2bd-2c6deca23b9d"
+    }
+  ],
+  "certificationsInProgress": [
+    {
+      "name": "SAL1",
+      "issuer": "TryHackMe"
+    },
+    {
+      "name": "CompTIA Security+",
+      "issuer": "CompTIA"
+    }
+  ],
   "education": [
     {
       "school": "James Madison University",

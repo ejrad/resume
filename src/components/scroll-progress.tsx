@@ -1,19 +1,21 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef } from "react";
 
 export function ScrollProgress() {
-  const [progress, setProgress] = useState(0);
+  const barRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     let raf = 0;
 
     const update = () => {
       raf = 0;
+      const el = barRef.current;
+      if (!el) return;
       const doc = document.documentElement;
       const max = doc.scrollHeight - window.innerHeight;
       const next = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
-      setProgress(next);
+      el.style.transform = `scaleX(${next})`;
     };
 
     const onScroll = () => {
@@ -31,11 +33,5 @@ export function ScrollProgress() {
     };
   }, []);
 
-  return (
-    <div
-      className="scroll-progress"
-      aria-hidden="true"
-      style={{ transform: `scaleX(${progress})` }}
-    />
-  );
+  return <div ref={barRef} className="scroll-progress" aria-hidden="true" />;
 }
