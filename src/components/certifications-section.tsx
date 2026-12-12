@@ -1,5 +1,6 @@
 import { Reveal } from "@/components/reveal";
 import { ScrambleText } from "@/components/scramble-text";
+import { TiltCard } from "@/components/tilt-card";
 import { assetPath } from "@/lib/assets";
 import type { Profile } from "@/lib/types";
 
@@ -55,14 +56,28 @@ export function CertificationsSection({
             <div className="cert-subsection">
               <h3 className="subhead">Studying For</h3>
               <ul className="cert-progress-list">
-                {inProgress.map((item) => (
-                  <li key={item.name} className="cyber-card cert-progress-item">
+                {inProgress.map((item, idx) => (
+                  <TiltCard
+                    key={item.name}
+                    as="li"
+                    className="cyber-card cert-progress-item"
+                  >
                     <span className="cert-progress-dot" aria-hidden="true" />
                     <div>
-                      <h4>{item.name}</h4>
-                      {item.issuer ? <p>{item.issuer}</p> : null}
+                      <h4>
+                        <ScrambleText text={item.name} delay={idx * 70} />
+                      </h4>
+                      {item.issuer ? (
+                        <p>
+                          <ScrambleText
+                            text={item.issuer}
+                            delay={idx * 70 + 60}
+                            charMs={18}
+                          />
+                        </p>
+                      ) : null}
                     </div>
-                  </li>
+                  </TiltCard>
                 ))}
               </ul>
             </div>

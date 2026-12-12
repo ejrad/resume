@@ -2,6 +2,7 @@ import { CountUp } from "@/components/count-up";
 import { Reveal } from "@/components/reveal";
 import { RoomGrid } from "@/components/room-grid";
 import { ScrambleText } from "@/components/scramble-text";
+import { TiltCard } from "@/components/tilt-card";
 import { formatFetchedAt } from "@/lib/data";
 import type { Profile, ThmData } from "@/lib/types";
 
@@ -47,9 +48,11 @@ export function TryHackMeSection({
           </div>
 
           <ul className="thm-stats">
-            <li>
+            <TiltCard as="li">
               <dl>
-                <dt>Global Rank</dt>
+                <dt>
+                  <ScrambleText text="Global Rank" />
+                </dt>
                 <dd>
                   {numericRank != null ? (
                     <CountUp value={numericRank} prefix="#" />
@@ -58,18 +61,22 @@ export function TryHackMeSection({
                   )}
                 </dd>
               </dl>
-            </li>
-            <li>
+            </TiltCard>
+            <TiltCard as="li">
               <dl>
-                <dt>Completed Rooms</dt>
+                <dt>
+                  <ScrambleText text="Completed Rooms" delay={60} />
+                </dt>
                 <dd>
                   <CountUp value={roomCount} />
                 </dd>
               </dl>
-            </li>
-            <li>
+            </TiltCard>
+            <TiltCard as="li">
               <dl>
-                <dt>Level</dt>
+                <dt>
+                  <ScrambleText text="Level" delay={120} />
+                </dt>
                 <dd>
                   {typeof thm.stats.level === "number" ? (
                     <CountUp value={thm.stats.level} />
@@ -78,7 +85,7 @@ export function TryHackMeSection({
                   )}
                 </dd>
               </dl>
-            </li>
+            </TiltCard>
           </ul>
         </Reveal>
 

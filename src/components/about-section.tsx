@@ -1,21 +1,28 @@
 import { Reveal } from "@/components/reveal";
 import { ScrambleText } from "@/components/scramble-text";
+import { TiltCard } from "@/components/tilt-card";
 import { assetPath } from "@/lib/assets";
 import type { Profile } from "@/lib/types";
 
-function BulletItem({ text }: { text: string }) {
+function BulletItem({ text, delay = 0 }: { text: string; delay?: number }) {
   const colonIdx = text.indexOf(": ");
   if (colonIdx > 0 && colonIdx <= 28) {
     const label = text.slice(0, colonIdx + 1);
     const rest = text.slice(colonIdx + 1);
     return (
       <li>
-        <strong className="timeline-bullet-label">{label}</strong>
-        {rest}
+        <strong className="timeline-bullet-label">
+          <ScrambleText text={label} delay={delay} charMs={18} />
+        </strong>
+        <ScrambleText text={rest} delay={delay + 90} charMs={12} />
       </li>
     );
   }
-  return <li>{text}</li>;
+  return (
+    <li>
+      <ScrambleText text={text} delay={delay} charMs={14} />
+    </li>
+  );
 }
 
 export function AboutSection({
@@ -124,41 +131,53 @@ export function AboutSection({
             <h3 className="subhead">Education &amp; Experience</h3>
             <div className="cyber-timeline">
               {(profile.education || []).map((edu) => (
-                <article key={`${edu.school}-${edu.dates}`} className="cyber-card timeline-item">
+                <TiltCard
+                  key={`${edu.school}-${edu.dates}`}
+                  as="article"
+                  className="cyber-card timeline-item"
+                >
                   <div className="timeline-head">
                     <h4>
                       <ScrambleText text={edu.school} />
                     </h4>
                     <span className="cyber-date">{edu.dates}</span>
                   </div>
-                  <p className="timeline-org">{edu.detail}</p>
+                  <p className="timeline-org">
+                    <ScrambleText text={edu.detail} delay={60} charMs={16} />
+                  </p>
                   {edu.bullets?.length ? (
                     <ul className="timeline-bullets">
                       {edu.bullets.map((b, idx) => (
-                        <BulletItem key={idx} text={b} />
+                        <BulletItem key={idx} text={b} delay={100 + idx * 70} />
                       ))}
                     </ul>
                   ) : null}
-                </article>
+                </TiltCard>
               ))}
 
               {(profile.experience || []).map((exp) => (
-                <article key={`${exp.title}-${exp.dates}`} className="cyber-card timeline-item">
+                <TiltCard
+                  key={`${exp.title}-${exp.dates}`}
+                  as="article"
+                  className="cyber-card timeline-item"
+                >
                   <div className="timeline-head">
                     <h4>
                       <ScrambleText text={exp.title} />
                     </h4>
                     <span className="cyber-date">{exp.dates}</span>
                   </div>
-                  <p className="timeline-org">{exp.org}</p>
+                  <p className="timeline-org">
+                    <ScrambleText text={exp.org} delay={60} charMs={16} />
+                  </p>
                   {exp.bullets?.length ? (
                     <ul className="timeline-bullets">
                       {exp.bullets.map((b, idx) => (
-                        <BulletItem key={idx} text={b} />
+                        <BulletItem key={idx} text={b} delay={100 + idx * 70} />
                       ))}
                     </ul>
                   ) : null}
-                </article>
+                </TiltCard>
               ))}
             </div>
           </Reveal>
@@ -167,15 +186,17 @@ export function AboutSection({
             <Reveal delay={160} className="about-col">
               <h3 className="subhead">Skills</h3>
               <div className="skills-stack">
-                {skillEntries.map(([group, items]) => (
-                  <div key={group} className="cyber-card skill-group">
-                    <h4>{group}</h4>
+                {skillEntries.map(([group, items], gIdx) => (
+                  <TiltCard key={group} className="cyber-card skill-group">
+                    <h4>
+                      <ScrambleText text={group} delay={gIdx * 60} />
+                    </h4>
                     <ul className="skill-chips">
                       {items.map((item) => (
                         <li key={item}>{item}</li>
                       ))}
                     </ul>
-                  </div>
+                  </TiltCard>
                 ))}
               </div>
             </Reveal>
