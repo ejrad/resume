@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState, type ReactNode } from "react";
-import { FileText, FolderGit2, Mail, Shield, Terminal } from "lucide-react";
+import { FolderGit2, Mail, Shield, Terminal } from "lucide-react";
 import type { Profile, RobloxDataMap, ThmData } from "@/lib/types";
 import { ContactApp } from "./apps/contact-app";
 import { ProjectsApp } from "./apps/projects-app";
@@ -20,20 +20,44 @@ type AppConfig = {
   defaultPos: WindowPosition;
 };
 
+function PdfDocumentIcon() {
+  return (
+    <svg viewBox="0 0 64 64" width="44" height="44" aria-hidden="true">
+      <path
+        d="M14 4h26l14 14v38a4 4 0 0 1-4 4H14a4 4 0 0 1-4-4V8a4 4 0 0 1 4-4z"
+        fill="#f1f5f9"
+      />
+      <path d="M40 4v14h14L40 4z" fill="#cbd5e1" />
+      <rect x="6" y="28" width="44" height="20" rx="3" fill="#e11d48" />
+      <text
+        x="28"
+        y="42"
+        textAnchor="middle"
+        fill="#ffffff"
+        fontSize="13"
+        fontWeight="800"
+        fontFamily="system-ui, sans-serif"
+      >
+        PDF
+      </text>
+    </svg>
+  );
+}
+
 const APP_CONFIGS: AppConfig[] = [
   {
     id: "terminal",
     desktopLabel: "about.sh",
     windowTitle: "ejrad@kali: ~",
     icon: <Terminal size={14} />,
-    defaultPos: { x: 132, y: 56, w: 660, h: 420 },
+    defaultPos: { x: 148, y: 56, w: 660, h: 420 },
   },
   {
     id: "resume",
     desktopLabel: "Resume.pdf",
     windowTitle: "ErnestRadayResume.pdf",
-    icon: <FileText size={14} />,
-    defaultPos: { x: 180, y: 46, w: 780, h: 560 },
+    icon: <PdfDocumentIcon />,
+    defaultPos: { x: 170, y: 42, w: 860, h: 640 },
   },
   {
     id: "tryhackme",
