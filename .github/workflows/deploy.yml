@@ -79,12 +79,12 @@ jobs:
           NODE_ENV: production
           NEXT_BASE_PATH: /resume
 
-      - name: Build prototype variant (/resume/prototype)
+      - name: Build boilerplate variant (/resume/boilerplate)
         run: |
           set -euo pipefail
-          git fetch origin prototype
-          git worktree add /tmp/resume-prototype origin/prototype
-          cd /tmp/resume-prototype
+          git fetch origin boilerplate
+          git worktree add /tmp/resume-boilerplate origin/boilerplate
+          cd /tmp/resume-boilerplate
           npm ci
           mkdir -p data public
           cp -f "$GITHUB_WORKSPACE/data/thm.json" data/thm.json
@@ -98,10 +98,34 @@ jobs:
             rm -rf assets/rooms
             cp -a "$GITHUB_WORKSPACE/assets/rooms" assets/rooms
           fi
-          NODE_ENV=production NEXT_BASE_PATH=/resume/prototype npm run build
-          mkdir -p "$GITHUB_WORKSPACE/out/prototype"
-          cp -a out/. "$GITHUB_WORKSPACE/out/prototype/"
-          test -f "$GITHUB_WORKSPACE/out/prototype/index.html"
+          NODE_ENV=production NEXT_BASE_PATH=/resume/boilerplate npm run build
+          mkdir -p "$GITHUB_WORKSPACE/out/boilerplate"
+          cp -a out/. "$GITHUB_WORKSPACE/out/boilerplate/"
+          test -f "$GITHUB_WORKSPACE/out/boilerplate/index.html"
+
+      - name: Build desktop variant (/resume/desktop)
+        run: |
+          set -euo pipefail
+          git fetch origin desktop
+          git worktree add /tmp/resume-desktop origin/desktop
+          cd /tmp/resume-desktop
+          npm ci
+          mkdir -p data public
+          cp -f "$GITHUB_WORKSPACE/data/thm.json" data/thm.json
+          cp -f "$GITHUB_WORKSPACE/data/roblox.json" data/roblox.json
+          if [ -d "$GITHUB_WORKSPACE/public/rooms" ]; then
+            rm -rf public/rooms
+            cp -a "$GITHUB_WORKSPACE/public/rooms" public/rooms
+          fi
+          if [ -d "$GITHUB_WORKSPACE/assets/rooms" ]; then
+            mkdir -p assets
+            rm -rf assets/rooms
+            cp -a "$GITHUB_WORKSPACE/assets/rooms" assets/rooms
+          fi
+          NODE_ENV=production NEXT_BASE_PATH=/resume/desktop npm run build
+          mkdir -p "$GITHUB_WORKSPACE/out/desktop"
+          cp -a out/. "$GITHUB_WORKSPACE/out/desktop/"
+          test -f "$GITHUB_WORKSPACE/out/desktop/index.html"
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
