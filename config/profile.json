@@ -113,8 +113,13 @@
   "education": [
     {
       "school": "James Madison University",
-      "detail": "B.S. Computer Science — coursework in programming, discrete structures, software engineering, data structures, computer systems. Cyber Defense Club; JMU NCCDC ’27 (Intrusion Detection & Logging). CTFs: Bandit, NSA Codebreaker 2026, Sunshine CTF, PicoCTF/CyLab",
-      "dates": "Aug 2024 – Expected May 2028"
+      "detail": "Bachelor of Science in Computer Science",
+      "dates": "Aug 2024 – Expected May 2028",
+      "bullets": [
+        "Relevant Coursework: Intro to Programming, Advanced Programming, Discrete Structures I & II, Software Engineering, Data Structures, Computer Systems I, Computer Information Systems",
+        "Activities: Cyber Defense Club (NCCDC '27 Intrusion Detection & Logging Lead), Boarderline Ski & Snowboard Club",
+        "CTFs & Competitions: MWCCDC Invitational #3 (1st of 21) & #2 (3rd of 16), Bandit, NSA Codebreaker 2026, Sunshine CTF, PicoCTF/CyLab, HackTheBox & TryHackMe"
+      ]
     }
   ],
   "recentRoomsLimit": 6

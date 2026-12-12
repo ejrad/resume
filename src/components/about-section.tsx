@@ -100,7 +100,14 @@ export function AboutSection({
                     <h4>{edu.school}</h4>
                     <span className="cyber-date">{edu.dates}</span>
                   </div>
-                  <p className="timeline-detail">{edu.detail}</p>
+                  <p className="timeline-org">{edu.detail}</p>
+                  {edu.bullets?.length ? (
+                    <ul className="timeline-bullets">
+                      {edu.bullets.map((b, idx) => (
+                        <li key={idx}>{b}</li>
+                      ))}
+                    </ul>
+                  ) : null}
                 </article>
               ))}
             </div>

@@ -24,6 +24,7 @@ export type Education = {
   school: string;
   detail: string;
   dates: string;
+  bullets?: string[];
 };
 
 export type Profile = {
