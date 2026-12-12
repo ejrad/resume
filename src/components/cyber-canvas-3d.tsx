@@ -2,7 +2,6 @@
 
 import { useEffect, useRef } from "react";
 
-// Brand palette RGB stops for the dot-plane gradient
 const PALETTE: [number, number, number][] = [
   [156, 176, 128], // #9CB080
   [97, 135, 100],  // #618764
@@ -45,9 +44,9 @@ export function CyberCanvas3D() {
     let my = 0;
 
     const resize = () => {
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       width = canvas.clientWidth || window.innerWidth;
-      height = canvas.clientHeight || window.innerHeight;
+      height = canvas.clientHeight || document.documentElement.scrollHeight;
       canvas.width = Math.floor(width * dpr);
       canvas.height = Math.floor(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -55,16 +54,21 @@ export function CyberCanvas3D() {
 
     const onPointerMove = (e: PointerEvent) => {
       if (e.pointerType !== "mouse") return;
-      targetMx = (e.clientX / Math.max(width, 1) - 0.5) * 0.14;
-      targetMy = (e.clientY / Math.max(height, 1) - 0.5) * 0.08;
+      targetMx = (e.clientX / Math.max(width, 1) - 0.5) * 14;
+      targetMy = (e.clientY / Math.max(window.innerHeight, 1) - 0.5) * 14;
     };
 
     resize();
+    const ro =
+      typeof ResizeObserver !== "undefined"
+        ? new ResizeObserver(() => resize())
+        : null;
+    if (ro && canvas.parentElement) ro.observe(canvas.parentElement);
+
     window.addEventListener("resize", resize, { passive: true });
     window.addEventListener("pointermove", onPointerMove, { passive: true });
 
-    const cols = 30;
-    const rows = 18;
+    const spacing = 36;
 
     const drawFrame = (time: number) => {
       ctx.clearRect(0, 0, width, height);
@@ -72,53 +76,35 @@ export function CyberCanvas3D() {
       mx += (targetMx - mx) * 0.05;
       my += (targetMy - my) * 0.05;
 
-      const t = prefersReduced ? 0 : time * 0.0012;
-      const fov = 3.2;
-      const tiltX = 0.92 + my; // tilted receding ground/horizon plane
-      const cosX = Math.cos(tiltX);
-      const sinX = Math.sin(tiltX);
-      const cosY = Math.cos(mx);
-      const sinY = Math.sin(mx);
-
-      const cx = width * 0.5;
-      const cy = height * 0.44;
-      const spreadX = Math.max(width * 0.72, 680);
-      const spreadZ = 3.2;
+      const t = prefersReduced ? 0 : time * 0.0014;
+      const cols = Math.ceil(width / spacing) + 2;
+      const rows = Math.ceil(height / spacing) + 2;
+      const fov = 900;
 
       for (let r = 0; r < rows; r++) {
-        const nz = r / (rows - 1); // 0 = far, 1 = near
-        const zBase = (0.5 - nz) * spreadZ;
+        const py = r * spacing;
+        const ny = py / Math.max(height, 1);
 
         for (let c = 0; c < cols; c++) {
-          const nx = c / (cols - 1); // 0 = left, 1 = right
-          const xBase = (nx - 0.5) * 2.4;
+          const px = c * spacing;
+          const nx = px / Math.max(width, 1);
 
+          // Top-down view directly above the plane with subtle 3D wave depth
           const wave = prefersReduced
             ? 0
-            : Math.sin(nx * 5.2 + t) * 0.055 + Math.cos(nz * 4.4 - t * 0.8) * 0.055;
-          const yBase = 0.22 + wave;
+            : Math.sin(nx * 7 + t) * 28 + Math.cos(ny * 12 - t * 0.85) * 28;
+          const z = wave;
+          const depth = fov / (fov + z);
 
-          // Rotate Y (mouse parallax) then X (plane tilt)
-          const x1 = xBase * cosY - zBase * sinY;
-          const z1 = xBase * sinY + zBase * cosY;
-          const y2 = yBase * cosX - z1 * sinX;
-          const z2 = yBase * sinX + z1 * cosX;
+          const cx = width * 0.5;
+          const sx = cx + (px - cx) * depth + mx * (1 - depth) * 4;
+          const sy = py + my * (1 - depth) * 4;
+          const radius = Math.max(1.0, 1.85 * depth);
 
-          const depth = fov / (fov + z2 + 1.6);
-          if (depth <= 0) continue;
-
-          const sx = cx + x1 * spreadX * 0.45 * depth;
-          const sy = cy + y2 * height * 0.55 * depth;
-          const radius = Math.max(0.9, 2.5 * depth);
-
-          // Gradient across palette from foreground/right (#9CB080) to far/left (#2B5748)
-          const gradT = 1 - (nz * 0.6 + nx * 0.4);
+          // Smooth gradient across palette from top-left (#9CB080) to bottom-right (#2B5748)
+          const gradT = ny * 0.65 + nx * 0.35;
           const [cr, cg, cb] = samplePalette(gradT);
-
-          // Fade smoothly at far horizon and side edges
-          const edgeFade = Math.sin(nx * Math.PI);
-          const depthFade = Math.pow(nz, 0.75);
-          const alpha = Math.max(0.04, Math.min(0.75, 0.72 * depthFade * edgeFade));
+          const alpha = Math.max(0.14, Math.min(0.42, 0.28 + (depth - 1) * 1.4));
 
           ctx.fillStyle = `rgba(${cr}, ${cg}, ${cb}, ${alpha.toFixed(3)})`;
           ctx.beginPath();
@@ -136,6 +122,7 @@ export function CyberCanvas3D() {
 
     return () => {
       if (raf) window.cancelAnimationFrame(raf);
+      ro?.disconnect();
       window.removeEventListener("resize", resize);
       window.removeEventListener("pointermove", onPointerMove);
     };
