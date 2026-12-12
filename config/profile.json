@@ -61,31 +61,34 @@
     }
   ],
   "skills": {
-    "General": [
-      "Linux Fundamentals",
-      "Agentic Programming & Prompting",
-      "Scripting"
-    ],
     "Languages": [
-      "Java",
       "Python",
+      "Java",
       "JavaScript",
       "HTML/CSS",
       "Lua/LuaU"
     ],
+    "Cybersecurity Tools": [
+      "Wazuh Management (Custom Rules & Dashboards)",
+      "Splunk",
+      "Velociraptor",
+      "Alert Triage",
+      "DFIR"
+    ],
     "Developer Tools": [
+      "Linux CLI",
+      "VMware Workstation",
+      "Git",
       "GitHub",
       "VS Code",
       "Antigravity",
-      "Cursor",
-      "VMware Workstation",
-      "Splunk"
+      "Cursor"
     ],
     "Currently Learning": [
       "C",
+      "Assembly",
       "Kali Tools",
-      "SQL",
-      "Networking",
+      "Reverse Engineering",
       "Advanced Linux",
       "HackTheBox Labs"
     ]
