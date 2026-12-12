@@ -1,19 +1,41 @@
 import { Reveal } from "@/components/reveal";
+import { assetPath } from "@/lib/assets";
 import type { Profile } from "@/lib/types";
 
-export function AboutSection({ profile }: { profile: Profile }) {
+export function AboutSection({
+  profile,
+  basePath = "",
+}: {
+  profile: Profile;
+  basePath?: string;
+}) {
   const skillEntries = Object.entries(profile.skills || {});
 
   return (
     <section id="about" className="aero-band">
       <div className="aero-band-inner">
         <Reveal>
-          <div className="aero-section-head">
-            <h2>About</h2>
+          <div className="about-intro-row">
+            <div className="about-intro-copy">
+              <div className="aero-section-head">
+                <h2>About</h2>
+              </div>
+              {profile.summary ? (
+                <p className="about-summary md-quote">{profile.summary}</p>
+              ) : null}
+            </div>
+
+            <div className="about-avatar-wrap">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={assetPath("/images/profile.jpg", basePath)}
+                alt={profile.name}
+                className="about-avatar"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
           </div>
-          {profile.summary ? (
-            <p className="about-summary md-quote">{profile.summary}</p>
-          ) : null}
         </Reveal>
 
         <div className="about-grid">

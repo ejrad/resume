@@ -24,7 +24,7 @@ export default function Home() {
       <Navbar github={profile.github} />
       <main className="aero-content">
         <Hero profile={profile} pdfPath={pdfPath} />
-        <AboutSection profile={profile} />
+        <AboutSection profile={profile} basePath={basePath} />
         <ResumeDocument profile={profile} basePath={basePath} />
         <CertificationsSection profile={profile} basePath={basePath} />
         <TryHackMeSection profile={profile} thm={thm} basePath={basePath} />
