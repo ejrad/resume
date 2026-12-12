@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Menu, X } from "lucide-react";
 
 const NAV_ITEMS = [
-  { href: "#about", label: "About" },
+  { href: "#about", label: "About Me" },
   { href: "#resume", label: "Resume" },
   { href: "#certifications", label: "Certifications" },
   { href: "#projects", label: "Projects" },

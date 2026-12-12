@@ -29,7 +29,7 @@ export function AboutSection({
 
             <div className="about-intro-copy">
               <div className="aero-section-head">
-                <h2>About</h2>
+                <h2>About Me</h2>
               </div>
               <p className="about-summary">
                 Computer Science student at James Madison University focusing on
@@ -38,15 +38,24 @@ export function AboutSection({
               <ul className="about-bullets">
                 <li>
                   CCDC Intrusion Detection &amp; Logging Lead for JMU Cyber
-                  Defense Club.
+                  Defense Club (2026–27).
                 </li>
                 <li>
                   Former hobbyist game developer with millions of plays and over
                   $20k revenue.
                 </li>
                 <li>
+                  My main interest is SOC, though I would like to eventually get
+                  into pentesting.
+                </li>
+                <li>
                   Agentic Development enthusiast, creating new projects every
                   week.
+                </li>
+                <li>
+                  I&apos;m always learning new cybersecurity concepts by
+                  completing modules on TryHackMe and HackTheBox. I&apos;m
+                  currently using HTB to learn more about Wazuh for CCDC.
                 </li>
                 <li>
                   My OS of choice is EndeavourOS with Hyprland. Check out my{" "}
