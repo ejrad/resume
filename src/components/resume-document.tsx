@@ -29,40 +29,41 @@ export function ResumeDocument({
         <Reveal>
           <div className="aero-section-head">
             <h2>Resume</h2>
-            <div className="aero-section-actions">
-              <button
-                type="button"
-                className={`aero-btn${expanded ? " aero-btn-secondary is-open" : ""}`}
-                onClick={() => setExpanded((v) => !v)}
-                aria-expanded={expanded}
-                aria-controls="resume-preview-panel"
-              >
-                <span className="icon-morph" aria-hidden="true">
-                  <Eye size={16} className="icon-morph-a" />
-                  <EyeOff size={16} className="icon-morph-b" />
-                </span>
-                <span>{expanded ? "Hide resume" : "Show resume"}</span>
-              </button>
-              {expanded ? (
-                <>
-                  <a
-                    className="aero-btn aero-btn-secondary resume-action-in"
-                    href={pdfPath}
-                    download="ErnestRadayResume.pdf"
-                  >
-                    Download PDF
-                  </a>
-                  <a
-                    className="aero-btn aero-btn-secondary resume-action-in"
-                    href={pdfPath}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    Open in tab
-                  </a>
-                </>
-              ) : null}
-            </div>
+          </div>
+
+          <div className="aero-section-actions" style={{ marginBottom: expanded ? "1.25rem" : 0 }}>
+            <button
+              type="button"
+              className={`aero-btn${expanded ? " aero-btn-secondary is-open" : ""}`}
+              onClick={() => setExpanded((v) => !v)}
+              aria-expanded={expanded}
+              aria-controls="resume-preview-panel"
+            >
+              <span className="icon-morph" aria-hidden="true">
+                <Eye size={16} className="icon-morph-a" />
+                <EyeOff size={16} className="icon-morph-b" />
+              </span>
+              <span>{expanded ? "Hide resume" : "Show resume"}</span>
+            </button>
+            {expanded ? (
+              <>
+                <a
+                  className="aero-btn aero-btn-secondary resume-action-in"
+                  href={pdfPath}
+                  download="ErnestRadayResume.pdf"
+                >
+                  Download PDF
+                </a>
+                <a
+                  className="aero-btn aero-btn-secondary resume-action-in"
+                  href={pdfPath}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Open in tab
+                </a>
+              </>
+            ) : null}
           </div>
 
           {expanded ? (
