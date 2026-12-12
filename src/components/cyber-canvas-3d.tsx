@@ -44,9 +44,9 @@ export function CyberCanvas3D() {
     let my = 0;
 
     const resize = () => {
-      dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-      width = canvas.clientWidth || window.innerWidth;
-      height = canvas.clientHeight || document.documentElement.scrollHeight;
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = window.innerWidth;
+      height = window.innerHeight;
       canvas.width = Math.floor(width * dpr);
       canvas.height = Math.floor(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -54,21 +54,16 @@ export function CyberCanvas3D() {
 
     const onPointerMove = (e: PointerEvent) => {
       if (e.pointerType !== "mouse") return;
-      targetMx = (e.clientX / Math.max(width, 1) - 0.5) * 14;
-      targetMy = (e.clientY / Math.max(window.innerHeight, 1) - 0.5) * 14;
+      targetMx = (e.clientX / Math.max(width, 1) - 0.5) * 0.08;
+      targetMy = (e.clientY / Math.max(height, 1) - 0.5) * 0.04;
     };
 
     resize();
-    const ro =
-      typeof ResizeObserver !== "undefined"
-        ? new ResizeObserver(() => resize())
-        : null;
-    if (ro && canvas.parentElement) ro.observe(canvas.parentElement);
-
     window.addEventListener("resize", resize, { passive: true });
     window.addEventListener("pointermove", onPointerMove, { passive: true });
 
-    const spacing = 36;
+    const cols = 36;
+    const rows = 26;
 
     const drawFrame = (time: number) => {
       ctx.clearRect(0, 0, width, height);
@@ -76,35 +71,51 @@ export function CyberCanvas3D() {
       mx += (targetMx - mx) * 0.05;
       my += (targetMy - my) * 0.05;
 
-      const t = prefersReduced ? 0 : time * 0.0014;
-      const cols = Math.ceil(width / spacing) + 2;
-      const rows = Math.ceil(height / spacing) + 2;
-      const fov = 900;
+      const t = prefersReduced ? 0 : time * 0.001;
+      const fov = 1.8;
+      // Camera positioned just above the plane, looking straight ahead toward the horizon
+      const tiltX = 0.14 + my;
+      const cosX = Math.cos(tiltX);
+      const sinX = Math.sin(tiltX);
+      const cosY = Math.cos(mx);
+      const sinY = Math.sin(mx);
+
+      const cx = width * 0.5;
+      const horizonY = height * 0.32;
+      const scale = Math.max(width, height) * 0.82;
 
       for (let r = 0; r < rows; r++) {
-        const py = r * spacing;
-        const ny = py / Math.max(height, 1);
+        const nz = r / (rows - 1); // 0 = far horizon, 1 = near foreground
+        const zBase = (1 - nz) * 4.5 + 0.35;
 
         for (let c = 0; c < cols; c++) {
-          const px = c * spacing;
-          const nx = px / Math.max(width, 1);
+          const nx = c / (cols - 1); // 0 = left, 1 = right
+          const xBase = (nx - 0.5) * 4.8;
 
-          // Top-down view directly above the plane with subtle 3D wave depth
           const wave = prefersReduced
             ? 0
-            : Math.sin(nx * 7 + t) * 28 + Math.cos(ny * 12 - t * 0.85) * 28;
-          const z = wave;
-          const depth = fov / (fov + z);
+            : Math.sin(nx * 6 + t) * 0.03 + Math.cos(nz * 5 - t * 0.8) * 0.03;
+          const yBase = 0.24 + wave;
 
-          const cx = width * 0.5;
-          const sx = cx + (px - cx) * depth + mx * (1 - depth) * 4;
-          const sy = py + my * (1 - depth) * 4;
-          const radius = Math.max(1.0, 1.85 * depth);
+          const x1 = xBase * cosY - zBase * sinY;
+          const z1 = xBase * sinY + zBase * cosY;
+          const y2 = yBase * cosX - z1 * sinX;
+          const z2 = yBase * sinX + z1 * cosX;
 
-          // Smooth gradient across palette from top-left (#9CB080) to bottom-right (#2B5748)
-          const gradT = ny * 0.65 + nx * 0.35;
+          const depth = fov / (fov + z2);
+          if (depth <= 0) continue;
+
+          const sx = cx + x1 * scale * depth;
+          const sy = horizonY + y2 * scale * depth;
+          const radius = Math.max(0.8, 2.8 * depth);
+
+          // Gradient across palette: #9CB080 near foreground -> #618764 mid -> #2B5748 far horizon
+          const gradT = 1 - nz;
           const [cr, cg, cb] = samplePalette(gradT);
-          const alpha = Math.max(0.14, Math.min(0.42, 0.28 + (depth - 1) * 1.4));
+
+          const edgeFade = Math.sin(nx * Math.PI);
+          const depthFade = Math.pow(nz, 0.7);
+          const alpha = Math.max(0.05, Math.min(0.65, 0.58 * depthFade * edgeFade));
 
           ctx.fillStyle = `rgba(${cr}, ${cg}, ${cb}, ${alpha.toFixed(3)})`;
           ctx.beginPath();
@@ -122,7 +133,6 @@ export function CyberCanvas3D() {
 
     return () => {
       if (raf) window.cancelAnimationFrame(raf);
-      ro?.disconnect();
       window.removeEventListener("resize", resize);
       window.removeEventListener("pointermove", onPointerMove);
     };
