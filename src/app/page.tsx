@@ -2,6 +2,7 @@ import { CopyEmailButton } from "@/components/copy-email-button";
 import { Hero } from "@/components/hero";
 import { ProjectsSection } from "@/components/projects-section";
 import { ResumeDocument } from "@/components/resume-document";
+import { ScrollProgress } from "@/components/scroll-progress";
 import { SectionScrollRail } from "@/components/section-scroll-rail";
 import { TryHackMeSection } from "@/components/tryhackme-section";
 import { assetPath } from "@/lib/assets";
@@ -22,6 +23,7 @@ export default function Home() {
 
   return (
     <div className="aero-page">
+      <ScrollProgress />
       <SectionScrollRail sections={scrollSections} />
       <main className="aero-content">
         <Hero profile={profile} pdfPath={pdfPath} />

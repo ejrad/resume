@@ -1,6 +1,8 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import { useState } from "react";
+import { Eye, EyeOff } from "lucide-react";
 import type { Profile } from "@/lib/types";
 
 const InlinePdf = dynamic(() => import("./inline-pdf").then((m) => m.InlinePdf), {
@@ -15,6 +17,7 @@ export function ResumeDocument({
   profile: Profile;
   basePath?: string;
 }) {
+  const [expanded, setExpanded] = useState(false);
   const prefix = basePath.replace(/\/$/, "");
   const pdfPath = `${prefix}/${profile.resumePdf || "ErnestRadayResume.pdf"}`;
   const workerSrc = `${prefix}/pdf.worker.min.mjs`;
@@ -25,6 +28,19 @@ export function ResumeDocument({
         <div className="aero-section-head">
           <h2>Resume</h2>
           <div className="aero-section-actions">
+            <button
+              type="button"
+              className={`aero-btn${expanded ? " aero-btn-secondary is-open" : ""}`}
+              onClick={() => setExpanded((v) => !v)}
+              aria-expanded={expanded}
+              aria-controls="resume-preview-panel"
+            >
+              <span className="icon-morph" aria-hidden="true">
+                <Eye size={16} className="icon-morph-a" />
+                <EyeOff size={16} className="icon-morph-b" />
+              </span>
+              <span>{expanded ? "Hide resume" : "Show resume"}</span>
+            </button>
             <a
               className="aero-btn aero-btn-secondary"
               href={pdfPath}
@@ -43,9 +59,23 @@ export function ResumeDocument({
           </div>
         </div>
 
-        <div className="resume-shell">
-          <InlinePdf file={pdfPath} workerSrc={workerSrc} />
-        </div>
+        {expanded ? (
+          <div id="resume-preview-panel" className="resume-shell resume-wipe">
+            <InlinePdf file={pdfPath} workerSrc={workerSrc} />
+          </div>
+        ) : (
+          <p className="md-collapsed-note">
+            <code>ErnestRadayResume.pdf</code> — collapsed. Click{" "}
+            <button
+              type="button"
+              className="md-inline-trigger"
+              onClick={() => setExpanded(true)}
+            >
+              Show resume
+            </button>{" "}
+            to preview inline.
+          </p>
+        )}
       </div>
     </section>
   );
