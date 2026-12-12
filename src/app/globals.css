@@ -41,7 +41,7 @@ input:focus-visible {
   flex-direction: column;
   height: 100dvh;
   width: 100vw;
-  background: linear-gradient(160deg, #10151c 0%, #16202e 60%, #0f141b 100%);
+  background: var(--kali-wallpaper) center / cover no-repeat, var(--kali-bg);
   user-select: none;
 }
 
