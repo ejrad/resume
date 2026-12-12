@@ -2,33 +2,26 @@
 
 import { useEffect, useRef } from "react";
 
-type Vec3 = [number, number, number];
-
-const PHI = (1 + Math.sqrt(5)) / 2;
-const RAW_VERTS: Vec3[] = [
-  [-1, PHI, 0], [1, PHI, 0], [-1, -PHI, 0], [1, -PHI, 0],
-  [0, -1, PHI], [0, 1, PHI], [0, -1, -PHI], [0, 1, -PHI],
-  [PHI, 0, -1], [PHI, 0, 1], [-PHI, 0, -1], [-PHI, 0, 1],
-];
-const VERTS: Vec3[] = RAW_VERTS.map(([x, y, z]) => {
-  const len = Math.hypot(x, y, z);
-  return [x / len, y / len, z / len];
-});
-const EDGES: [number, number][] = [
-  [0, 11], [0, 5], [0, 1], [0, 7], [0, 10],
-  [1, 5], [5, 11], [11, 10], [10, 7], [7, 1],
-  [3, 9], [3, 4], [3, 2], [3, 6], [3, 8],
-  [4, 9], [9, 8], [8, 6], [6, 2], [2, 4],
-  [1, 9], [5, 4], [11, 2], [10, 6], [7, 8],
-  [0, 1], [3, 2],
+// Brand palette RGB stops for the dot-plane gradient
+const PALETTE: [number, number, number][] = [
+  [156, 176, 128], // #9CB080
+  [97, 135, 100],  // #618764
+  [43, 87, 72],    // #2B5748
 ];
 
-// Minimal 3D orbital ring around the polyhedron
-const RING_STEPS = 48;
-const RING_VERTS: Vec3[] = Array.from({ length: RING_STEPS }, (_, i) => {
-  const a = (i / RING_STEPS) * Math.PI * 2;
-  return [Math.cos(a) * 1.38, Math.sin(a) * 0.28, Math.sin(a) * 1.38];
-});
+function samplePalette(t: number): [number, number, number] {
+  const clamped = Math.max(0, Math.min(1, t));
+  const scaled = clamped * (PALETTE.length - 1);
+  const i = Math.min(PALETTE.length - 2, Math.floor(scaled));
+  const f = scaled - i;
+  const a = PALETTE[i];
+  const b = PALETTE[i + 1];
+  return [
+    Math.round(a[0] + (b[0] - a[0]) * f),
+    Math.round(a[1] + (b[1] - a[1]) * f),
+    Math.round(a[2] + (b[2] - a[2]) * f),
+  ];
+}
 
 export function CyberCanvas3D() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -62,98 +55,76 @@ export function CyberCanvas3D() {
 
     const onPointerMove = (e: PointerEvent) => {
       if (e.pointerType !== "mouse") return;
-      targetMx = (e.clientX / Math.max(width, 1) - 0.5) * 0.45;
-      targetMy = (e.clientY / Math.max(height, 1) - 0.5) * 0.45;
+      targetMx = (e.clientX / Math.max(width, 1) - 0.5) * 0.14;
+      targetMy = (e.clientY / Math.max(height, 1) - 0.5) * 0.08;
     };
 
     resize();
     window.addEventListener("resize", resize, { passive: true });
     window.addEventListener("pointermove", onPointerMove, { passive: true });
 
-    const project = (
-      [vx, vy, vz]: Vec3,
-      cosY: number,
-      sinY: number,
-      cosX: number,
-      sinX: number,
-      cx: number,
-      cy: number,
-      scale: number,
-      fov: number
-    ) => {
-      const x1 = vx * cosY - vz * sinY;
-      const z1 = vx * sinY + vz * cosY;
-      const y2 = vy * cosX - z1 * sinX;
-      const z2 = vy * sinX + z1 * cosX;
-      const depth = fov / (fov + z2);
-      return {
-        x: cx + x1 * scale * depth,
-        y: cy + y2 * scale * depth,
-        z: z2,
-      };
-    };
+    const cols = 30;
+    const rows = 18;
 
     const drawFrame = (time: number) => {
       ctx.clearRect(0, 0, width, height);
 
-      mx += (targetMx - mx) * 0.06;
-      my += (targetMy - my) * 0.06;
+      mx += (targetMx - mx) * 0.05;
+      my += (targetMy - my) * 0.05;
 
-      const t = prefersReduced ? 0.4 : time * 0.00025;
-      const rotY = t + mx;
-      const rotX = t * 0.65 - my;
-
-      const cosY = Math.cos(rotY);
-      const sinY = Math.sin(rotY);
-      const cosX = Math.cos(rotX);
-      const sinX = Math.sin(rotX);
-
-      const scale = Math.min(width, height) * 0.34;
-      const cx = width * 0.78;
-      const cy = height * 0.34;
+      const t = prefersReduced ? 0 : time * 0.0012;
       const fov = 3.2;
+      const tiltX = 0.92 + my; // tilted receding ground/horizon plane
+      const cosX = Math.cos(tiltX);
+      const sinX = Math.sin(tiltX);
+      const cosY = Math.cos(mx);
+      const sinY = Math.sin(mx);
 
-      // Subtle 3D orbital ring
-      const ringProjected = RING_VERTS.map((v) =>
-        project(v, cosY, sinY, cosX, sinX, cx, cy, scale, fov)
-      );
-      ctx.lineWidth = 1;
-      for (let i = 0; i < RING_STEPS; i++) {
-        const p1 = ringProjected[i];
-        const p2 = ringProjected[(i + 1) % RING_STEPS];
-        const avgZ = (p1.z + p2.z) * 0.5;
-        const alpha = Math.max(0.04, Math.min(0.18, 0.11 - avgZ * 0.06));
-        ctx.strokeStyle = `rgba(97, 135, 100, ${alpha.toFixed(3)})`;
-        ctx.beginPath();
-        ctx.moveTo(p1.x, p1.y);
-        ctx.lineTo(p2.x, p2.y);
-        ctx.stroke();
-      }
+      const cx = width * 0.5;
+      const cy = height * 0.44;
+      const spreadX = Math.max(width * 0.72, 680);
+      const spreadZ = 3.2;
 
-      // Polyhedron edges
-      const projected = VERTS.map((v) =>
-        project(v, cosY, sinY, cosX, sinX, cx, cy, scale, fov)
-      );
+      for (let r = 0; r < rows; r++) {
+        const nz = r / (rows - 1); // 0 = far, 1 = near
+        const zBase = (0.5 - nz) * spreadZ;
 
-      for (const [a, b] of EDGES) {
-        const p1 = projected[a];
-        const p2 = projected[b];
-        const avgZ = (p1.z + p2.z) * 0.5;
-        const alpha = Math.max(0.06, Math.min(0.28, 0.18 - avgZ * 0.1));
-        ctx.strokeStyle = `rgba(156, 176, 128, ${alpha.toFixed(3)})`;
-        ctx.beginPath();
-        ctx.moveTo(p1.x, p1.y);
-        ctx.lineTo(p2.x, p2.y);
-        ctx.stroke();
-      }
+        for (let c = 0; c < cols; c++) {
+          const nx = c / (cols - 1); // 0 = left, 1 = right
+          const xBase = (nx - 0.5) * 2.4;
 
-      // Vertices
-      for (const p of projected) {
-        const alpha = Math.max(0.12, Math.min(0.45, 0.28 - p.z * 0.15));
-        ctx.fillStyle = `rgba(156, 176, 128, ${alpha.toFixed(3)})`;
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, 2.2, 0, Math.PI * 2);
-        ctx.fill();
+          const wave = prefersReduced
+            ? 0
+            : Math.sin(nx * 5.2 + t) * 0.055 + Math.cos(nz * 4.4 - t * 0.8) * 0.055;
+          const yBase = 0.22 + wave;
+
+          // Rotate Y (mouse parallax) then X (plane tilt)
+          const x1 = xBase * cosY - zBase * sinY;
+          const z1 = xBase * sinY + zBase * cosY;
+          const y2 = yBase * cosX - z1 * sinX;
+          const z2 = yBase * sinX + z1 * cosX;
+
+          const depth = fov / (fov + z2 + 1.6);
+          if (depth <= 0) continue;
+
+          const sx = cx + x1 * spreadX * 0.45 * depth;
+          const sy = cy + y2 * height * 0.55 * depth;
+          const radius = Math.max(0.9, 2.5 * depth);
+
+          // Gradient across palette from foreground/right (#9CB080) to far/left (#2B5748)
+          const gradT = 1 - (nz * 0.6 + nx * 0.4);
+          const [cr, cg, cb] = samplePalette(gradT);
+
+          // Fade smoothly at far horizon and side edges
+          const edgeFade = Math.sin(nx * Math.PI);
+          const depthFade = Math.pow(nz, 0.75);
+          const alpha = Math.max(0.04, Math.min(0.75, 0.72 * depthFade * edgeFade));
+
+          ctx.fillStyle = `rgba(${cr}, ${cg}, ${cb}, ${alpha.toFixed(3)})`;
+          ctx.beginPath();
+          ctx.arc(sx, sy, radius, 0, Math.PI * 2);
+          ctx.fill();
+        }
       }
 
       if (!prefersReduced) {
