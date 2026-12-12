@@ -54,8 +54,11 @@ export function AboutSection({
                 </li>
                 <li>
                   I&apos;m always learning new cybersecurity concepts by
-                  completing modules on TryHackMe and HackTheBox. I&apos;m
-                  currently using HTB to learn more about Wazuh for CCDC.
+                  completing modules on TryHackMe and HackTheBox.
+                </li>
+                <li>
+                  I&apos;m currently using HTB to master Wazuh for CCDC and THM
+                  for foundational learning.
                 </li>
                 <li>
                   My OS of choice is EndeavourOS with Hyprland. Check out my{" "}
