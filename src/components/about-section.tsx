@@ -16,15 +16,6 @@ export function AboutSection({
       <div className="aero-band-inner">
         <Reveal>
           <div className="about-intro-row">
-            <div className="about-intro-copy">
-              <div className="aero-section-head">
-                <h2>About</h2>
-              </div>
-              {profile.summary ? (
-                <p className="about-summary md-quote">{profile.summary}</p>
-              ) : null}
-            </div>
-
             <div className="about-avatar-wrap">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
@@ -34,6 +25,41 @@ export function AboutSection({
                 loading="lazy"
                 decoding="async"
               />
+            </div>
+
+            <div className="about-intro-copy">
+              <div className="aero-section-head">
+                <h2>About</h2>
+              </div>
+              <p className="about-summary md-quote">
+                Computer Science student at James Madison University focusing on
+                improving my skills in cybersecurity.
+              </p>
+              <ul className="about-bullets">
+                <li>
+                  CCDC Intrusion Detection &amp; Logging Lead for JMU Cyber
+                  Defense Club.
+                </li>
+                <li>
+                  Former hobbyist game developer with millions of plays and over
+                  $20k revenue.
+                </li>
+                <li>
+                  Agentic Development enthusiast, creating new projects every
+                  week.
+                </li>
+                <li>
+                  My OS of choice is EndeavourOS with Hyprland. Check out my{" "}
+                  <a
+                    href="https://github.com/ejrad/dotfiles"
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    dotfiles
+                  </a>
+                  !
+                </li>
+              </ul>
             </div>
           </div>
         </Reveal>
