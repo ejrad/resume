@@ -1,4 +1,3 @@
-import { ExternalLink } from "lucide-react";
 import { Reveal } from "@/components/reveal";
 import { assetPath } from "@/lib/assets";
 import type { Profile } from "@/lib/types";
@@ -24,12 +23,13 @@ export function CertificationsSection({
           {certs.length > 0 ? (
             <ul className="cert-grid">
               {certs.map((cert) => (
-                <li key={cert.name} className="cert-card cyber-card">
+                <li key={cert.name} className="cert-card">
                   <a
                     href={cert.credlyUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="cert-link"
+                    className="cert-badge-link"
+                    aria-label={`${cert.name} — verify on Credly`}
                   >
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
@@ -39,14 +39,8 @@ export function CertificationsSection({
                       loading="lazy"
                       decoding="async"
                     />
-                    <div className="cert-info">
-                      <h3>{cert.name}</h3>
-                      {cert.issuer ? <p className="cert-issuer">{cert.issuer}</p> : null}
-                      <span className="cert-verify">
-                        Verify on Credly <ExternalLink size={12} aria-hidden="true" />
-                      </span>
-                    </div>
                   </a>
+                  <h3 className="cert-title">{cert.name}</h3>
                 </li>
               ))}
             </ul>

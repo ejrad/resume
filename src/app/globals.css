@@ -631,69 +631,45 @@ a:hover {
 /* ── Certifications (Credly Badges) ────────────────────── */
 
 .cert-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .cert-card {
-  padding: 0;
-}
-
-.cert-link {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 1rem;
-  padding: 1rem 1.15rem;
-  text-decoration: none;
-  color: inherit;
+  text-align: center;
+  gap: 0.7rem;
 }
 
-.cert-link:hover {
-  text-decoration: none;
+.cert-badge-link {
+  display: inline-block;
+  line-height: 0;
+  border-radius: 12px;
 }
 
 .cert-badge {
-  width: 64px;
-  height: 64px;
+  width: 168px;
+  height: 168px;
   object-fit: contain;
-  flex-shrink: 0;
-  border-radius: 8px;
+  display: block;
+  transition: transform 220ms var(--ease-spring);
 }
 
-.cert-info h3 {
+.cert-title {
   margin: 0;
   font-size: 0.96rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--ink);
 }
 
-.cert-issuer {
-  margin: 0.2rem 0 0;
-  font-size: 0.82rem;
-  color: var(--ink-soft);
-}
-
-.cert-verify {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.3rem;
-  margin-top: 0.4rem;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  font-weight: 600;
-  color: var(--accent);
-}
-
-.cert-verify svg {
-  transition: transform 180ms var(--ease-out-expo);
-}
-
 .cert-subsection {
-  margin-top: 1.5rem;
+  margin-top: 1.75rem;
 }
 
 .cert-progress-list {
@@ -735,8 +711,8 @@ a:hover {
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .cert-card:hover .cert-verify svg {
-    transform: translate(2px, -2px);
+  .cert-badge-link:hover .cert-badge {
+    transform: scale(1.05);
   }
 }
 
