@@ -1,12 +1,12 @@
 {
   "live": true,
   "username": "ernestjraday",
-  "fetchedAt": "2026-12-12T02:52:21.549Z",
+  "fetchedAt": "2026-12-12T08:38:29.233Z",
   "stats": {
-    "streak": "1 days",
-    "rank": "Top 15%",
-    "badges": 9,
-    "completedRooms": 57,
+    "streak": "2 days",
+    "rank": 307311,
+    "badges": 10,
+    "completedRooms": 59,
     "level": "[0x8]",
     "profileImage": "https://lh3.googleusercontent.com/a/ACg8ocI-Nk_KQcdfbVeuRAn838R5KVFVWVPeOvlocWiY-MJapExEcA=s200-c"
   },
@@ -487,6 +487,24 @@
       "difficulty": "easy",
       "completedAt": null,
       "localImage": "assets/rooms/mrphisher.png"
+    },
+    {
+      "code": "cryptographybasics",
+      "title": "Cryptography Basics",
+      "image": "https://cdn-images.tryhackme.com/room-icons/cryptographybasics-1785241444536.png",
+      "url": "https://tryhackme.com/room/cryptographybasics",
+      "difficulty": "easy",
+      "completedAt": null,
+      "localImage": "assets/rooms/cryptographybasics.png"
+    },
+    {
+      "code": "training",
+      "title": "Training Impact on Teams",
+      "image": "https://cdn-images.tryhackme.com/room-icons/training-1785241453838.png",
+      "url": "https://tryhackme.com/room/training",
+      "difficulty": "info",
+      "completedAt": null,
+      "localImage": "assets/rooms/training.png"
     },
     {
       "code": "exploringwazuh",
@@ -1002,6 +1020,24 @@
       "difficulty": "easy",
       "completedAt": null,
       "localImage": "assets/rooms/mrphisher.png"
+    },
+    {
+      "code": "cryptographybasics",
+      "title": "Cryptography Basics",
+      "image": "https://cdn-images.tryhackme.com/room-icons/cryptographybasics-1785241444536.png",
+      "url": "https://tryhackme.com/room/cryptographybasics",
+      "difficulty": "easy",
+      "completedAt": null,
+      "localImage": "assets/rooms/cryptographybasics.png"
+    },
+    {
+      "code": "training",
+      "title": "Training Impact on Teams",
+      "image": "https://cdn-images.tryhackme.com/room-icons/training-1785241453838.png",
+      "url": "https://tryhackme.com/room/training",
+      "difficulty": "info",
+      "completedAt": null,
+      "localImage": "assets/rooms/training.png"
     },
     {
       "code": "exploringwazuh",
