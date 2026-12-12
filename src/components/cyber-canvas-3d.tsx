@@ -45,8 +45,8 @@ export function CyberCanvas3D() {
 
     const resize = () => {
       dpr = Math.min(window.devicePixelRatio || 1, 2);
-      width = window.innerWidth;
-      height = window.innerHeight;
+      width = canvas.clientWidth || window.innerWidth;
+      height = canvas.clientHeight || window.innerHeight;
       canvas.width = Math.floor(width * dpr);
       canvas.height = Math.floor(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -72,30 +72,30 @@ export function CyberCanvas3D() {
       my += (targetMy - my) * 0.05;
 
       const t = prefersReduced ? 0 : time * 0.001;
-      const fov = 1.8;
-      // Camera positioned just above the plane, looking straight ahead toward the horizon
-      const tiltX = 0.14 + my;
+      const fov = 1.6;
+      // Right above the plane, looking forward and down ~5 degrees
+      const tiltX = (5 * Math.PI) / 180 + my;
       const cosX = Math.cos(tiltX);
       const sinX = Math.sin(tiltX);
       const cosY = Math.cos(mx);
       const sinY = Math.sin(mx);
 
       const cx = width * 0.5;
-      const horizonY = height * 0.32;
-      const scale = Math.max(width, height) * 0.82;
+      const horizonY = height * 0.42;
+      const scale = Math.max(width, height) * 0.85;
 
       for (let r = 0; r < rows; r++) {
         const nz = r / (rows - 1); // 0 = far horizon, 1 = near foreground
-        const zBase = (1 - nz) * 4.5 + 0.35;
+        const zBase = (1 - nz) * 4.8 + 0.25;
 
         for (let c = 0; c < cols; c++) {
           const nx = c / (cols - 1); // 0 = left, 1 = right
-          const xBase = (nx - 0.5) * 4.8;
+          const xBase = (nx - 0.5) * 5.2;
 
           const wave = prefersReduced
             ? 0
-            : Math.sin(nx * 6 + t) * 0.03 + Math.cos(nz * 5 - t * 0.8) * 0.03;
-          const yBase = 0.24 + wave;
+            : Math.sin(nx * 6 + t) * 0.025 + Math.cos(nz * 5 - t * 0.8) * 0.025;
+          const yBase = 0.09 + wave;
 
           const x1 = xBase * cosY - zBase * sinY;
           const z1 = xBase * sinY + zBase * cosY;
