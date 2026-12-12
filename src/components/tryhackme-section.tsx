@@ -1,6 +1,7 @@
 import { CountUp } from "@/components/count-up";
 import { Reveal } from "@/components/reveal";
 import { RoomGrid } from "@/components/room-grid";
+import { ScrambleText } from "@/components/scramble-text";
 import { formatFetchedAt } from "@/lib/data";
 import type { Profile, ThmData } from "@/lib/types";
 
@@ -30,7 +31,9 @@ export function TryHackMeSection({
       <div className="aero-band-inner">
         <Reveal>
           <div className="aero-section-head">
-            <h2>TryHackMe Practice</h2>
+            <h2>
+              <ScrambleText text="TryHackMe Practice" />
+            </h2>
             {thmUser ? (
               <a
                 className="aero-btn aero-btn-secondary"

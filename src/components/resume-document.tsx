@@ -4,6 +4,7 @@ import dynamic from "next/dynamic";
 import { useState } from "react";
 import { Eye, EyeOff } from "lucide-react";
 import { Reveal } from "@/components/reveal";
+import { ScrambleText } from "@/components/scramble-text";
 import type { Profile } from "@/lib/types";
 
 const InlinePdf = dynamic(() => import("./inline-pdf").then((m) => m.InlinePdf), {
@@ -28,7 +29,9 @@ export function ResumeDocument({
       <div className="aero-band-inner">
         <Reveal>
           <div className="aero-section-head">
-            <h2>Resume</h2>
+            <h2>
+              <ScrambleText text="Resume" />
+            </h2>
           </div>
 
           <div className="aero-section-actions" style={{ marginBottom: expanded ? "1.25rem" : 0 }}>

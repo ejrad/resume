@@ -1,4 +1,5 @@
 import { Reveal } from "@/components/reveal";
+import { ScrambleText } from "@/components/scramble-text";
 import { assetPath } from "@/lib/assets";
 import type { Profile } from "@/lib/types";
 
@@ -17,7 +18,9 @@ export function CertificationsSection({
       <div className="aero-band-inner">
         <Reveal>
           <div className="aero-section-head">
-            <h2>Certifications</h2>
+            <h2>
+              <ScrambleText text="Certifications" />
+            </h2>
           </div>
 
           {certs.length > 0 ? (
@@ -40,7 +43,9 @@ export function CertificationsSection({
                       decoding="async"
                     />
                   </a>
-                  <h3 className="cert-title">{cert.name}</h3>
+                  <h3 className="cert-title">
+                    <ScrambleText text={cert.name} />
+                  </h3>
                 </li>
               ))}
             </ul>

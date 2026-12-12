@@ -6,6 +6,7 @@ import { Navbar } from "@/components/navbar";
 import { ProjectsSection } from "@/components/projects-section";
 import { ResumeDocument } from "@/components/resume-document";
 import { Reveal } from "@/components/reveal";
+import { ScrambleText } from "@/components/scramble-text";
 import { ScrollProgress } from "@/components/scroll-progress";
 import { TryHackMeSection } from "@/components/tryhackme-section";
 import { assetPath } from "@/lib/assets";
@@ -33,7 +34,9 @@ export default function Home() {
           <div className="aero-band-inner">
             <Reveal>
               <div className="aero-section-head">
-                <h2>Contact</h2>
+                <h2>
+                  <ScrambleText text="Contact" />
+                </h2>
                 {profile.email ? <CopyEmailButton email={profile.email} /> : null}
               </div>
               <div className="aero-footer-body">

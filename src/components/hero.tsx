@@ -1,5 +1,5 @@
 import { CopyEmailButton } from "@/components/copy-email-button";
-import { TypedRole } from "@/components/typed-role";
+import { ScrambleText } from "@/components/scramble-text";
 import type { Profile } from "@/lib/types";
 
 export function Hero({
@@ -13,11 +13,18 @@ export function Hero({
     <section id="top" className="cyber-hero">
       <div className="cyber-hero-grid hero-reveal">
         <div className="cyber-hero-copy">
-          <h1>{profile.name}</h1>
+          <h1>
+            <ScrambleText text={profile.name} immediate charMs={34} />
+          </h1>
 
-          <TypedRole />
-
-          <p className="cyber-hero-lead">{profile.tagline}</p>
+          <p className="cyber-hero-lead">
+            <ScrambleText
+              text={profile.tagline}
+              immediate
+              delay={180}
+              charMs={18}
+            />
+          </p>
 
           <div className="aero-cta-row">
             <a

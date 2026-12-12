@@ -1,5 +1,6 @@
 import { GithubCommitTicker } from "@/components/github-commit-ticker";
 import { Reveal } from "@/components/reveal";
+import { ScrambleText } from "@/components/scramble-text";
 import { parseProject } from "@/lib/projects";
 import type { Profile } from "@/lib/types";
 
@@ -18,7 +19,9 @@ export function ProjectsSection({
       <div className="aero-band-inner">
         <Reveal>
           <div className="aero-section-head">
-            <h2>Projects</h2>
+            <h2>
+              <ScrambleText text="Projects" />
+            </h2>
             {profile.github ? (
               <a
                 className="aero-btn aero-btn-secondary"
@@ -42,7 +45,9 @@ export function ProjectsSection({
               return (
                 <li key={project.name} className="project-card">
                   <div className="project-card-top">
-                    <h3 className="project-card-title">{project.name}</h3>
+                    <h3 className="project-card-title">
+                      <ScrambleText text={project.name} />
+                    </h3>
                     {project.dateRange ? (
                       <span className="project-card-date">{project.dateRange}</span>
                     ) : null}
