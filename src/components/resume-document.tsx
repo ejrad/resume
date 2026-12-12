@@ -20,30 +20,31 @@ export function ResumeDocument({
   const workerSrc = `${prefix}/pdf.worker.min.mjs`;
 
   return (
-    <section id="resume" className="aero-band aero-band-resume">
+    <section id="resume" className="aero-band">
       <div className="aero-band-inner">
         <div className="aero-section-head">
-          <div>
-            <p className="aero-eyebrow">Document</p>
-            <h2>Resume</h2>
+          <h2>Resume</h2>
+          <div className="aero-section-actions">
+            <a
+              className="aero-btn aero-btn-secondary"
+              href={pdfPath}
+              download="ErnestRadayResume.pdf"
+            >
+              Download PDF
+            </a>
+            <a
+              className="aero-btn aero-btn-secondary"
+              href={pdfPath}
+              target="_blank"
+              rel="noreferrer"
+            >
+              Open in tab
+            </a>
           </div>
         </div>
 
-        <div className="aero-window">
-          <div className="aero-titlebar">
-            <span>ErnestRadayResume.pdf</span>
-          </div>
-          <div className="aero-window-body">
-            <div className="aero-window-actions">
-              <a className="aero-btn" href={pdfPath} download="ErnestRadayResume.pdf">
-                Download PDF
-              </a>
-              <a className="aero-btn aero-btn-chrome" href={pdfPath} target="_blank" rel="noreferrer">
-                Open in tab
-              </a>
-            </div>
-            <InlinePdf file={pdfPath} workerSrc={workerSrc} />
-          </div>
+        <div className="resume-shell">
+          <InlinePdf file={pdfPath} workerSrc={workerSrc} />
         </div>
       </div>
     </section>

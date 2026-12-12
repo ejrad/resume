@@ -1,3 +1,4 @@
+import { CopyEmailButton } from "@/components/copy-email-button";
 import { Hero } from "@/components/hero";
 import { ProjectsSection } from "@/components/projects-section";
 import { ResumeDocument } from "@/components/resume-document";
@@ -29,38 +30,37 @@ export default function Home() {
         <ProjectsSection profile={profile} robloxData={robloxData} />
         <footer id="contact" className="aero-band aero-band-footer">
           <div className="aero-band-inner">
-            <p className="aero-eyebrow">Contact</p>
-            <div className="aero-window">
-              <div className="aero-titlebar">
-                <span>
-                  {profile.name}
-                  {profile.location ? ` · ${profile.location}` : ""}
-                </span>
-              </div>
-              <div className="aero-window-body aero-footer-body">
-                <ul>
-                  {profile.email ? (
-                    <li>
-                      <a href={`mailto:${profile.email}`}>{profile.email}</a>
-                    </li>
-                  ) : null}
-                  {profile.github ? (
-                    <li>
-                      <a href={`https://github.com/${profile.github}`}>GitHub</a>
-                    </li>
-                  ) : null}
-                  {profile.linkedin ? (
-                    <li>
-                      <a href={profile.linkedin}>LinkedIn</a>
-                    </li>
-                  ) : null}
-                  {profile.tryhackme.username && profile.tryhackme.username !== "REPLACE_ME" ? (
-                    <li>
-                      <a href={`https://tryhackme.com/p/${profile.tryhackme.username}`}>TryHackMe</a>
-                    </li>
-                  ) : null}
-                </ul>
-              </div>
+            <div className="aero-section-head">
+              <h2>Contact</h2>
+              {profile.email ? <CopyEmailButton email={profile.email} /> : null}
+            </div>
+            <div className="aero-footer-body">
+              <p className="footer-identity">
+                {profile.name}
+                {profile.location ? ` · ${profile.location}` : ""}
+              </p>
+              <ul>
+                {profile.email ? (
+                  <li>
+                    <a href={`mailto:${profile.email}`}>{profile.email}</a>
+                  </li>
+                ) : null}
+                {profile.github ? (
+                  <li>
+                    <a href={`https://github.com/${profile.github}`}>GitHub</a>
+                  </li>
+                ) : null}
+                {profile.linkedin ? (
+                  <li>
+                    <a href={profile.linkedin}>LinkedIn</a>
+                  </li>
+                ) : null}
+                {profile.tryhackme.username && profile.tryhackme.username !== "REPLACE_ME" ? (
+                  <li>
+                    <a href={`https://tryhackme.com/p/${profile.tryhackme.username}`}>TryHackMe</a>
+                  </li>
+                ) : null}
+              </ul>
             </div>
           </div>
         </footer>

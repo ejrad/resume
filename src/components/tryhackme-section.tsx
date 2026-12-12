@@ -28,16 +28,13 @@ export function TryHackMeSection({
         : String(thm.stats.rank);
 
   return (
-    <section id="tryhackme" className="aero-band aero-band-thm">
+    <section id="tryhackme" className="aero-band">
       <div className="aero-band-inner">
         <div className="aero-section-head">
-          <div>
-            <p className="aero-eyebrow">Live trail</p>
-            <h2>Practice</h2>
-          </div>
+          <h2>Practice</h2>
           {thmUser ? (
             <a
-              className="aero-btn aero-btn-leaf"
+              className="aero-btn aero-btn-secondary"
               href={`https://tryhackme.com/p/${thmUser}`}
               target="_blank"
               rel="noreferrer"
@@ -47,46 +44,33 @@ export function TryHackMeSection({
           ) : null}
         </div>
 
-        <div className="aero-window" style={{ marginBottom: "1.5rem" }}>
-          <div className="aero-titlebar">
-            <span>TryHackMe · Stats</span>
-          </div>
-          <div className="aero-window-body">
-            <ul className="thm-stats">
-              <li>
-                <dl>
-                  <dt>Rank</dt>
-                  <dd>{rank}</dd>
-                </dl>
-              </li>
-              <li>
-                <dl>
-                  <dt>Rooms</dt>
-                  <dd>{roomCount}</dd>
-                </dl>
-              </li>
-              <li>
-                <dl>
-                  <dt>Level</dt>
-                  <dd>{thm.stats.level ?? "—"}</dd>
-                </dl>
-              </li>
-            </ul>
-          </div>
-        </div>
+        <ul className="thm-stats">
+          <li>
+            <dl>
+              <dt>Rank</dt>
+              <dd>{rank}</dd>
+            </dl>
+          </li>
+          <li>
+            <dl>
+              <dt>Rooms</dt>
+              <dd>{roomCount}</dd>
+            </dl>
+          </li>
+          <li>
+            <dl>
+              <dt>Level</dt>
+              <dd>{thm.stats.level ?? "—"}</dd>
+            </dl>
+          </li>
+        </ul>
 
-        <div className="aero-window">
-          <div className="aero-titlebar">
-            <span>Completed rooms · {rooms.length}</span>
-          </div>
-          <div className="aero-window-body">
-            <RoomGrid rooms={rooms} basePath={basePath} />
-            <p className="thm-meta">
-              {thm.live ? "Live sync" : "Cached data"}
-              {thm.fetchedAt ? ` · updated ${formatFetchedAt(thm.fetchedAt)}` : ""}
-            </p>
-          </div>
-        </div>
+        <RoomGrid rooms={rooms} basePath={basePath} />
+
+        <p className="thm-meta">
+          {thm.live ? "Live sync" : "Cached data"}
+          {thm.fetchedAt ? ` · updated ${formatFetchedAt(thm.fetchedAt)}` : ""}
+        </p>
       </div>
     </section>
   );
