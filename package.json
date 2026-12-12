@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "next dev -p 43127",
     "build": "next build",
-    "postbuild": "prettier --write \"out/**/*.html\" --html-whitespace-sensitivity css",
+    "postbuild": "prettier --write \"out/**/*.html\" --ignore-path .prettierignore --html-whitespace-sensitivity css",
     "start": "next start -p 43127",
     "lint": "eslint",
     "update": "node scripts/update.mjs",
