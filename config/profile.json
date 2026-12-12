@@ -69,7 +69,7 @@
       "Lua/LuaU"
     ],
     "Cybersecurity Tools": [
-      "Wazuh Management (Custom Rules & Dashboards)",
+      "Wazuh",
       "Splunk",
       "Velociraptor",
       "Alert Triage",
@@ -85,12 +85,11 @@
       "Cursor"
     ],
     "Currently Learning": [
-      "C",
-      "Assembly",
       "Kali Tools",
       "Reverse Engineering",
       "Advanced Linux",
-      "HackTheBox Labs"
+      "HackTheBox Challenges",
+      "TryHackMe Challenges"
     ]
   },
   "certifications": [
