@@ -23,7 +23,7 @@ export default function Home() {
       <ScrollProgress />
       <Navbar github={profile.github} />
       <main className="aero-content">
-        <Hero profile={profile} thm={thm} pdfPath={pdfPath} />
+        <Hero profile={profile} pdfPath={pdfPath} />
         <AboutSection profile={profile} />
         <ResumeDocument profile={profile} basePath={basePath} />
         <CertificationsSection profile={profile} basePath={basePath} />

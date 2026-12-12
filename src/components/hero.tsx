@@ -1,15 +1,12 @@
 import { CopyEmailButton } from "@/components/copy-email-button";
-import { InteractiveTerminal } from "@/components/interactive-terminal";
 import { TypedRole } from "@/components/typed-role";
-import type { Profile, ThmData } from "@/lib/types";
+import type { Profile } from "@/lib/types";
 
 export function Hero({
   profile,
-  thm,
   pdfPath,
 }: {
   profile: Profile;
-  thm: ThmData;
   pdfPath: string;
 }) {
   return (
@@ -41,8 +38,6 @@ export function Hero({
             </a>
           </div>
         </div>
-
-        <InteractiveTerminal profile={profile} thm={thm} />
       </div>
     </section>
   );
