@@ -8,11 +8,8 @@ export function AboutSection({ profile }: { profile: Profile }) {
     <section id="about" className="aero-band">
       <div className="aero-band-inner">
         <Reveal>
-          <div className="sec-head">
-            <div>
-              <p className="sec-label">01 // about &amp; background</p>
-              <h2>Security-minded, systems-grounded</h2>
-            </div>
+          <div className="aero-section-head">
+            <h2>About</h2>
           </div>
           {profile.summary ? (
             <p className="about-summary md-quote">{profile.summary}</p>
@@ -54,7 +51,7 @@ export function AboutSection({ profile }: { profile: Profile }) {
 
           {skillEntries.length > 0 ? (
             <Reveal delay={160} className="about-col">
-              <h3 className="subhead">Skills &amp; Certifications</h3>
+              <h3 className="subhead">Skills</h3>
               <div className="skills-stack">
                 {skillEntries.map(([group, items]) => (
                   <div key={group} className="cyber-card skill-group">

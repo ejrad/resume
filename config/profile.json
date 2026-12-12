@@ -88,12 +88,9 @@
       "Networking",
       "Advanced Linux",
       "HackTheBox Labs"
-    ],
-    "Certifications": [
-      "TryHackMe Pre-Security SEC0",
-      "Studying CompTIA Security+ & THM SOC Level 1"
     ]
   },
+  "certifications": [],
   "education": [
     {
       "school": "James Madison University",

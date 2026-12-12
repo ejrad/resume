@@ -28,10 +28,7 @@ export function ResumeDocument({
       <div className="aero-band-inner">
         <Reveal>
           <div className="aero-section-head">
-            <div>
-              <p className="sec-label">02 // resume</p>
-              <h2>Curriculum Vitae</h2>
-            </div>
+            <h2>Resume</h2>
             <div className="aero-section-actions">
               <button
                 type="button"
@@ -46,21 +43,25 @@ export function ResumeDocument({
                 </span>
                 <span>{expanded ? "Hide resume" : "Show resume"}</span>
               </button>
-              <a
-                className="aero-btn aero-btn-secondary"
-                href={pdfPath}
-                download="ErnestRadayResume.pdf"
-              >
-                Download PDF
-              </a>
-              <a
-                className="aero-btn aero-btn-secondary"
-                href={pdfPath}
-                target="_blank"
-                rel="noreferrer"
-              >
-                Open in tab
-              </a>
+              {expanded ? (
+                <>
+                  <a
+                    className="aero-btn aero-btn-secondary resume-action-in"
+                    href={pdfPath}
+                    download="ErnestRadayResume.pdf"
+                  >
+                    Download PDF
+                  </a>
+                  <a
+                    className="aero-btn aero-btn-secondary resume-action-in"
+                    href={pdfPath}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    Open in tab
+                  </a>
+                </>
+              ) : null}
             </div>
           </div>
 
@@ -68,19 +69,7 @@ export function ResumeDocument({
             <div id="resume-preview-panel" className="resume-shell resume-wipe">
               <InlinePdf file={pdfPath} workerSrc={workerSrc} />
             </div>
-          ) : (
-            <p className="md-collapsed-note">
-              <code>ErnestRadayResume.pdf</code> — collapsed. Click{" "}
-              <button
-                type="button"
-                className="md-inline-trigger"
-                onClick={() => setExpanded(true)}
-              >
-                Show resume
-              </button>{" "}
-              to preview inline.
-            </p>
-          )}
+          ) : null}
         </Reveal>
       </div>
     </section>

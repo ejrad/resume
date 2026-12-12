@@ -492,6 +492,7 @@ a:hover {
   border-radius: 8px;
   cursor: pointer;
   border: 1px solid var(--accent);
+  box-shadow: inset 0 1px 0 rgba(242, 246, 238, 0.28), 0 2px 8px rgba(0, 0, 0, 0.2);
   white-space: nowrap;
   transition:
     background-color 160ms ease-out,
@@ -667,6 +668,7 @@ a:hover {
   border-radius: 10px;
   background: var(--bg-deep);
   border: 1px solid var(--border-soft);
+  box-shadow: inset 0 1px 0 rgba(242, 246, 238, 0.06);
   transition:
     border-color 180ms ease-out,
     transform 220ms var(--ease-spring);
@@ -753,6 +755,66 @@ a:hover {
   padding: 0.2rem 0.55rem;
 }
 
+/* ── Certifications (Credly Badges) ────────────────────── */
+
+.cert-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cert-card {
+  padding: 0;
+}
+
+.cert-link {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.15rem;
+  text-decoration: none;
+  color: inherit;
+}
+
+.cert-link:hover {
+  text-decoration: none;
+}
+
+.cert-badge {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+  flex-shrink: 0;
+  border-radius: 8px;
+}
+
+.cert-info h3 {
+  margin: 0;
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.cert-issuer {
+  margin: 0.2rem 0 0;
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+}
+
+.cert-verify {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin-top: 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
 /* ── Resume PDF (Collapsed by default + wipe reveal) ────── */
 
 .resume-shell {
@@ -760,56 +822,32 @@ a:hover {
   border-radius: 10px;
   background: var(--bg-deep);
   border: 1px solid var(--border);
+  box-shadow: inset 0 1px 0 rgba(242, 246, 238, 0.06);
 }
 
 .resume-wipe {
-  animation: mask-wipe-in 460ms var(--ease-out-expo) both;
+  animation: mask-wipe-in 420ms var(--ease-out-expo) both;
 }
 
-.md-collapsed-note {
-  margin: 0;
-  padding: 0.95rem 1.15rem;
-  border-radius: 8px;
-  background: var(--bg-deep);
-  border: 1px dashed var(--border);
-  font-size: 0.9rem;
-  color: var(--ink-soft);
-}
-
-.md-collapsed-note code {
-  font-family: var(--font-mono);
-  font-size: 0.84rem;
-  color: var(--accent);
-}
-
-.md-inline-trigger {
-  background: none;
-  border: 0;
-  padding: 0;
-  font: inherit;
-  font-weight: 600;
-  color: var(--accent);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  cursor: pointer;
-}
-
-.md-inline-trigger:hover {
-  color: var(--ink);
+.resume-action-in {
+  animation: mask-wipe-in 260ms var(--ease-out-expo) both;
 }
 
 .resume-inline {
   display: flex;
   flex-direction: column;
-  align-items: stretch;
+  align-items: center;
   width: 100%;
   gap: 1rem;
 }
 
 .resume-page {
+  width: fit-content;
+  max-width: 100%;
   border-radius: 4px;
   overflow: hidden;
   background: #ffffff;
+  animation: mask-wipe-in 460ms var(--ease-out-expo) both;
 }
 
 .muted {
@@ -1212,6 +1250,8 @@ a:hover {
 
   .hero-reveal,
   .resume-wipe,
+  .resume-action-in,
+  .resume-page,
   .cyber-status-dot,
   .hero-caret,
   .term-entry,

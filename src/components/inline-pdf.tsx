@@ -31,7 +31,7 @@ export function InlinePdf({ file, workerSrc }: { file: string; workerSrc: string
 
   const measure = useCallback(() => {
     if (!shellRef.current) return;
-    const next = Math.min(Math.floor(shellRef.current.clientWidth), 800);
+    const next = Math.floor(shellRef.current.clientWidth);
     setWidth(Math.max(next, 280));
   }, []);
 

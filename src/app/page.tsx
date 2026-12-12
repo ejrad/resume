@@ -1,4 +1,5 @@
 import { AboutSection } from "@/components/about-section";
+import { CertificationsSection } from "@/components/certifications-section";
 import { CopyEmailButton } from "@/components/copy-email-button";
 import { Hero } from "@/components/hero";
 import { Navbar } from "@/components/navbar";
@@ -25,16 +26,14 @@ export default function Home() {
         <Hero profile={profile} thm={thm} pdfPath={pdfPath} />
         <AboutSection profile={profile} />
         <ResumeDocument profile={profile} basePath={basePath} />
+        <CertificationsSection profile={profile} basePath={basePath} />
         <TryHackMeSection profile={profile} thm={thm} basePath={basePath} />
         <ProjectsSection profile={profile} />
         <footer id="contact" className="aero-band aero-band-footer">
           <div className="aero-band-inner">
             <Reveal>
               <div className="aero-section-head">
-                <div>
-                  <p className="sec-label">05 // contact</p>
-                  <h2>Get in touch</h2>
-                </div>
+                <h2>Contact</h2>
                 {profile.email ? <CopyEmailButton email={profile.email} /> : null}
               </div>
               <div className="aero-footer-body">

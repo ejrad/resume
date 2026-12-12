@@ -18,10 +18,7 @@ export function ProjectsSection({
       <div className="aero-band-inner">
         <Reveal>
           <div className="aero-section-head">
-            <div>
-              <p className="sec-label">04 // projects &amp; tooling</p>
-              <h2>Shipped &amp; Building</h2>
-            </div>
+            <h2>Projects</h2>
             {profile.github ? (
               <a
                 className="aero-btn aero-btn-secondary"

@@ -30,10 +30,7 @@ export function TryHackMeSection({
       <div className="aero-band-inner">
         <Reveal>
           <div className="aero-section-head">
-            <div>
-              <p className="sec-label">03 // practice &amp; labs</p>
-              <h2>TryHackMe Trail</h2>
-            </div>
+            <h2>Practice</h2>
             {thmUser ? (
               <a
                 className="aero-btn aero-btn-secondary"

@@ -13,6 +13,13 @@ export type Project = {
   showCommitTicker?: boolean;
 };
 
+export type Certification = {
+  name: string;
+  issuer?: string;
+  image: string;
+  credlyUrl: string;
+};
+
 export type Education = {
   school: string;
   detail: string;
@@ -39,6 +46,7 @@ export type Profile = {
   experience: Experience[];
   projects: Project[];
   skills: Record<string, string[]>;
+  certifications?: Certification[];
   education: Education[];
   recentRoomsLimit?: number;
 };
