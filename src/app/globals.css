@@ -270,42 +270,6 @@ a:hover {
   margin: 0 auto;
 }
 
-.cyber-status {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.55rem;
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  font-weight: 500;
-  color: var(--accent);
-  padding: 0.3rem 0.75rem;
-  border-radius: 999px;
-  background: rgba(43, 87, 72, 0.45);
-  border: 1px solid var(--border);
-  margin-bottom: 1rem;
-}
-
-.cyber-status-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--accent);
-  box-shadow: 0 0 0 0 rgba(156, 176, 128, 0.7);
-  animation: status-pulse 2.2s ease-out infinite;
-}
-
-@keyframes status-pulse {
-  0% {
-    box-shadow: 0 0 0 0 rgba(156, 176, 128, 0.65);
-  }
-  70% {
-    box-shadow: 0 0 0 8px rgba(156, 176, 128, 0);
-  }
-  100% {
-    box-shadow: 0 0 0 0 rgba(156, 176, 128, 0);
-  }
-}
-
 .cyber-hero-copy h1 {
   margin: 0;
   font-size: clamp(2.4rem, 5vw, 3.6rem);
@@ -1264,7 +1228,6 @@ a:hover {
   .resume-wipe,
   .resume-action-in,
   .resume-page,
-  .cyber-status-dot,
   .hero-caret,
   .room-list li,
   .aero-ticker-track--scrolling {

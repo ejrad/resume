@@ -13,11 +13,6 @@ export function Hero({
     <section id="top" className="cyber-hero">
       <div className="cyber-hero-grid hero-reveal">
         <div className="cyber-hero-copy">
-          <span className="cyber-status">
-            <span className="cyber-status-dot" aria-hidden="true" />
-            JMU NCCDC &apos;27 · Blue Team &amp; CS
-          </span>
-
           <h1>{profile.name}</h1>
 
           <TypedRole />
