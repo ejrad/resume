@@ -31,7 +31,7 @@ export function AboutSection({
               <div className="aero-section-head">
                 <h2>About</h2>
               </div>
-              <p className="about-summary md-quote">
+              <p className="about-summary">
                 Computer Science student at James Madison University focusing on
                 improving my skills in cybersecurity.
               </p>

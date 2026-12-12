@@ -501,7 +501,6 @@ a:hover {
   margin: 0 0 0.75rem;
   color: var(--ink);
   font-weight: 500;
-  max-width: 64ch;
   font-size: 1rem;
 }
 
