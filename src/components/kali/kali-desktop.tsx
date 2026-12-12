@@ -2,7 +2,7 @@
 
 import { useEffect, useState, type ReactNode } from "react";
 import { FolderGit2, Mail, Shield, Terminal } from "lucide-react";
-import type { Profile, RobloxDataMap, ThmData } from "@/lib/types";
+import type { Profile, ThmData } from "@/lib/types";
 import { ContactApp } from "./apps/contact-app";
 import { ProjectsApp } from "./apps/projects-app";
 import { ResumeApp } from "./apps/resume-app";
@@ -102,12 +102,10 @@ const clockFormatter = new Intl.DateTimeFormat("en-US", {
 export function KaliDesktop({
   profile,
   thm,
-  robloxData,
   basePath = "",
 }: {
   profile: Profile;
   thm: ThmData;
-  robloxData: RobloxDataMap;
   basePath?: string;
 }) {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -223,7 +221,7 @@ export function KaliDesktop({
           <TryHackMeApp profile={profile} thm={thm} basePath={basePath} />
         );
       case "projects":
-        return <ProjectsApp profile={profile} robloxData={robloxData} />;
+        return <ProjectsApp profile={profile} />;
       case "contact":
         return <ContactApp profile={profile} />;
     }

@@ -2,16 +2,13 @@
 
 import { ExternalLink } from "lucide-react";
 import { GithubCommitTicker } from "@/components/github-commit-ticker";
-import { RobloxPlayerTicker } from "@/components/roblox-player-ticker";
 import { parseProject } from "@/lib/projects";
-import type { Profile, RobloxDataMap } from "@/lib/types";
+import type { Profile } from "@/lib/types";
 
 export function ProjectsApp({
   profile,
-  robloxData = {},
 }: {
   profile: Profile;
-  robloxData?: RobloxDataMap;
 }) {
   const projects = profile.projects || [];
   const parsedProjects = projects.map(parseProject);
@@ -54,21 +51,6 @@ export function ProjectsApp({
               {githubRepoUrl ? (
                 <div className="kali-ticker-row">
                   <GithubCommitTicker repoUrl={githubRepoUrl} />
-                </div>
-              ) : project.url.includes("roblox.com/games/") ? (
-                <div className="kali-ticker-row">
-                  <RobloxPlayerTicker
-                    gameUrl={project.url}
-                    universeId={project.robloxUniverseId}
-                    initialPeak={
-                      project.robloxUniverseId
-                        ? robloxData[project.robloxUniverseId]
-                        : undefined
-                    }
-                    githubRepo={
-                      profile.github ? `${profile.github}/resume` : undefined
-                    }
-                  />
                 </div>
               ) : null}
 
