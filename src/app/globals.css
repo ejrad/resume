@@ -556,7 +556,12 @@ a:hover {
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
   gap: 1.5rem;
-  align-items: start;
+  align-items: stretch;
+}
+
+.about-col {
+  display: flex;
+  flex-direction: column;
 }
 
 .subhead {
@@ -590,9 +595,14 @@ a:hover {
 }
 
 .cyber-timeline {
+  flex: 1;
   display: flex;
   flex-direction: column;
   gap: 0.9rem;
+}
+
+.cyber-timeline .timeline-item {
+  flex: 1;
 }
 
 .timeline-head {
@@ -641,9 +651,14 @@ a:hover {
 }
 
 .skills-stack {
+  flex: 1;
   display: flex;
   flex-direction: column;
   gap: 0.85rem;
+}
+
+.skills-stack .skill-group {
+  flex: 1;
 }
 
 .skill-chips {
