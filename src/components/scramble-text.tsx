@@ -19,7 +19,6 @@ export function ScrambleText({
 }) {
   const ref = useRef<HTMLSpanElement>(null);
   const [rendered, setRendered] = useState(text);
-  const started = useRef(false);
 
   useEffect(() => {
     const el = ref.current;
@@ -30,12 +29,14 @@ export function ScrambleText({
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (prefersReduced) return;
 
+    let cancelled = false;
+    let hasPlayed = false;
     let raf = 0;
     let delayTimer = 0;
 
     const startAnimation = () => {
-      if (started.current) return;
-      started.current = true;
+      if (cancelled || hasPlayed) return;
+      hasPlayed = true;
 
       const total = text.length;
       const stepMs = Math.max(12, Math.min(charMs, Math.floor(850 / Math.max(total, 1))));
@@ -45,6 +46,7 @@ export function ScrambleText({
       setRendered("");
 
       const frame = (now: number) => {
+        if (cancelled) return;
         const elapsed = now - startTime;
         const settled = Math.min(total, Math.floor(elapsed / stepMs));
 
@@ -81,6 +83,7 @@ export function ScrambleText({
     if (immediate) {
       trigger();
       return () => {
+        cancelled = true;
         window.clearTimeout(delayTimer);
         if (raf) window.cancelAnimationFrame(raf);
       };
@@ -98,6 +101,7 @@ export function ScrambleText({
 
     io.observe(el);
     return () => {
+      cancelled = true;
       io.disconnect();
       window.clearTimeout(delayTimer);
       if (raf) window.cancelAnimationFrame(raf);

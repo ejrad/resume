@@ -27,7 +27,7 @@ export function CertificationsSection({
           {certs.length > 0 ? (
             <ul className="cert-grid">
               {certs.map((cert) => (
-                <li key={cert.name} className="cert-card">
+                <TiltCard key={cert.name} as="li" className="cert-card" maxTilt={8}>
                   <a
                     href={cert.credlyUrl}
                     target="_blank"
@@ -47,7 +47,7 @@ export function CertificationsSection({
                   <h3 className="cert-title">
                     <ScrambleText text={cert.name} />
                   </h3>
-                </li>
+                </TiltCard>
               ))}
             </ul>
           ) : null}

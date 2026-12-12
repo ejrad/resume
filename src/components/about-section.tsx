@@ -39,7 +39,7 @@ export function AboutSection({
       <div className="aero-band-inner">
         <Reveal>
           <div className="about-intro-row">
-            <div className="about-avatar-wrap">
+            <TiltCard className="about-avatar-wrap" maxTilt={8}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={assetPath("/images/profile.jpg", basePath)}
@@ -48,7 +48,7 @@ export function AboutSection({
                 loading="lazy"
                 decoding="async"
               />
-            </div>
+            </TiltCard>
 
             <div className="about-intro-copy">
               <div className="aero-section-head">
