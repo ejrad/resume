@@ -61,8 +61,10 @@ export function DesktopWindow({
     if (!dragRef.current) return;
     const dx = e.clientX - dragRef.current.startX;
     const dy = e.clientY - dragRef.current.startY;
-    const nextX = Math.max(0, dragRef.current.origX + dx);
-    const nextY = Math.max(36, dragRef.current.origY + dy);
+    const maxX = Math.max(0, window.innerWidth - 140);
+    const maxY = Math.max(30, window.innerHeight - 60);
+    const nextX = Math.min(maxX, Math.max(0, dragRef.current.origX + dx));
+    const nextY = Math.min(maxY, Math.max(30, dragRef.current.origY + dy));
     onMove(id, nextX, nextY);
   };
 
@@ -77,9 +79,9 @@ export function DesktopWindow({
     ? {
         zIndex,
         left: 0,
-        top: 36,
+        top: 30,
         width: "100%",
-        height: "calc(100dvh - 36px)",
+        height: "calc(100dvh - 30px)",
       }
     : {
         zIndex,

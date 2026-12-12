@@ -9,6 +9,24 @@ type TerminalEntry = {
   lines: string[];
 };
 
+function KaliPrompt({ cmd }: { cmd?: string }) {
+  return (
+    <div className="kali-zsh-prompt">
+      <div className="kali-zsh-top">
+        <span className="kali-zsh-frame">┌──(</span>
+        <span className="kali-zsh-user">ejrad㉿kali</span>
+        <span className="kali-zsh-frame">)-[</span>
+        <span className="kali-zsh-path">~</span>
+        <span className="kali-zsh-frame">]</span>
+      </div>
+      <div className="kali-zsh-bottom">
+        <span className="kali-zsh-frame">└─$</span>{" "}
+        {cmd !== undefined ? <span className="kali-prompt-cmd">{cmd}</span> : null}
+      </div>
+    </div>
+  );
+}
+
 export function TerminalApp({
   profile,
   onOpenWindow,
@@ -20,12 +38,12 @@ export function TerminalApp({
   const [history, setHistory] = useState<TerminalEntry[]>(() => [
     {
       id: 1,
-      cmd: "whoami && cat ~/summary.txt",
+      cmd: "./about.sh",
       lines: [
         `${profile.name} — ${profile.tagline}`,
         profile.summary,
         "",
-        "Type 'help' for commands, or click any desktop icon.",
+        "Commands: help | skills | education | open resume | open thm | open projects | open contact | clear",
       ],
     },
   ]);
@@ -77,7 +95,7 @@ export function TerminalApp({
       onOpenWindow("contact");
       lines = ["Launching Contact..."];
     } else {
-      lines = [`zsh: command not found: ${cmd}. Try 'help'.`];
+      lines = [`zsh: command not found: ${cmd}`];
     }
 
     setHistory((prev) => [...prev, { id: Date.now(), cmd, lines }]);
@@ -91,34 +109,10 @@ export function TerminalApp({
 
   return (
     <div className="kali-terminal">
-      <div className="kali-term-quickbar">
-        <button type="button" onClick={() => runCommand("skills")}>
-          skills
-        </button>
-        <button type="button" onClick={() => runCommand("education")}>
-          education
-        </button>
-        <button type="button" onClick={() => onOpenWindow("resume")}>
-          open resume
-        </button>
-        <button type="button" onClick={() => onOpenWindow("tryhackme")}>
-          open thm
-        </button>
-        <button type="button" onClick={() => onOpenWindow("projects")}>
-          open projects
-        </button>
-      </div>
-
       <div className="kali-term-output">
         {history.map((entry) => (
           <div key={entry.id} className="kali-term-block">
-            <div className="kali-term-prompt-line">
-              <span className="kali-prompt-user">ejrad@kali</span>
-              <span className="kali-prompt-sep">:</span>
-              <span className="kali-prompt-path">~</span>
-              <span className="kali-prompt-dollar">$</span>{" "}
-              <span className="kali-prompt-cmd">{entry.cmd}</span>
-            </div>
+            <KaliPrompt cmd={entry.cmd} />
             {entry.lines.map((line, i) => (
               <div key={i} className="kali-term-line">
                 {line || "\u00A0"}
@@ -128,21 +122,27 @@ export function TerminalApp({
         ))}
       </div>
 
-      <form onSubmit={handleSubmit} className="kali-term-input-row">
-        <span className="kali-prompt-user">ejrad@kali</span>
-        <span className="kali-prompt-sep">:</span>
-        <span className="kali-prompt-path">~</span>
-        <span className="kali-prompt-dollar">$</span>
-        <input
-          type="text"
-          value={input}
-          onChange={(e) => setInput(e.target.value)}
-          placeholder="type a command (e.g. help, skills)..."
-          aria-label="Terminal command input"
-          className="kali-term-input"
-          autoComplete="off"
-          spellCheck={false}
-        />
+      <form onSubmit={handleSubmit} className="kali-term-input-wrap">
+        <div className="kali-zsh-top">
+          <span className="kali-zsh-frame">┌──(</span>
+          <span className="kali-zsh-user">ejrad㉿kali</span>
+          <span className="kali-zsh-frame">)-[</span>
+          <span className="kali-zsh-path">~</span>
+          <span className="kali-zsh-frame">]</span>
+        </div>
+        <div className="kali-term-input-row">
+          <span className="kali-zsh-frame">└─$</span>
+          <input
+            type="text"
+            value={input}
+            onChange={(e) => setInput(e.target.value)}
+            placeholder="help"
+            aria-label="Terminal command input"
+            className="kali-term-input"
+            autoComplete="off"
+            spellCheck={false}
+          />
+        </div>
       </form>
     </div>
   );

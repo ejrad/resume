@@ -1,14 +1,7 @@
 "use client";
 
 import { useEffect, useState, type ReactNode } from "react";
-import {
-  FileText,
-  FolderGit2,
-  Mail,
-  Shield,
-  Terminal,
-  Wifi,
-} from "lucide-react";
+import { FileText, FolderGit2, Mail, Shield, Terminal } from "lucide-react";
 import type { Profile, RobloxDataMap, ThmData } from "@/lib/types";
 import { ContactApp } from "./apps/contact-app";
 import { ProjectsApp } from "./apps/projects-app";
@@ -32,36 +25,36 @@ const APP_CONFIGS: AppConfig[] = [
     id: "terminal",
     desktopLabel: "about.sh",
     windowTitle: "ejrad@kali: ~",
-    icon: <Terminal size={15} />,
-    defaultPos: { x: 148, y: 68, w: 660, h: 410 },
+    icon: <Terminal size={14} />,
+    defaultPos: { x: 132, y: 56, w: 660, h: 420 },
   },
   {
     id: "resume",
     desktopLabel: "Resume.pdf",
-    windowTitle: "ErnestRadayResume.pdf — Document Viewer",
-    icon: <FileText size={15} />,
-    defaultPos: { x: 190, y: 54, w: 780, h: 560 },
+    windowTitle: "ErnestRadayResume.pdf",
+    icon: <FileText size={14} />,
+    defaultPos: { x: 180, y: 46, w: 780, h: 560 },
   },
   {
     id: "tryhackme",
     desktopLabel: "TryHackMe",
-    windowTitle: "TryHackMe — Practice Trail",
-    icon: <Shield size={15} />,
-    defaultPos: { x: 170, y: 82, w: 760, h: 520 },
+    windowTitle: "TryHackMe — Practice",
+    icon: <Shield size={14} />,
+    defaultPos: { x: 160, y: 74, w: 760, h: 520 },
   },
   {
     id: "projects",
     desktopLabel: "Projects",
     windowTitle: "Projects — ~/workspace",
-    icon: <FolderGit2 size={15} />,
-    defaultPos: { x: 210, y: 66, w: 800, h: 540 },
+    icon: <FolderGit2 size={14} />,
+    defaultPos: { x: 200, y: 60, w: 780, h: 540 },
   },
   {
     id: "contact",
     desktopLabel: "Contact",
-    windowTitle: "Contact — Network & Links",
-    icon: <Mail size={15} />,
-    defaultPos: { x: 250, y: 110, w: 460, h: 340 },
+    windowTitle: "Contact",
+    icon: <Mail size={14} />,
+    defaultPos: { x: 240, y: 100, w: 440, h: 320 },
   },
 ];
 
@@ -121,6 +114,15 @@ export function KaliDesktop({
       clearInterval(id);
     };
   }, []);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMenuOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [menuOpen]);
 
   const focusWindow = (id: string) => {
     const appId = id as AppId;
@@ -207,7 +209,6 @@ export function KaliDesktop({
 
   return (
     <div className="kali-desktop" onClick={() => menuOpen && setMenuOpen(false)}>
-      {/* Top Xfce Panel */}
       <header className="kali-panel">
         <div className="kali-panel-left">
           <div className="kali-menu-wrap" onClick={(e) => e.stopPropagation()}>
@@ -218,8 +219,8 @@ export function KaliDesktop({
               aria-expanded={menuOpen}
             >
               <svg
-                width="16"
-                height="16"
+                width="14"
+                height="14"
                 viewBox="0 0 24 24"
                 fill="none"
                 aria-hidden="true"
@@ -272,32 +273,11 @@ export function KaliDesktop({
         </div>
 
         <div className="kali-panel-right">
-          <span className="kali-tray-item" title="Connected">
-            <Wifi size={13} />
-            <span>eth0</span>
-          </span>
-          <span className="kali-tray-item kali-tray-user">ejrad@kali</span>
           {clock ? <span className="kali-tray-clock">{clock}</span> : null}
         </div>
       </header>
 
-      {/* Desktop Wallpaper + Icons */}
       <main className="kali-workspace">
-        <div className="kali-wallpaper-wm" aria-hidden="true">
-          <svg viewBox="0 0 240 160" width="380" height="250" fill="none">
-            <polygon
-              points="120,10 220,65 185,145 55,145 20,65"
-              stroke="rgba(54,123,240,0.14)"
-              strokeWidth="1.5"
-            />
-            <polygon
-              points="120,28 195,72 168,132 72,132 45,72"
-              stroke="rgba(54,123,240,0.09)"
-              strokeWidth="1"
-            />
-          </svg>
-        </div>
-
         <nav className="kali-icon-grid" aria-label="Desktop icons">
           {APP_CONFIGS.map((cfg) => {
             const isOpen = windows[cfg.id].open && !windows[cfg.id].minimized;
@@ -308,14 +288,13 @@ export function KaliDesktop({
                 className={`kali-desktop-icon${isOpen ? " is-open" : ""}`}
                 onClick={() => openWindow(cfg.id)}
               >
-                <span className="kali-icon-badge">{cfg.icon}</span>
+                <span className="kali-icon-glyph">{cfg.icon}</span>
                 <span className="kali-icon-label">{cfg.desktopLabel}</span>
               </button>
             );
           })}
         </nav>
 
-        {/* Active Windows */}
         {APP_CONFIGS.map((cfg) => {
           const win = windows[cfg.id];
           if (!win.open || win.minimized) return null;
