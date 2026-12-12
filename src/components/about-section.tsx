@@ -32,8 +32,8 @@ export function AboutSection({
                 <h2>About Me</h2>
               </div>
               <p className="about-summary">
-                Computer Science student at James Madison University focusing on
-                improving my skills in cybersecurity.
+                I&apos;m a Computer Science student at James Madison University
+                focusing on improving my skills in cybersecurity.
               </p>
               <ul className="about-bullets">
                 <li>
