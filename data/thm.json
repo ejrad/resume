@@ -1,13 +1,13 @@
 {
   "live": true,
   "username": "ernestjraday",
-  "fetchedAt": "2026-12-11T08:24:17.757Z",
+  "fetchedAt": "2026-12-12T02:52:21.549Z",
   "stats": {
-    "streak": "0 days",
+    "streak": "1 days",
     "rank": "Top 15%",
     "badges": 9,
-    "completedRooms": 56,
-    "level": "[0x7]",
+    "completedRooms": 57,
+    "level": "[0x8]",
     "profileImage": "https://lh3.googleusercontent.com/a/ACg8ocI-Nk_KQcdfbVeuRAn838R5KVFVWVPeOvlocWiY-MJapExEcA=s200-c"
   },
   "rooms": [
@@ -505,6 +505,15 @@
       "difficulty": "easy",
       "completedAt": null,
       "localImage": "assets/rooms/passwordsecurity-aoc2026-vo0cxhha12.jpg"
+    },
+    {
+      "code": "phishing-aoc2026-o2380uhfet",
+      "title": "Gone Phishing",
+      "image": "https://cdn-images.tryhackme.com/room-icons/62ff64c3c859dc0042b2b9f6-1795516329746",
+      "url": "https://tryhackme.com/room/phishing-aoc2026-o2380uhfet",
+      "difficulty": "easy",
+      "completedAt": null,
+      "localImage": "assets/rooms/phishing-aoc2026-o2380uhfet.jpg"
     },
     {
       "code": "useraccounts-aoc2026-cynuneio91",
@@ -1011,6 +1020,15 @@
       "difficulty": "easy",
       "completedAt": null,
       "localImage": "assets/rooms/passwordsecurity-aoc2026-vo0cxhha12.jpg"
+    },
+    {
+      "code": "phishing-aoc2026-o2380uhfet",
+      "title": "Gone Phishing",
+      "image": "https://cdn-images.tryhackme.com/room-icons/62ff64c3c859dc0042b2b9f6-1795516329746",
+      "url": "https://tryhackme.com/room/phishing-aoc2026-o2380uhfet",
+      "difficulty": "easy",
+      "completedAt": null,
+      "localImage": "assets/rooms/phishing-aoc2026-o2380uhfet.jpg"
     },
     {
       "code": "useraccounts-aoc2026-cynuneio91",
