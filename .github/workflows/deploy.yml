@@ -88,7 +88,6 @@ jobs:
           npm ci
           mkdir -p data public
           cp -f "$GITHUB_WORKSPACE/data/thm.json" data/thm.json
-          cp -f "$GITHUB_WORKSPACE/data/roblox.json" data/roblox.json
           if [ -d "$GITHUB_WORKSPACE/public/rooms" ]; then
             rm -rf public/rooms
             cp -a "$GITHUB_WORKSPACE/public/rooms" public/rooms
@@ -112,7 +111,6 @@ jobs:
           npm ci
           mkdir -p data public
           cp -f "$GITHUB_WORKSPACE/data/thm.json" data/thm.json
-          cp -f "$GITHUB_WORKSPACE/data/roblox.json" data/roblox.json
           if [ -d "$GITHUB_WORKSPACE/public/rooms" ]; then
             rm -rf public/rooms
             cp -a "$GITHUB_WORKSPACE/public/rooms" public/rooms
