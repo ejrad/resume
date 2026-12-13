@@ -1,13 +1,16 @@
 import { CopyEmailButton } from "@/components/copy-email-button";
 import { ScrambleText } from "@/components/scramble-text";
+import { assetPath } from "@/lib/assets";
 import type { Profile } from "@/lib/types";
 
 export function Hero({
   profile,
   pdfPath,
+  basePath = "",
 }: {
   profile: Profile;
   pdfPath: string;
+  basePath?: string;
 }) {
   return (
     <section id="top" className="cyber-hero">
@@ -66,9 +69,13 @@ export function Hero({
                 aria-label="TryHackMe profile"
                 title="TryHackMe"
               >
-                <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path d="M23.702 13.739a4.715 4.715 0 0 0-3.79-4.185 8.18 8.18 0 0 0-7.798-6.489C8.268 3.065 5.04 5.66 4.086 9.218a4.714 4.714 0 0 0-.691 9.277c.42.063.847.095 1.274.095h2.212a.525.525 0 0 0 .525-.525v-1.05a.525.525 0 0 0-.525-.525H4.67a2.62 2.62 0 0 1-.263-5.225l.91-.093.214-.89a6.084 6.084 0 0 1 5.913-4.66c3.05 0 5.631 2.248 6.031 5.27l.116.875.873.142a2.616 2.616 0 0 1-.407 5.197h-1.883a.525.525 0 0 0-.525.525v1.05a.525.525 0 0 0 .525.525h1.883a4.715 4.715 0 0 0 5.647-4.85ZM11.88 11.49a1.574 1.574 0 1 0-1.05 2.976v3.6a1.05 1.05 0 1 0 2.1 0v-3.6a1.574 1.574 0 0 0-1.05-2.976Zm-3.675 2.1a1.575 1.575 0 1 0-1.05 2.975v1.5a1.05 1.05 0 1 0 2.1 0v-1.5a1.574 1.574 0 0 0-1.05-2.975Zm7.35 0a1.574 1.574 0 1 0-1.05 2.975v1.5a1.05 1.05 0 1 0 2.1 0v-1.5a1.575 1.575 0 0 0-1.05-2.975Z" />
-                </svg>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={assetPath("/images/thm-logo.png", basePath)}
+                  alt=""
+                  className="thm-btn-img"
+                  aria-hidden="true"
+                />
               </a>
             ) : null}
 

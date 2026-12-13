@@ -303,7 +303,7 @@ a:hover {
     opacity: 0.01;
   }
   to {
-    clip-path: inset(0 0 0 0);
+    clip-path: inset(-8px -4px -8px -4px);
     transform: translateY(0);
     opacity: 1;
   }
@@ -363,14 +363,24 @@ a:hover {
   flex-wrap: wrap;
   gap: 0.75rem;
   margin-top: 1.5rem;
+  padding-top: 4px;
 }
 
 .hero-social-row {
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem;
-  margin-top: 0.75rem;
+  margin-top: 0.5rem;
+  padding-top: 4px;
   animation: mask-wipe-in 420ms var(--ease-out-expo) 160ms both;
+}
+
+.thm-btn-img {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+  display: block;
+  border-radius: 4px;
 }
 
 /* ── Tactile Buttons (Fitts >=44px + Doherty <400ms) ───── */
