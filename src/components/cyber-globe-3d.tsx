@@ -310,6 +310,7 @@ export function CyberGlobe3D() {
     let my = 0;
     let lastMoveAt = 0;
     let idleSpin = 0;
+    let idleSpeed = 0;
 
     const onPointerMove = (e: PointerEvent) => {
       if (e.pointerType !== "mouse") return;
@@ -353,9 +354,10 @@ export function CyberGlobe3D() {
       const elapsed = clock.elapsedTime;
       const isIdle = performance.now() - lastMoveAt > 900;
 
-      if (isIdle) {
-        idleSpin += dt * 0.08;
-      }
+      const targetSpeed = isIdle ? 0.08 : 0;
+      const rampRate = isIdle ? 1.1 : 4.5;
+      idleSpeed += (targetSpeed - idleSpeed) * Math.min(1, dt * rampRate);
+      idleSpin += dt * idleSpeed;
 
       mx += (targetMx - mx) * 0.06;
       my += (targetMy - my) * 0.06;
