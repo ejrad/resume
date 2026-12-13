@@ -1,6 +1,7 @@
 import { AboutSection } from "@/components/about-section";
 import { CertificationsSection } from "@/components/certifications-section";
 import { CopyEmailButton } from "@/components/copy-email-button";
+import { CyberGlobe3D } from "@/components/cyber-globe-3d";
 import { Hero } from "@/components/hero";
 import { Navbar } from "@/components/navbar";
 import { ProjectsSection } from "@/components/projects-section";
@@ -21,6 +22,7 @@ export default function Home() {
 
   return (
     <div className="aero-page">
+      <CyberGlobe3D />
       <ScrollProgress />
       <Navbar github={profile.github} />
       <main className="aero-content">

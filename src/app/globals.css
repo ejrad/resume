@@ -103,6 +103,30 @@ a:hover {
   z-index: 1;
 }
 
+.cyber-globe-wrap {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.cyber-globe-canvas {
+  width: 100%;
+  height: 100%;
+}
+
+.cyber-globe-scrim {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at 68% 42%,
+    rgba(39, 51, 56, 0.12) 0%,
+    rgba(39, 51, 56, 0.58) 58%,
+    rgba(39, 51, 56, 0.82) 100%
+  );
+}
+
 /* ── 3D Tilt Cards with Specular Sheen ─────────────────── */
 
 .tilt-card {
