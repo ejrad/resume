@@ -321,8 +321,8 @@ export function CyberGlobe3D() {
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
       renderer.setSize(w, h);
-      // Center globe on narrow screens, offset slightly right on wide screens
-      root.position.x = w < 900 ? 0 : 1.05;
+      // Shift globe 15% further right
+      root.position.x = w < 900 ? 0.45 : 1.75;
     };
 
     onResize();
