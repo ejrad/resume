@@ -18,8 +18,27 @@ const jetbrainsMono = JetBrains_Mono({
 const profile = getProfile();
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://ejrad.github.io"),
   title: `${profile.name} · Resume`,
   description: profile.summary,
+  openGraph: {
+    type: "website",
+    url: "https://ejrad.github.io/resume/",
+    title: `${profile.name} · Resume`,
+    description: profile.summary,
+    images: [
+      {
+        url: "/resume/images/profile.jpg",
+        alt: profile.name,
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${profile.name} · Resume`,
+    description: profile.summary,
+    images: ["/resume/images/profile.jpg"],
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
