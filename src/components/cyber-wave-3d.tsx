@@ -91,9 +91,9 @@ export function CyberWave3D() {
         varying vec2 vUv;
 
         void main() {
-          // Drift dots very slowly toward bottom-left (-x, +z) in an infinite loop
-          float driftX = -uTime * 0.09;
-          float driftZ = uTime * 0.06;
+          // Drift dots slowly toward bottom-left (50% less horizontal, 25% more downward)
+          float driftX = -uTime * 0.045;
+          float driftZ = uTime * 0.075;
           float px = mod(position.x + driftX + uSpanX * 0.5, uSpanX) - uSpanX * 0.5;
           float pz = mod(position.z + driftZ + uSpanZ * 0.5, uSpanZ) - uSpanZ * 0.5;
 
