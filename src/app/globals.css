@@ -380,7 +380,7 @@ a:hover {
   height: 28px;
   object-fit: contain;
   display: block;
-  border-radius: 4px;
+  filter: brightness(0) invert(1);
 }
 
 /* ── Tactile Buttons (Fitts >=44px + Doherty <400ms) ───── */
