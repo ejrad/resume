@@ -365,6 +365,14 @@ a:hover {
   margin-top: 1.5rem;
 }
 
+.hero-social-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+  animation: mask-wipe-in 420ms var(--ease-out-expo) 160ms both;
+}
+
 /* ── Tactile Buttons (Fitts >=44px + Doherty <400ms) ───── */
 
 .aero-btn {
