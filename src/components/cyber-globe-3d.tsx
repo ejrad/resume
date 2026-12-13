@@ -308,15 +308,43 @@ export function CyberGlobe3D() {
     let targetMy = 0;
     let mx = 0;
     let my = 0;
+    let prevPx: number | null = null;
+    let prevPy: number | null = null;
     let lastMoveAt = 0;
     let idleSpin = 0;
     let idleSpeed = 0;
 
+    const projVec = new THREE.Vector3();
+
     const onPointerMove = (e: PointerEvent) => {
       if (e.pointerType !== "mouse") return;
       lastMoveAt = performance.now();
-      targetMx = (e.clientX / Math.max(window.innerWidth, 1) - 0.5) * 1.1;
-      targetMy = (e.clientY / Math.max(window.innerHeight, 1) - 0.5) * 0.55;
+
+      const w = Math.max(window.innerWidth, 1);
+      const h = Math.max(window.innerHeight, 1);
+
+      if (prevPx === null || prevPy === null) {
+        prevPx = e.clientX;
+        prevPy = e.clientY;
+        return;
+      }
+
+      const dx = (e.clientX - prevPx) / w;
+      const dy = (e.clientY - prevPy) / h;
+      prevPx = e.clientX;
+      prevPy = e.clientY;
+
+      // Project globe center to screen coordinates to weight proximity
+      projVec.copy(root.position).project(camera);
+      const gx = (projVec.x * 0.5 + 0.5) * w;
+      const gy = (-projVec.y * 0.5 + 0.5) * h;
+      const normDist = Math.hypot(e.clientX - gx, e.clientY - gy) / (Math.min(w, h) * 0.42);
+
+      // Moving directly across the globe has much higher weight than far away
+      const proximityWeight = 0.22 + 1.85 * Math.exp(-normDist * normDist * 1.8);
+
+      targetMx += dx * proximityWeight * 1.45;
+      targetMy = Math.max(-0.45, Math.min(0.45, targetMy + dy * proximityWeight * 0.9));
     };
 
     const onResize = () => {
