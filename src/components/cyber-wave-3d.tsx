@@ -90,17 +90,19 @@ export function CyberWave3D() {
           vUv = aUv;
           vec3 p = position;
 
-          // Calm bay-like overlapping swells
-          float w1 = sin(p.x * 0.72 + uTime * 0.85) * 0.22;
-          float w2 = cos(p.z * 0.95 - uTime * 0.65) * 0.16;
-          float w3 = sin((p.x * 0.55 + p.z * 0.65) + uTime * 0.52) * 0.12;
-          float y = w1 + w2 + w3;
+          // Multiple smaller, varied overlapping bay ripples at different angles
+          float w1 = sin(p.x * 1.45 + p.z * 0.55 + uTime * 0.95) * 0.11;
+          float w2 = cos(p.z * 1.85 - p.x * 0.45 - uTime * 0.78) * 0.09;
+          float w3 = sin((p.x * 2.35 - p.z * 1.65) + uTime * 1.15) * 0.065;
+          float w4 = cos((p.x * 1.15 + p.z * 2.55) - uTime * 0.62) * 0.055;
+          float w5 = sin(length(p.xz - vec2(1.4, -0.6)) * 2.2 - uTime * 1.05) * 0.045;
+          float y = w1 + w2 + w3 + w4 + w5;
 
           p.y = y;
-          vHeight = clamp((y + 0.5) / 1.0, 0.0, 1.0);
+          vHeight = clamp((y + 0.36) / 0.72, 0.0, 1.0);
 
           vec4 mv = modelViewMatrix * vec4(p, 1.0);
-          gl_PointSize = mix(2.2, 4.4, vHeight) * (9.5 / max(-mv.z, 1.0));
+          gl_PointSize = mix(2.4, 4.6, vHeight) * (9.5 / max(-mv.z, 1.0));
           gl_Position = projectionMatrix * mv;
         }
       `,
@@ -117,12 +119,12 @@ export function CyberWave3D() {
           if (d > 0.5) discard;
 
           float soft = smoothstep(0.5, 0.08, d);
-          vec3 col = mix(uTrough, mix(uMid, uCrest, smoothstep(0.45, 0.95, vHeight)), smoothstep(0.15, 0.8, vHeight));
+          vec3 col = mix(uTrough, mix(uMid, uCrest, smoothstep(0.4, 0.92, vHeight)), smoothstep(0.12, 0.78, vHeight));
 
-          // Smooth radial fade at edges so the plane sits naturally inside the section
-          float edgeX = smoothstep(0.0, 0.18, vUv.x) * smoothstep(1.0, 0.82, vUv.x);
-          float edgeZ = smoothstep(0.0, 0.2, vUv.y) * smoothstep(1.0, 0.8, vUv.y);
-          float alpha = soft * mix(0.22, 0.88, vHeight) * edgeX * edgeZ;
+          // Keep dots crisp with a gentle edge fade
+          float edgeX = smoothstep(0.0, 0.1, vUv.x) * smoothstep(1.0, 0.9, vUv.x);
+          float edgeZ = smoothstep(0.0, 0.12, vUv.y) * smoothstep(1.0, 0.88, vUv.y);
+          float alpha = soft * mix(0.45, 0.96, vHeight) * edgeX * edgeZ;
 
           gl_FragColor = vec4(col, alpha);
           #include <tonemapping_fragment>
