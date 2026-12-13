@@ -18,7 +18,7 @@ export function ScrambleText({
   className?: string;
 }) {
   const ref = useRef<HTMLSpanElement>(null);
-  const [rendered, setRendered] = useState(text);
+  const [rendered, setRendered] = useState("");
 
   useEffect(() => {
     const el = ref.current;
@@ -27,7 +27,6 @@ export function ScrambleText({
     const prefersReduced =
       typeof window !== "undefined" &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (prefersReduced) return;
 
     let cancelled = false;
     let hasPlayed = false;
@@ -38,12 +37,15 @@ export function ScrambleText({
       if (cancelled || hasPlayed) return;
       hasPlayed = true;
 
+      if (prefersReduced) {
+        setRendered(text);
+        return;
+      }
+
       const total = text.length;
       const stepMs = Math.max(12, Math.min(charMs, Math.floor(850 / Math.max(total, 1))));
       const startTime = performance.now();
       let lastTick = 0;
-
-      setRendered("");
 
       const frame = (now: number) => {
         if (cancelled) return;
@@ -73,7 +75,7 @@ export function ScrambleText({
     };
 
     const trigger = () => {
-      if (delay > 0) {
+      if (delay > 0 && !prefersReduced) {
         delayTimer = window.setTimeout(startAnimation, delay);
       } else {
         startAnimation();
