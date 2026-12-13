@@ -270,6 +270,13 @@ a:hover {
   background: var(--surface-subtle);
   color: var(--ink);
   cursor: pointer;
+  transition:
+    border-color 140ms ease-out,
+    transform 140ms var(--ease-out-expo);
+}
+
+.cyber-menu-btn:active {
+  transform: scale(0.97);
 }
 
 /* ── Reveal & Mask-Wipe Animations ─────────────────────── */
@@ -816,7 +823,26 @@ a:hover {
   }
 }
 
-/* ── Resume PDF (Collapsed by default + wipe reveal) ────── */
+/* ── Resume PDF (Collapsed by default + smooth collapse) ─ */
+
+.resume-collapse {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 280ms var(--ease-out-expo),
+    opacity 220ms var(--ease-out-expo);
+}
+
+.resume-collapse.is-expanded {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.resume-collapse-inner {
+  overflow: hidden;
+  min-height: 0;
+}
 
 .resume-shell {
   padding: 1rem;
@@ -824,10 +850,6 @@ a:hover {
   background: var(--bg-deep);
   border: 1px solid var(--border);
   box-shadow: inset 0 1px 0 rgba(242, 246, 238, 0.06);
-}
-
-.resume-wipe {
-  animation: mask-wipe-in 420ms var(--ease-out-expo) both;
 }
 
 .resume-action-in {
@@ -1178,11 +1200,21 @@ a:hover {
   color: var(--accent);
   text-decoration: none;
   padding: 0.25rem 0;
+  transition:
+    color 140ms ease-out,
+    transform 140ms var(--ease-out-expo);
 }
 
-.project-card-link:hover {
-  text-decoration: underline;
-  text-underline-offset: 4px;
+.project-card-link:active {
+  transform: scale(0.97);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .project-card-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    transform: translateX(2px);
+  }
 }
 
 /* ── Footer ────────────────────────────────────────────── */
@@ -1288,8 +1320,10 @@ a:hover {
     transition: opacity 200ms ease-out !important;
   }
 
+  .resume-collapse,
   .scroll-progress,
   .cyber-nav-links a::after,
+  .cyber-menu-btn,
   .aero-btn,
   .icon-morph-a,
   .icon-morph-b,
@@ -1299,6 +1333,7 @@ a:hover {
   .skill-chips li,
   .thm-stats li,
   .project-card,
+  .project-card-link,
   .room-list li {
     transition: none !important;
   }

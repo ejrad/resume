@@ -20,9 +20,18 @@ export function ResumeDocument({
   basePath?: string;
 }) {
   const [expanded, setExpanded] = useState(false);
+  const [hasOpened, setHasOpened] = useState(false);
   const prefix = basePath.replace(/\/$/, "");
   const pdfPath = `${prefix}/${profile.resumePdf || "ErnestRadayResume.pdf"}`;
   const workerSrc = `${prefix}/pdf.worker.min.mjs`;
+
+  const toggle = () => {
+    setExpanded((v) => {
+      const next = !v;
+      if (next) setHasOpened(true);
+      return next;
+    });
+  };
 
   return (
     <section id="resume" className="aero-band">
@@ -38,7 +47,7 @@ export function ResumeDocument({
             <button
               type="button"
               className={`aero-btn${expanded ? " aero-btn-secondary is-open" : ""}`}
-              onClick={() => setExpanded((v) => !v)}
+              onClick={toggle}
               aria-expanded={expanded}
               aria-controls="resume-preview-panel"
             >
@@ -69,9 +78,17 @@ export function ResumeDocument({
             ) : null}
           </div>
 
-          {expanded ? (
-            <div id="resume-preview-panel" className="resume-shell resume-wipe">
-              <InlinePdf file={pdfPath} workerSrc={workerSrc} />
+          {hasOpened ? (
+            <div
+              id="resume-preview-panel"
+              className={`resume-collapse${expanded ? " is-expanded" : ""}`}
+              aria-hidden={!expanded}
+            >
+              <div className="resume-collapse-inner">
+                <div className="resume-shell">
+                  <InlinePdf file={pdfPath} workerSrc={workerSrc} />
+                </div>
+              </div>
             </div>
           ) : null}
         </Reveal>

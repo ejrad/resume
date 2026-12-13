@@ -308,9 +308,12 @@ export function CyberGlobe3D() {
     let targetMy = 0;
     let mx = 0;
     let my = 0;
+    let lastMoveAt = 0;
+    let idleSpin = 0;
 
     const onPointerMove = (e: PointerEvent) => {
       if (e.pointerType !== "mouse") return;
+      lastMoveAt = performance.now();
       targetMx = (e.clientX / Math.max(window.innerWidth, 1) - 0.5) * 1.1;
       targetMy = (e.clientY / Math.max(window.innerHeight, 1) - 0.5) * 0.55;
     };
@@ -346,22 +349,27 @@ export function CyberGlobe3D() {
       raf = 0;
       if (paused) return;
 
-      clock.getDelta();
+      const dt = Math.min(clock.getDelta(), 0.05);
       const elapsed = clock.elapsedTime;
+      const isIdle = performance.now() - lastMoveAt > 900;
+
+      if (isIdle) {
+        idleSpin += dt * 0.08;
+      }
 
       mx += (targetMx - mx) * 0.06;
       my += (targetMy - my) * 0.06;
 
       pointsMat.uniforms.uTime.value = elapsed;
-      globeGroup.rotation.y = mx * 1.35;
+      globeGroup.rotation.y = idleSpin + mx * 1.35;
       globeGroup.rotation.x = 0.18 - my * 0.75;
       globeGroup.rotation.z = -0.08 + mx * 0.15;
 
       for (const rm of ringMeshes) {
-        rm.mesh.rotation.z = mx * rm.speed * 2.5;
+        rm.mesh.rotation.z = idleSpin * rm.speed * 1.2 + mx * rm.speed * 2.5;
       }
 
-      stars.rotation.y = mx * 0.2;
+      stars.rotation.y = idleSpin * 0.15 + mx * 0.2;
       stars.rotation.x = -my * 0.12;
       root.rotation.y = mx * 0.2;
 
