@@ -99,18 +99,19 @@ export function CyberWave3D() {
 
           vUv = vec2((px + uSpanX * 0.5) / uSpanX, (pz + uSpanZ * 0.5) / uSpanZ);
 
-          // 10 choppy overlapping bay wave components (short wavelengths, varied angles)
+          // 10 choppy overlapping bay wave components (25% slower vertical oscillation)
+          float wt = uTime * 0.75;
           float y = 0.0;
-          y += sin(px * 3.1 + pz * 0.9 + uTime * 0.95) * 0.065;
-          y += cos(pz * 3.6 - px * 1.1 - uTime * 0.80) * 0.060;
-          y += sin(px * 4.4 - pz * 2.8 + uTime * 1.10) * 0.052;
-          y += cos(px * 2.4 + pz * 4.7 - uTime * 0.72) * 0.050;
-          y += sin(px * 5.2 + pz * 2.1 + uTime * 1.25) * 0.042;
-          y += cos(pz * 5.5 - px * 2.3 + uTime * 0.90) * 0.040;
-          y += sin(px * 3.8 + pz * 4.1 - uTime * 1.05) * 0.038;
-          y += cos(px * 6.1 - pz * 3.4 - uTime * 1.15) * 0.032;
-          y += sin(length(vec2(px, pz) - vec2(2.2, -1.1)) * 4.2 - uTime * 1.08) * 0.035;
-          y += cos(length(vec2(px, pz) - vec2(-2.4, 1.3)) * 4.8 - uTime * 1.00) * 0.032;
+          y += sin(px * 3.1 + pz * 0.9 + wt * 0.95) * 0.065;
+          y += cos(pz * 3.6 - px * 1.1 - wt * 0.80) * 0.060;
+          y += sin(px * 4.4 - pz * 2.8 + wt * 1.10) * 0.052;
+          y += cos(px * 2.4 + pz * 4.7 - wt * 0.72) * 0.050;
+          y += sin(px * 5.2 + pz * 2.1 + wt * 1.25) * 0.042;
+          y += cos(pz * 5.5 - px * 2.3 + wt * 0.90) * 0.040;
+          y += sin(px * 3.8 + pz * 4.1 - wt * 1.05) * 0.038;
+          y += cos(px * 6.1 - pz * 3.4 - wt * 1.15) * 0.032;
+          y += sin(length(vec2(px, pz) - vec2(2.2, -1.1)) * 4.2 - wt * 1.08) * 0.035;
+          y += cos(length(vec2(px, pz) - vec2(-2.4, 1.3)) * 4.8 - wt * 1.00) * 0.032;
           y *= 0.85;
 
           vec3 p = vec3(px, y, pz);
