@@ -320,16 +320,23 @@ export function CyberGlobe3D() {
     const shapes: StarShape[] = ["circle", "square", "pentagon", "octagon"];
 
     for (let s = 0; s < shapes.length; s++) {
-      const count = 115;
+      const count = 185;
       const sPos = new Float32Array(count * 3);
       for (let i = 0; i < count; i++) {
-        // Mix background stars and closer foreground stars (z up to ~4.9 near camera at 6.4)
-        const isNear = i % 3 === 0;
-        sPos[i * 3] = (Math.random() - 0.5) * (isNear ? 9.5 : 15);
-        sPos[i * 3 + 1] = (Math.random() - 0.5) * (isNear ? 5.5 : 8.5);
-        sPos[i * 3 + 2] = isNear
-          ? 2.2 + Math.random() * 2.7
-          : -5.5 + Math.random() * 7.5;
+        // Add very-close foreground stars (z ~5.0–5.85 near camera at 6.4), mid-near, and background
+        if (i < 12) {
+          sPos[i * 3] = (Math.random() - 0.5) * 4.8;
+          sPos[i * 3 + 1] = (Math.random() - 0.5) * 2.8;
+          sPos[i * 3 + 2] = 5.0 + Math.random() * 0.85;
+        } else if (i % 3 === 0) {
+          sPos[i * 3] = (Math.random() - 0.5) * 9.5;
+          sPos[i * 3 + 1] = (Math.random() - 0.5) * 5.5;
+          sPos[i * 3 + 2] = 2.2 + Math.random() * 2.7;
+        } else {
+          sPos[i * 3] = (Math.random() - 0.5) * 16;
+          sPos[i * 3 + 1] = (Math.random() - 0.5) * 9;
+          sPos[i * 3 + 2] = -5.5 + Math.random() * 7.5;
+        }
       }
       const sGeo = new THREE.BufferGeometry();
       sGeo.setAttribute("position", new THREE.BufferAttribute(sPos, 3));
