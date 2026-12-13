@@ -111,9 +111,10 @@ export function CyberWave3D() {
           y += cos(px * 6.1 - pz * 3.4 - uTime * 1.15) * 0.032;
           y += sin(length(vec2(px, pz) - vec2(2.2, -1.1)) * 4.2 - uTime * 1.08) * 0.035;
           y += cos(length(vec2(px, pz) - vec2(-2.4, 1.3)) * 4.8 - uTime * 1.00) * 0.032;
+          y *= 0.85;
 
           vec3 p = vec3(px, y, pz);
-          vHeight = clamp((y + 0.28) / 0.56, 0.0, 1.0);
+          vHeight = clamp((y + 0.24) / 0.48, 0.0, 1.0);
 
           vec4 mv = modelViewMatrix * vec4(p, 1.0);
           gl_PointSize = mix(2.4, 4.6, vHeight) * (9.5 / max(-mv.z, 1.0));
