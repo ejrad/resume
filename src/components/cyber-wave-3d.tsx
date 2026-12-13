@@ -93,7 +93,7 @@ export function CyberWave3D() {
         void main() {
           // Drift dots slowly toward bottom-left (50% less horizontal, 25% more downward)
           float driftX = -uTime * 0.045;
-          float driftZ = uTime * 0.075;
+          float driftZ = uTime * 0.1125;
           float px = mod(position.x + driftX + uSpanX * 0.5, uSpanX) - uSpanX * 0.5;
           float pz = mod(position.z + driftZ + uSpanZ * 0.5, uSpanZ) - uSpanZ * 0.5;
 
