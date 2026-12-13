@@ -631,12 +631,11 @@ a:hover {
 
 .subhead {
   margin: 0 0 0.85rem;
-  font-family: var(--font-mono);
-  font-size: 0.82rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--ink-soft);
+  font-family: var(--font-sans);
+  font-size: clamp(1.16rem, 2.1vw, 1.54rem);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--ink);
 }
 
 .cyber-card {

@@ -108,16 +108,16 @@ export function AboutSection({
                 </li>
                 <li>
                   <ScrambleText
-                    text="My OS of choice is EndeavourOS with Hyprland. Check out my "
+                    text="My OS of choice is EndeavourOS with Hyprland. Check out my"
                     delay={500}
                     charMs={14}
-                  />
+                  />{" "}
                   <a
                     href="https://github.com/ejrad/dotfiles"
                     target="_blank"
                     rel="noreferrer"
                   >
-                    dotfiles
+                    <ScrambleText text="dotfiles" delay={1280} charMs={22} />
                   </a>
                   !
                 </li>

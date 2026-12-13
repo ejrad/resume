@@ -281,27 +281,73 @@ export function CyberGlobe3D() {
     disposables.push(grid.geometry);
     root.add(grid);
 
-    // 6. Ambient 3D floating telemetry particles
-    const starCount = 260;
-    const starPos = new Float32Array(starCount * 3);
-    for (let i = 0; i < starCount; i++) {
-      starPos[i * 3] = (Math.random() - 0.5) * 14;
-      starPos[i * 3 + 1] = (Math.random() - 0.5) * 8;
-      starPos[i * 3 + 2] = (Math.random() - 0.5) * 8 - 1.5;
+    // 6. Ambient 3D floating telemetry particles (circle, square, pentagon, octagon)
+    type StarShape = "circle" | "square" | "pentagon" | "octagon";
+    const createShapeTexture = (shape: StarShape) => {
+      const c = document.createElement("canvas");
+      c.width = 64;
+      c.height = 64;
+      const g = c.getContext("2d");
+      if (g) {
+        g.fillStyle = "#ffffff";
+        g.beginPath();
+        const cx = 32;
+        const cy = 32;
+        const rad = 22;
+        if (shape === "circle") {
+          g.arc(cx, cy, rad, 0, Math.PI * 2);
+        } else if (shape === "square") {
+          g.rect(cx - rad * 0.82, cy - rad * 0.82, rad * 1.64, rad * 1.64);
+        } else {
+          const sides = shape === "pentagon" ? 5 : 8;
+          for (let s = 0; s < sides; s++) {
+            const a = (s / sides) * Math.PI * 2 - Math.PI / 2;
+            const px = cx + Math.cos(a) * rad;
+            const py = cy + Math.sin(a) * rad;
+            if (s === 0) g.moveTo(px, py);
+            else g.lineTo(px, py);
+          }
+          g.closePath();
+        }
+        g.fill();
+      }
+      const tex = new THREE.CanvasTexture(c);
+      disposables.push(tex);
+      return tex;
+    };
+
+    const starLayers: { points: THREE.Points; depthFactor: number }[] = [];
+    const shapes: StarShape[] = ["circle", "square", "pentagon", "octagon"];
+
+    for (let s = 0; s < shapes.length; s++) {
+      const count = 115;
+      const sPos = new Float32Array(count * 3);
+      for (let i = 0; i < count; i++) {
+        // Mix background stars and closer foreground stars (z up to ~4.9 near camera at 6.4)
+        const isNear = i % 3 === 0;
+        sPos[i * 3] = (Math.random() - 0.5) * (isNear ? 9.5 : 15);
+        sPos[i * 3 + 1] = (Math.random() - 0.5) * (isNear ? 5.5 : 8.5);
+        sPos[i * 3 + 2] = isNear
+          ? 2.2 + Math.random() * 2.7
+          : -5.5 + Math.random() * 7.5;
+      }
+      const sGeo = new THREE.BufferGeometry();
+      sGeo.setAttribute("position", new THREE.BufferAttribute(sPos, 3));
+      const sMat = new THREE.PointsMaterial({
+        color: s % 2 === 0 ? 0x9cb080 : 0x618764,
+        map: createShapeTexture(shapes[s]),
+        size: s === 1 ? 0.065 : 0.075,
+        transparent: true,
+        opacity: 0.55,
+        alphaTest: 0.05,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false,
+      });
+      const pts = new THREE.Points(sGeo, sMat);
+      scene.add(pts);
+      starLayers.push({ points: pts, depthFactor: 0.18 + s * 0.04 });
+      disposables.push(sGeo, sMat);
     }
-    const starGeo = new THREE.BufferGeometry();
-    starGeo.setAttribute("position", new THREE.BufferAttribute(starPos, 3));
-    const starMat = new THREE.PointsMaterial({
-      color: 0x9cb080,
-      size: 0.045,
-      transparent: true,
-      opacity: 0.45,
-      blending: THREE.AdditiveBlending,
-      depthWrite: false,
-    });
-    const stars = new THREE.Points(starGeo, starMat);
-    scene.add(stars);
-    disposables.push(starGeo, starMat);
 
     // Pointer parallax & resize
     let targetMx = 0;
@@ -399,8 +445,10 @@ export function CyberGlobe3D() {
         rm.mesh.rotation.z = idleSpin * rm.speed * 1.2 + mx * rm.speed * 2.5;
       }
 
-      stars.rotation.y = idleSpin * 0.15 + mx * 0.2;
-      stars.rotation.x = -my * 0.12;
+      for (const layer of starLayers) {
+        layer.points.rotation.y = idleSpin * layer.depthFactor + mx * layer.depthFactor;
+        layer.points.rotation.x = -my * (layer.depthFactor * 0.6);
+      }
       root.rotation.y = mx * 0.2;
 
       renderer.render(scene, camera);
