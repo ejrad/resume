@@ -40,9 +40,9 @@ export function CyberWave3D() {
     camera.position.set(0, 2.3, 6.2);
     camera.lookAt(0, -0.1, 0);
 
-    // 3D dot-plane grid (centered, calm bay-wave swells)
-    const cols = 88;
-    const rows = 54;
+    // 3D dot-plane grid (centered, choppy bay-wave swells)
+    const cols = 110;
+    const rows = 68;
     const count = cols * rows;
     const positions = new Float32Array(count * 3);
     const uvs = new Float32Array(count * 2);
@@ -90,16 +90,21 @@ export function CyberWave3D() {
           vUv = aUv;
           vec3 p = position;
 
-          // Multiple smaller, varied overlapping bay ripples at different angles
-          float w1 = sin(p.x * 1.45 + p.z * 0.55 + uTime * 0.95) * 0.11;
-          float w2 = cos(p.z * 1.85 - p.x * 0.45 - uTime * 0.78) * 0.09;
-          float w3 = sin((p.x * 2.35 - p.z * 1.65) + uTime * 1.15) * 0.065;
-          float w4 = cos((p.x * 1.15 + p.z * 2.55) - uTime * 0.62) * 0.055;
-          float w5 = sin(length(p.xz - vec2(1.4, -0.6)) * 2.2 - uTime * 1.05) * 0.045;
-          float y = w1 + w2 + w3 + w4 + w5;
+          // 10 choppy overlapping bay wave components (short wavelengths, varied angles)
+          float y = 0.0;
+          y += sin(p.x * 3.1 + p.z * 0.9 + uTime * 1.15) * 0.065;
+          y += cos(p.z * 3.6 - p.x * 1.1 - uTime * 0.95) * 0.060;
+          y += sin(p.x * 4.4 - p.z * 2.8 + uTime * 1.35) * 0.052;
+          y += cos(p.x * 2.4 + p.z * 4.7 - uTime * 0.85) * 0.050;
+          y += sin(p.x * 5.2 + p.z * 2.1 + uTime * 1.50) * 0.042;
+          y += cos(p.z * 5.5 - p.x * 2.3 + uTime * 1.10) * 0.040;
+          y += sin(p.x * 3.8 + p.z * 4.1 - uTime * 1.25) * 0.038;
+          y += cos(p.x * 6.1 - p.z * 3.4 - uTime * 1.40) * 0.032;
+          y += sin(length(p.xz - vec2(2.2, -1.1)) * 4.2 - uTime * 1.30) * 0.035;
+          y += cos(length(p.xz - vec2(-2.4, 1.3)) * 4.8 - uTime * 1.20) * 0.032;
 
           p.y = y;
-          vHeight = clamp((y + 0.36) / 0.72, 0.0, 1.0);
+          vHeight = clamp((y + 0.28) / 0.56, 0.0, 1.0);
 
           vec4 mv = modelViewMatrix * vec4(p, 1.0);
           gl_PointSize = mix(2.4, 4.6, vHeight) * (9.5 / max(-mv.z, 1.0));
