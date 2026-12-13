@@ -411,6 +411,12 @@ a:hover {
   border-color: var(--accent);
 }
 
+.aero-icon-btn {
+  width: 44px;
+  min-width: 44px;
+  padding: 0;
+}
+
 /* ── Crossfade Icons with Blur + Pause to Confirm ──────── */
 
 .icon-morph {
