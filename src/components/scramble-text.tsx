@@ -111,8 +111,17 @@ export function ScrambleText({
   }, [text, immediate, delay, charMs]);
 
   return (
-    <span ref={ref} className={className} aria-label={text}>
-      <span aria-hidden="true">{rendered}</span>
+    <span
+      ref={ref}
+      className={`scramble-wrap${className ? ` ${className}` : ""}`}
+      aria-label={text}
+    >
+      <span className="scramble-ghost" aria-hidden="true">
+        {text}
+      </span>
+      <span className="scramble-live" aria-hidden="true">
+        {rendered}
+      </span>
     </span>
   );
 }

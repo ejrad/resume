@@ -192,8 +192,14 @@ export function AboutSection({
                       <ScrambleText text={group} delay={gIdx * 60} />
                     </h4>
                     <ul className="skill-chips">
-                      {items.map((item) => (
-                        <li key={item}>{item}</li>
+                      {items.map((item, sIdx) => (
+                        <li key={item}>
+                          <ScrambleText
+                            text={item}
+                            delay={gIdx * 60 + sIdx * 35}
+                            charMs={20}
+                          />
+                        </li>
                       ))}
                     </ul>
                   </TiltCard>
