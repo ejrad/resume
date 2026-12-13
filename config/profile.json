@@ -47,13 +47,13 @@
     {
       "name": "PasteLibrary",
       "url": "https://github.com/ejrad/PasteLibrary",
-      "blurb": "JavaScript · Tooling — 2026. Browser extension built for the JMU Cyber Defense Club to rapidly index and copy scripts from GitHub repositories during cybersecurity competitions.",
+      "blurb": "JavaScript · Chrome Manifest V3 · Antigravity — Nov 2026. Browser extension built for the JMU Cyber Defense Club to convert repository text files into a one-click copy library during DFIR and SIEM setup.",
       "showCommitTicker": true
     },
     {
       "name": "Live Portfolio & Resume",
       "url": "https://github.com/ejrad/resume",
-      "blurb": "Next.js · Agentic Development · GitHub Actions — 2026. Static Frutiger Aero resume featuring automated daily TryHackMe room syncing and live GitHub project monitoring.",
+      "blurb": "Next.js · Three.js · GitHub Actions — 2026. Cyber portfolio & live resume featuring automated daily TryHackMe room syncing, live GitHub commit monitoring, and an interactive WebGL globe.",
       "showCommitTicker": true
     },
     {
