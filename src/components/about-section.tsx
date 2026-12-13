@@ -1,3 +1,4 @@
+import { CyberWave3D } from "@/components/cyber-wave-3d";
 import { Reveal } from "@/components/reveal";
 import { ScrambleText } from "@/components/scramble-text";
 import { TiltCard } from "@/components/tilt-card";
@@ -35,7 +36,8 @@ export function AboutSection({
   const skillEntries = Object.entries(profile.skills || {});
 
   return (
-    <section id="about" className="aero-band">
+    <section id="about" className="aero-band about-band">
+      <CyberWave3D />
       <div className="aero-band-inner">
         <Reveal>
           <div className="about-intro-row">

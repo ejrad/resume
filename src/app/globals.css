@@ -490,14 +490,37 @@ a:hover {
 /* ── Section Bands ─────────────────────────────────────── */
 
 .aero-band {
+  position: relative;
   padding: 2rem 1.5rem;
 }
 
 .aero-band-inner {
+  position: relative;
+  z-index: 1;
   max-width: 66rem;
   margin: 0 auto;
   padding-top: 2rem;
   border-top: 1px solid var(--border-soft);
+}
+
+.about-band {
+  overflow: hidden;
+}
+
+.cyber-wave-wrap {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cyber-wave-canvas {
+  width: 100%;
+  height: 100%;
+  opacity: 0.42;
 }
 
 .aero-band-projects {
