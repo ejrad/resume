@@ -91,21 +91,26 @@ export function CyberWave3D() {
         varying vec2 vUv;
 
         void main() {
-          // Drift dots continuously toward bottom-right (+x, +z) in an infinite loop
-          float driftX = uTime * 0.42;
-          float driftZ = uTime * 0.28;
+          // Drift dots very slowly toward bottom-left (-x, +z) in an infinite loop
+          float driftX = -uTime * 0.09;
+          float driftZ = uTime * 0.06;
           float px = mod(position.x + driftX + uSpanX * 0.5, uSpanX) - uSpanX * 0.5;
           float pz = mod(position.z + driftZ + uSpanZ * 0.5, uSpanZ) - uSpanZ * 0.5;
 
           vUv = vec2((px + uSpanX * 0.5) / uSpanX, (pz + uSpanZ * 0.5) / uSpanZ);
 
-          // Smooth, flowing bay swells moving toward bottom-right
+          // 10 choppy overlapping bay wave components (short wavelengths, varied angles)
           float y = 0.0;
-          y += sin(px * 1.35 + pz * 0.85 - uTime * 0.9) * 0.085;
-          y += cos(pz * 1.65 - px * 0.55 - uTime * 0.72) * 0.075;
-          y += sin((px * 2.05 + pz * 1.45) - uTime * 1.05) * 0.055;
-          y += cos((px * 1.05 - pz * 2.15) + uTime * 0.58) * 0.045;
-          y += sin(px * 2.65 - pz * 1.25 - uTime * 0.82) * 0.035;
+          y += sin(px * 3.1 + pz * 0.9 + uTime * 0.95) * 0.065;
+          y += cos(pz * 3.6 - px * 1.1 - uTime * 0.80) * 0.060;
+          y += sin(px * 4.4 - pz * 2.8 + uTime * 1.10) * 0.052;
+          y += cos(px * 2.4 + pz * 4.7 - uTime * 0.72) * 0.050;
+          y += sin(px * 5.2 + pz * 2.1 + uTime * 1.25) * 0.042;
+          y += cos(pz * 5.5 - px * 2.3 + uTime * 0.90) * 0.040;
+          y += sin(px * 3.8 + pz * 4.1 - uTime * 1.05) * 0.038;
+          y += cos(px * 6.1 - pz * 3.4 - uTime * 1.15) * 0.032;
+          y += sin(length(vec2(px, pz) - vec2(2.2, -1.1)) * 4.2 - uTime * 1.08) * 0.035;
+          y += cos(length(vec2(px, pz) - vec2(-2.4, 1.3)) * 4.8 - uTime * 1.00) * 0.032;
 
           vec3 p = vec3(px, y, pz);
           vHeight = clamp((y + 0.28) / 0.56, 0.0, 1.0);
