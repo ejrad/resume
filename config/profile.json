@@ -17,14 +17,23 @@
   "summary": "Computer Science student at James Madison University focusing on cybersecurity.",
   "experience": [
     {
+      "title": "Intrusion Detection & Logging Lead",
+      "org": "James Madison University Cyber Defense Club · SIEM Management, DFIR, Hardening",
+      "dates": "Aug. 2026 – Present",
+      "bullets": [
+        "Placed 1st of 21 (MWCCDC Invitational #3) and 3rd of 16 (MWCCDC Invitational #2) defending live competition networks; anticipating competing in WRCCDC Invitational #5 & MACCDC ’27",
+        "Created a Wazuh SIEM deployment setup with 100+ custom detection rules mapped to MITRE ATT&CK techniques across Windows and Linux telemetry with dashboards highlighting network, file integrity, and process monitoring for real-time incident response, utilizing agentic development with custom skills to reduce false positives"
+      ]
+    },
+    {
       "title": "Freelance Game Developer",
-      "org": "Monetization, Budgeting, Agentic Programming",
+      "org": "Self-Employed · Monetization, UX, Agentic Programming",
       "dates": "2022 – 2026",
       "bullets": [
-        "Collaborated with developers internationally to create revenue-generating projects in Roblox Studio",
-        "Managed a budget set by project funders, using it to hire other freelance developers for individual tasks",
-        "Provided continued programming support for clients, shipping new and updated features",
-        "Created databases, client-server architecture, integrated third-party APIs to track analytics"
+        "Collaborated with international developers to architect and ship revenue-generating Roblox Studio projects",
+        "Optimized in-game UX and monetization funnels using telemetry-driven iteration to improve player conversion and algorithmic visibility",
+        "Built client-server architecture, persistent data stores, and used third-party REST API integrations for live analytics tracking",
+        "Delivered ongoing feature updates, debugging, and production support for client releases"
       ]
     }
   ],
@@ -32,7 +41,7 @@
     {
       "name": "CCDC Wazuh IDS Deployment Setup",
       "url": "https://github.com/ejrad/shortandmemorablerepositoryname",
-      "blurb": "Wazuh · Logging · SIEM Management — 2026. Rapid SIEM/IDS deployment toolkit for CCDC environment.",
+      "blurb": "Wazuh · Logging · SIEM Management — 2026. Automated Wazuh SIEM/IDS deployment with 100+ custom MITRE ATT&CK detection rules across Windows and Linux telemetry for CCDC environments.",
       "showCommitTicker": true
     },
     {
@@ -68,12 +77,13 @@
       "HTML/CSS",
       "Lua/LuaU"
     ],
-    "Cybersecurity Tools": [
+    "Security & SIEM": [
       "Wazuh",
       "Splunk",
       "Velociraptor",
       "Alert Triage",
-      "DFIR"
+      "DFIR",
+      "Beginner CTF"
     ],
     "Developer Tools": [
       "Linux CLI",
