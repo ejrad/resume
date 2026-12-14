@@ -1,5 +1,7 @@
 import { GithubCommitTicker } from "@/components/github-commit-ticker";
 import { Reveal } from "@/components/reveal";
+import { ScrambleText } from "@/components/scramble-text";
+import { TiltCard } from "@/components/tilt-card";
 import { parseProject } from "@/lib/projects";
 import type { Profile } from "@/lib/types";
 
@@ -18,7 +20,9 @@ export function ProjectsSection({
       <div className="aero-band-inner">
         <Reveal>
           <div className="aero-section-head">
-            <h2>Projects</h2>
+            <h2>
+              <ScrambleText text="Projects" />
+            </h2>
             {profile.github ? (
               <a
                 className="aero-btn aero-btn-secondary"
@@ -34,15 +38,17 @@ export function ProjectsSection({
 
         <Reveal delay={80}>
           <ul className="project-grid">
-            {parsedProjects.map((project) => {
+            {parsedProjects.map((project, idx) => {
               const githubRepoUrl =
                 project.repoUrl ||
                 (project.url.includes("github.com") ? project.url : null);
 
               return (
-                <li key={project.name} className="project-card">
+                <TiltCard key={project.name} as="li" className="project-card">
                   <div className="project-card-top">
-                    <h3 className="project-card-title">{project.name}</h3>
+                    <h3 className="project-card-title">
+                      <ScrambleText text={project.name} delay={idx * 60} />
+                    </h3>
                     {project.dateRange ? (
                       <span className="project-card-date">{project.dateRange}</span>
                     ) : null}
@@ -64,7 +70,13 @@ export function ProjectsSection({
                     </ul>
                   ) : null}
 
-                  <p className="project-card-desc">{project.description}</p>
+                  <p className="project-card-desc">
+                    <ScrambleText
+                      text={project.description}
+                      delay={idx * 60 + 80}
+                      charMs={14}
+                    />
+                  </p>
 
                   <div className="project-card-footer">
                     <a
@@ -76,7 +88,7 @@ export function ProjectsSection({
                       View project ↗
                     </a>
                   </div>
-                </li>
+                </TiltCard>
               );
             })}
           </ul>

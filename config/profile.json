@@ -1,7 +1,7 @@
 {
   "name": "Ernest Raday",
   "tagline": "Computer Science @ JMU · Expected Graduation May 2028",
-  "location": "Sykesville, MD",
+  "location": "Mount Airy, MD",
   "phone": "301-525-5642",
   "email": "ernestjraday@gmail.com",
   "github": "ejrad",
@@ -14,17 +14,26 @@
     "userPublicId": "",
     "userHash": ""
   },
-  "summary": "Computer Science student at James Madison University focused on cybersecurity, systems, and shipping real products. Active in CTFs, Cyber Defense Club, and hands-on labs — this site stays current with my TryHackMe trail.",
+  "summary": "Computer Science student at James Madison University focusing on cybersecurity.",
   "experience": [
     {
+      "title": "Intrusion Detection & Logging Lead",
+      "org": "James Madison University Cyber Defense Club · SIEM Management, DFIR, Hardening",
+      "dates": "Aug. 2026 – Present",
+      "bullets": [
+        "Placed 1st of 21 (MWCCDC Invitational #3) and 3rd of 16 (MWCCDC Invitational #2) defending live competition networks; anticipating competing in WRCCDC Invitational #5 & MACCDC ’27",
+        "Created a Wazuh SIEM deployment setup with 100+ custom detection rules mapped to MITRE ATT&CK techniques across Windows and Linux telemetry with dashboards highlighting network, file integrity, and process monitoring for real-time incident response, utilizing agentic development with custom skills to reduce false positives"
+      ]
+    },
+    {
       "title": "Freelance Game Developer",
-      "org": "Monetization, Budgeting, Agentic Programming",
+      "org": "Self-Employed · Monetization, UX, Agentic Programming",
       "dates": "2022 – 2026",
       "bullets": [
-        "Collaborated with developers internationally to create revenue-generating projects in Roblox Studio",
-        "Managed a budget set by project funders, using it to hire other freelance developers for individual tasks",
-        "Provided continued programming support for clients, shipping new and updated features",
-        "Created databases, client-server architecture, integrated third-party APIs to track analytics"
+        "Collaborated with international developers to architect and ship revenue-generating Roblox Studio projects",
+        "Optimized in-game UX and monetization funnels using telemetry-driven iteration to improve player conversion and algorithmic visibility",
+        "Built client-server architecture, persistent data stores, and used third-party REST API integrations for live analytics tracking",
+        "Delivered ongoing feature updates, debugging, and production support for client releases"
       ]
     }
   ],
@@ -32,19 +41,19 @@
     {
       "name": "CCDC Wazuh IDS Deployment Setup",
       "url": "https://github.com/ejrad/shortandmemorablerepositoryname",
-      "blurb": "Wazuh · Logging · SIEM Management — 2026. Rapid SIEM/IDS deployment toolkit for CCDC environment.",
+      "blurb": "Wazuh · Logging · SIEM Management — 2026. Automated Wazuh SIEM/IDS deployment with 100+ custom MITRE ATT&CK detection rules across Windows and Linux telemetry for CCDC environments.",
       "showCommitTicker": true
     },
     {
       "name": "PasteLibrary",
       "url": "https://github.com/ejrad/PasteLibrary",
-      "blurb": "JavaScript · Tooling — 2026. Browser extension built for the JMU Cyber Defense Club to rapidly index and copy scripts from GitHub repositories during cybersecurity competitions.",
+      "blurb": "JavaScript · Chrome Manifest V3 · Antigravity — Nov 2026. Browser extension built for the JMU Cyber Defense Club to convert repository text files into a one-click copy library during DFIR and SIEM setup.",
       "showCommitTicker": true
     },
     {
       "name": "Live Portfolio & Resume",
       "url": "https://github.com/ejrad/resume",
-      "blurb": "Next.js · Agentic Development · GitHub Actions — 2026. Static Frutiger Aero resume featuring automated daily TryHackMe room syncing and live GitHub project monitoring.",
+      "blurb": "Next.js · Three.js · GitHub Actions — 2026. Cyber portfolio & live resume featuring automated daily TryHackMe room syncing, live GitHub commit monitoring, and an interactive WebGL globe.",
       "showCommitTicker": true
     },
     {
@@ -52,6 +61,13 @@
       "url": "https://ejrad.github.io/StringTheories/",
       "repoUrl": "https://github.com/ejrad/StringTheories",
       "blurb": "TypeScript · CSS · Physics — Nov 2026. Interactive detective corkboard web app with Verlet-physics strings, resizable evidence photos, and sticky notes.",
+      "showCommitTicker": true
+    },
+    {
+      "name": "EmbedPreview",
+      "url": "https://ejrad.github.io/EmbedPreview/",
+      "repoUrl": "https://github.com/ejrad/EmbedPreview",
+      "blurb": "JavaScript · CSS · OpenGraph — Dec 2026. Preview how any link looks across Discord, Slack, X, iMessage, WhatsApp, Instagram, LinkedIn, Facebook, Google Search, and Browser Tabs.",
       "showCommitTicker": true
     },
     {
@@ -68,12 +84,13 @@
       "HTML/CSS",
       "Lua/LuaU"
     ],
-    "Cybersecurity Tools": [
+    "Security & SIEM": [
       "Wazuh",
       "Splunk",
       "Velociraptor",
       "Alert Triage",
-      "DFIR"
+      "DFIR",
+      "Beginner CTF"
     ],
     "Developer Tools": [
       "Linux CLI",
@@ -117,7 +134,7 @@
       "dates": "Aug 2024 – Expected May 2028",
       "bullets": [
         "Relevant Coursework: Intro to Programming, Advanced Programming, Discrete Structures I & II, Software Engineering, Data Structures, Computer Systems I, Computer Information Systems",
-        "Activities: Cyber Defense Club (NCCDC '27 Intrusion Detection & Logging Lead), Boarderline Ski & Snowboard Club",
+        "Activities: Cyber Defense Club (CCDC Intrusion Detection & Logging Lead), Boarderline Ski & Snowboard Club",
         "CTFs & Competitions: MWCCDC Invitational #3 (1st of 21) & #2 (3rd of 16), Bandit, NSA Codebreaker 2026, Sunshine CTF, PicoCTF/CyLab, HackTheBox & TryHackMe"
       ]
     }

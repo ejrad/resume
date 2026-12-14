@@ -1,11 +1,13 @@
 import { AboutSection } from "@/components/about-section";
 import { CertificationsSection } from "@/components/certifications-section";
 import { CopyEmailButton } from "@/components/copy-email-button";
+import { CyberGlobe3D } from "@/components/cyber-globe-3d";
 import { Hero } from "@/components/hero";
 import { Navbar } from "@/components/navbar";
 import { ProjectsSection } from "@/components/projects-section";
 import { ResumeDocument } from "@/components/resume-document";
 import { Reveal } from "@/components/reveal";
+import { ScrambleText } from "@/components/scramble-text";
 import { ScrollProgress } from "@/components/scroll-progress";
 import { TryHackMeSection } from "@/components/tryhackme-section";
 import { assetPath } from "@/lib/assets";
@@ -20,10 +22,11 @@ export default function Home() {
 
   return (
     <div className="aero-page">
+      <CyberGlobe3D />
       <ScrollProgress />
       <Navbar github={profile.github} />
       <main className="aero-content">
-        <Hero profile={profile} pdfPath={pdfPath} />
+        <Hero profile={profile} pdfPath={pdfPath} basePath={basePath} />
         <AboutSection profile={profile} basePath={basePath} />
         <ResumeDocument profile={profile} basePath={basePath} />
         <CertificationsSection profile={profile} basePath={basePath} />
@@ -33,7 +36,9 @@ export default function Home() {
           <div className="aero-band-inner">
             <Reveal>
               <div className="aero-section-head">
-                <h2>Contact</h2>
+                <h2>
+                  <ScrambleText text="Contact" />
+                </h2>
                 {profile.email ? <CopyEmailButton email={profile.email} /> : null}
               </div>
               <div className="aero-footer-body">

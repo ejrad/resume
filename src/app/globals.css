@@ -64,8 +64,6 @@
     font-size: 16px;
     line-height: 1.6;
     background-color: var(--bg);
-    background-image: radial-gradient(rgba(156, 176, 128, 0.09) 1px, transparent 1px);
-    background-size: 24px 24px;
     overscroll-behavior-y: auto;
   }
 
@@ -106,9 +104,81 @@
   font-family: var(--font-sans);
 }
 
+.scramble-wrap {
+  display: inline-grid;
+  vertical-align: top;
+}
+
+.scramble-ghost {
+  grid-area: 1 / 1;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.scramble-live {
+  grid-area: 1 / 1;
+}
+
 .aero-content {
   position: relative;
   z-index: 1;
+}
+
+.cyber-globe-wrap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.cyber-globe-canvas {
+  width: 100%;
+  height: 100%;
+  opacity: 0.42;
+}
+
+.cyber-globe-scrim {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at 68% 42%,
+    rgba(39, 51, 56, 0.12) 0%,
+    rgba(39, 51, 56, 0.58) 58%,
+    rgba(39, 51, 56, 0.82) 100%
+  );
+}
+
+/* ── 3D Tilt Cards with Specular Sheen ─────────────────── */
+
+.tilt-card {
+  position: relative;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tilt-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(
+      340px circle at var(--mx, 50%) var(--my, 50%),
+      rgba(156, 176, 128, 0.14),
+      transparent 60%
+    );
+    transition: opacity 220ms ease-out;
+  }
+
+  .tilt-card:hover::before {
+    opacity: 1;
+  }
 }
 
 /* ── Top Scroll Progress ───────────────────────────────── */
@@ -221,6 +291,13 @@
   background: var(--surface-subtle);
   color: var(--ink);
   cursor: pointer;
+  transition:
+    border-color 140ms ease-out,
+    transform 140ms var(--ease-out-expo);
+}
+
+.cyber-menu-btn:active {
+  transform: scale(0.97);
 }
 
 /* ── Reveal & Mask-Wipe Animations ─────────────────────── */
@@ -233,51 +310,51 @@
   }
 
   to {
-    clip-path: inset(0 0 0 0);
+    clip-path: inset(-8px -4px -8px -4px);
     transform: translateY(0);
     opacity: 1;
   }
 }
 
 .hero-reveal {
-  animation: mask-wipe-in 520ms var(--ease-out-expo) both;
+  animation: none;
 }
 
-.cyber-hero-copy>* {
+.cyber-hero-copy > * {
   animation: mask-wipe-in 480ms var(--ease-out-expo) both;
 }
 
-.cyber-hero-copy>*:nth-child(1) {
+.cyber-hero-copy > *:nth-child(1) {
   animation-delay: 0ms;
 }
 
-.cyber-hero-copy>*:nth-child(2) {
+.cyber-hero-copy > *:nth-child(2) {
   animation-delay: 60ms;
 }
 
-.cyber-hero-copy>*:nth-child(3) {
+.cyber-hero-copy > *:nth-child(3) {
   animation-delay: 120ms;
 }
 
-.cyber-hero-copy>*:nth-child(4) {
+.cyber-hero-copy > *:nth-child(4) {
   animation-delay: 180ms;
 }
 
-.cyber-hero-copy>*:nth-child(5) {
+.cyber-hero-copy > *:nth-child(5) {
   animation-delay: 240ms;
 }
-
 .reveal {
   opacity: 0;
-  transform: translateY(16px) scale(0.98);
+  transform: perspective(900px) rotateX(6deg) translateY(18px) scale(0.98);
+  transform-origin: center top;
   transition:
-    opacity 500ms var(--ease-out-expo),
-    transform 500ms var(--ease-out-expo);
+    opacity 540ms var(--ease-out-expo),
+    transform 540ms var(--ease-out-expo);
 }
 
 .reveal.is-visible {
   opacity: 1;
-  transform: translateY(0) scale(1);
+  transform: perspective(900px) rotateX(0deg) translateY(0) scale(1);
 }
 
 /* ── Split Hero Grid (mosyaz.my inspired) ───────────────── */
@@ -300,36 +377,6 @@
   color: var(--ink);
 }
 
-.hero-role {
-  margin: 0.75rem 0 0;
-  font-family: var(--font-mono);
-  font-size: 1rem;
-  font-weight: 500;
-  color: var(--accent);
-  min-height: 1.6em;
-  display: flex;
-  align-items: center;
-  gap: 0.35rem;
-}
-
-.hero-role-prefix {
-  opacity: 0.7;
-}
-
-.hero-caret {
-  display: inline-block;
-  width: 8px;
-  height: 1.05em;
-  background: var(--accent);
-  animation: caret-blink 1s steps(1) infinite;
-}
-
-@keyframes caret-blink {
-  50% {
-    opacity: 0;
-  }
-}
-
 .cyber-hero-lead {
   margin: 0.85rem 0 0;
   font-size: 1rem;
@@ -342,6 +389,23 @@
   flex-wrap: wrap;
   gap: 0.75rem;
   margin-top: 1.5rem;
+  padding-top: 4px;
+}
+
+.hero-social-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+  padding-top: 4px;
+  animation: mask-wipe-in 420ms var(--ease-out-expo) 160ms both;
+}
+
+.thm-btn-img {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+  display: block;
 }
 
 /* ── Tactile Buttons (Fitts >=44px + Doherty <400ms) ───── */
@@ -388,6 +452,12 @@
 .aero-btn-secondary:hover {
   background: #336655;
   border-color: var(--accent);
+}
+
+.aero-icon-btn {
+  width: 44px;
+  min-width: 44px;
+  padding: 0;
 }
 
 /* ── Crossfade Icons with Blur + Pause to Confirm ──────── */
@@ -446,14 +516,37 @@
 /* ── Section Bands ─────────────────────────────────────── */
 
 .aero-band {
+  position: relative;
   padding: 2rem 1.5rem;
 }
 
 .aero-band-inner {
+  position: relative;
+  z-index: 1;
   max-width: 66rem;
   margin: 0 auto;
   padding-top: 2rem;
   border-top: 1px solid var(--border-soft);
+}
+
+.about-band {
+  overflow: hidden;
+}
+
+.cyber-wave-wrap {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cyber-wave-canvas {
+  width: 100%;
+  height: 100%;
+  opacity: 0.62;
 }
 
 .aero-band-projects {
@@ -577,7 +670,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
   gap: 1.5rem;
-  align-items: stretch;
+  align-items: start;
 }
 
 .about-col {
@@ -587,12 +680,11 @@
 
 .subhead {
   margin: 0 0 0.85rem;
-  font-family: var(--font-mono);
-  font-size: 0.82rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--ink-soft);
+  font-family: var(--font-sans);
+  font-size: clamp(1.16rem, 2.1vw, 1.54rem);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--ink);
 }
 
 .cyber-card {
@@ -616,14 +708,9 @@
 }
 
 .cyber-timeline {
-  flex: 1;
   display: flex;
   flex-direction: column;
   gap: 0.9rem;
-}
-
-.cyber-timeline .timeline-item {
-  flex: 1;
 }
 
 .timeline-head {
@@ -677,14 +764,9 @@
 }
 
 .skills-stack {
-  flex: 1;
   display: flex;
   flex-direction: column;
   gap: 0.85rem;
-}
-
-.skills-stack .skill-group {
-  flex: 1;
 }
 
 .skill-chips {
@@ -749,7 +831,10 @@
   height: 168px;
   object-fit: contain;
   display: block;
-  transition: transform 220ms var(--ease-spring);
+  filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.35));
+  transition:
+    transform 220ms var(--ease-spring),
+    filter 220ms var(--ease-out-expo);
 }
 
 .cert-title {
@@ -803,11 +888,31 @@
 
 @media (hover: hover) and (pointer: fine) {
   .cert-badge-link:hover .cert-badge {
-    transform: scale(1.05);
+    transform: translateZ(16px) scale(1.05);
+    filter: drop-shadow(0 18px 32px rgba(0, 0, 0, 0.5));
   }
 }
 
-/* ── Resume PDF (Collapsed by default + wipe reveal) ────── */
+/* ── Resume PDF (Collapsed by default + smooth collapse) ─ */
+
+.resume-collapse {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 280ms var(--ease-out-expo),
+    opacity 220ms var(--ease-out-expo);
+}
+
+.resume-collapse.is-expanded {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.resume-collapse-inner {
+  overflow: hidden;
+  min-height: 0;
+}
 
 .resume-shell {
   padding: 1rem;
@@ -815,10 +920,6 @@
   background: var(--bg-deep);
   border: 1px solid var(--border);
   box-shadow: inset 0 1px 0 rgba(242, 246, 238, 0.06);
-}
-
-.resume-wipe {
-  animation: mask-wipe-in 420ms var(--ease-out-expo) both;
 }
 
 .resume-action-in {
@@ -1170,11 +1271,21 @@
   color: var(--accent);
   text-decoration: none;
   padding: 0.25rem 0;
+  transition:
+    color 140ms ease-out,
+    transform 140ms var(--ease-out-expo);
 }
 
-.project-card-link:hover {
-  text-decoration: underline;
-  text-underline-offset: 4px;
+.project-card-link:active {
+  transform: scale(0.97);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .project-card-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    transform: translateX(2px);
+  }
 }
 
 /* ── Footer ────────────────────────────────────────────── */
@@ -1270,7 +1381,6 @@
   .resume-wipe,
   .resume-action-in,
   .resume-page,
-  .hero-caret,
   .room-list li,
   .aero-ticker-track--scrolling {
     animation: none !important;
@@ -1282,8 +1392,10 @@
     transition: opacity 200ms ease-out !important;
   }
 
+  .resume-collapse,
   .scroll-progress,
   .cyber-nav-links a::after,
+  .cyber-menu-btn,
   .aero-btn,
   .icon-morph-a,
   .icon-morph-b,
@@ -1293,6 +1405,7 @@
   .skill-chips li,
   .thm-stats li,
   .project-card,
+  .project-card-link,
   .room-list li {
     transition: none !important;
   }

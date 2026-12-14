@@ -58,8 +58,15 @@ export function RoomGrid({
   return (
     <div className="room-grid-wrap">
       <ul className="room-list">
-        {visibleRooms.map((room) => (
-          <li key={room.code}>
+        {visibleRooms.map((room, idx) => (
+          <li
+            key={room.code}
+            style={
+              idx >= INITIAL_VISIBLE
+                ? { animationDelay: `${Math.min(idx - INITIAL_VISIBLE, 8) * 30}ms` }
+                : undefined
+            }
+          >
             <a href={room.url} target="_blank" rel="noreferrer">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img

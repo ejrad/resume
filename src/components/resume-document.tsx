@@ -4,6 +4,7 @@ import dynamic from "next/dynamic";
 import { useState } from "react";
 import { Eye, EyeOff } from "lucide-react";
 import { Reveal } from "@/components/reveal";
+import { ScrambleText } from "@/components/scramble-text";
 import type { Profile } from "@/lib/types";
 
 const InlinePdf = dynamic(() => import("./inline-pdf").then((m) => m.InlinePdf), {
@@ -19,23 +20,34 @@ export function ResumeDocument({
   basePath?: string;
 }) {
   const [expanded, setExpanded] = useState(false);
+  const [hasOpened, setHasOpened] = useState(false);
   const prefix = basePath.replace(/\/$/, "");
   const pdfPath = `${prefix}/${profile.resumePdf || "ErnestRadayResume.pdf"}`;
   const workerSrc = `${prefix}/pdf.worker.min.mjs`;
+
+  const toggle = () => {
+    setExpanded((v) => {
+      const next = !v;
+      if (next) setHasOpened(true);
+      return next;
+    });
+  };
 
   return (
     <section id="resume" className="aero-band">
       <div className="aero-band-inner">
         <Reveal>
           <div className="aero-section-head">
-            <h2>Resume</h2>
+            <h2>
+              <ScrambleText text="Resume" />
+            </h2>
           </div>
 
           <div className="aero-section-actions" style={{ marginBottom: expanded ? "1.25rem" : 0 }}>
             <button
               type="button"
               className={`aero-btn${expanded ? " aero-btn-secondary is-open" : ""}`}
-              onClick={() => setExpanded((v) => !v)}
+              onClick={toggle}
               aria-expanded={expanded}
               aria-controls="resume-preview-panel"
             >
@@ -66,9 +78,17 @@ export function ResumeDocument({
             ) : null}
           </div>
 
-          {expanded ? (
-            <div id="resume-preview-panel" className="resume-shell resume-wipe">
-              <InlinePdf file={pdfPath} workerSrc={workerSrc} />
+          {hasOpened ? (
+            <div
+              id="resume-preview-panel"
+              className={`resume-collapse${expanded ? " is-expanded" : ""}`}
+              aria-hidden={!expanded}
+            >
+              <div className="resume-collapse-inner">
+                <div className="resume-shell">
+                  <InlinePdf file={pdfPath} workerSrc={workerSrc} />
+                </div>
+              </div>
             </div>
           ) : null}
         </Reveal>
