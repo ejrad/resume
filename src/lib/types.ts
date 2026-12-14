@@ -11,6 +11,10 @@ export type Project = {
   repoUrl?: string;
   blurb: string;
   showCommitTicker?: boolean;
+  image?: string;
+  imageAlt?: string;
+  imageFit?: "cover" | "contain";
+  mediaFallback?: "live-site" | "planning";
 };
 
 export type Certification = {

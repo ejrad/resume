@@ -29,7 +29,7 @@ export default function Home() {
         <AboutSection profile={profile} basePath={basePath} />
         <ResumeDocument profile={profile} basePath={basePath} />
         <CertificationsSection profile={profile} basePath={basePath} />
-        <ProjectsSection profile={profile} />
+        <ProjectsSection profile={profile} basePath={basePath} />
         <TryHackMeSection profile={profile} thm={thm} basePath={basePath} />
         <footer id="contact" className="aero-band aero-band-footer">
           <div className="aero-band-inner">
