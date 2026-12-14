@@ -1,8 +1,6 @@
 import { CountUp } from "@/components/count-up";
 import { Reveal } from "@/components/reveal";
 import { RoomGrid } from "@/components/room-grid";
-import { ScrambleText } from "@/components/scramble-text";
-import { TiltCard } from "@/components/tilt-card";
 import { formatFetchedAt } from "@/lib/data";
 import type { Profile, ThmData } from "@/lib/types";
 
@@ -32,9 +30,7 @@ export function TryHackMeSection({
       <div className="aero-band-inner">
         <Reveal>
           <div className="aero-section-head">
-            <h2>
-              <ScrambleText text="TryHackMe Practice" />
-            </h2>
+            <h2>TryHackMe Practice</h2>
             {thmUser ? (
               <a
                 className="aero-btn aero-btn-secondary"
@@ -48,11 +44,9 @@ export function TryHackMeSection({
           </div>
 
           <ul className="thm-stats">
-            <TiltCard as="li">
+            <li>
               <dl>
-                <dt>
-                  <ScrambleText text="Global Rank" />
-                </dt>
+                <dt>Global Rank</dt>
                 <dd>
                   {numericRank != null ? (
                     <CountUp value={numericRank} prefix="#" />
@@ -61,22 +55,18 @@ export function TryHackMeSection({
                   )}
                 </dd>
               </dl>
-            </TiltCard>
-            <TiltCard as="li">
+            </li>
+            <li>
               <dl>
-                <dt>
-                  <ScrambleText text="Completed Rooms" delay={60} />
-                </dt>
+                <dt>Completed Rooms</dt>
                 <dd>
                   <CountUp value={roomCount} />
                 </dd>
               </dl>
-            </TiltCard>
-            <TiltCard as="li">
+            </li>
+            <li>
               <dl>
-                <dt>
-                  <ScrambleText text="Level" delay={120} />
-                </dt>
+                <dt>Level</dt>
                 <dd>
                   {typeof thm.stats.level === "number" ? (
                     <CountUp value={thm.stats.level} />
@@ -85,7 +75,7 @@ export function TryHackMeSection({
                   )}
                 </dd>
               </dl>
-            </TiltCard>
+            </li>
           </ul>
         </Reveal>
 

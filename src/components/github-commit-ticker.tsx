@@ -1,13 +1,31 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { fetchLatestCommit, type CommitInfo } from "@/lib/github";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { fetchLatestCommit, formatTimeAgo, type CommitInfo } from "@/lib/github";
+import type { CachedCommit } from "@/lib/types";
 
+const emptySubscribe = () => () => {};
 const commitCache = new Map<string, CommitInfo>();
 
-export function GithubCommitTicker({ repoUrl }: { repoUrl: string }) {
-  const [commit, setCommit] = useState<CommitInfo | null>(() => commitCache.get(repoUrl) || null);
-  const [loading, setLoading] = useState(!commitCache.has(repoUrl));
+export function GithubCommitTicker({
+  repoUrl,
+  fallback,
+}: {
+  repoUrl: string;
+  fallback?: CachedCommit;
+}) {
+  const mounted = useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false
+  );
+  const [commit, setCommit] = useState<CommitInfo | null>(() => {
+    const cached = commitCache.get(repoUrl);
+    if (cached) return cached;
+    if (fallback) return { ...fallback, timeAgo: "" };
+    return null;
+  });
+  const [loading, setLoading] = useState(!commitCache.has(repoUrl) && !fallback);
   const [isOverflowing, setIsOverflowing] = useState(false);
 
   const viewportRef = useRef<HTMLSpanElement>(null);
@@ -24,6 +42,13 @@ export function GithubCommitTicker({ repoUrl }: { repoUrl: string }) {
       if (info) {
         commitCache.set(repoUrl, info);
         setCommit(info);
+      } else if (fallback) {
+        const resolved: CommitInfo = {
+          ...fallback,
+          timeAgo: fallback.date ? formatTimeAgo(fallback.date) : "",
+        };
+        commitCache.set(repoUrl, resolved);
+        setCommit(resolved);
       }
       setLoading(false);
     });
@@ -31,7 +56,7 @@ export function GithubCommitTicker({ repoUrl }: { repoUrl: string }) {
     return () => {
       isMounted = false;
     };
-  }, [repoUrl]);
+  }, [repoUrl, fallback]);
 
   useEffect(() => {
     const viewport = viewportRef.current;
@@ -59,6 +84,10 @@ export function GithubCommitTicker({ repoUrl }: { repoUrl: string }) {
 
   if (!commit) return null;
 
+  const displayTimeAgo = mounted
+    ? commit.timeAgo || (commit.date ? formatTimeAgo(commit.date) : "")
+    : "";
+
   return (
     <a
       href={commit.url}
@@ -81,8 +110,8 @@ export function GithubCommitTicker({ repoUrl }: { repoUrl: string }) {
           ) : null}
         </span>
       </span>
-      {commit.timeAgo ? (
-        <span className="aero-ticker-time">{commit.timeAgo}</span>
+      {displayTimeAgo ? (
+        <span className="aero-ticker-time">{displayTimeAgo}</span>
       ) : null}
     </a>
   );

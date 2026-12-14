@@ -26,14 +26,14 @@ export function TiltCard({
     const rx = (0.5 - py) * maxTilt * 2;
     const ry = (px - 0.5) * maxTilt * 2;
 
+    el.style.transition = "transform 80ms ease-out";
     el.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-3px)`;
-    el.style.setProperty("--mx", `${(px * 100).toFixed(1)}%`);
-    el.style.setProperty("--my", `${(py * 100).toFixed(1)}%`);
   };
 
   const onPointerLeave = () => {
     const el = ref.current;
     if (!el) return;
+    el.style.transition = "";
     el.style.transform = "";
   };
 

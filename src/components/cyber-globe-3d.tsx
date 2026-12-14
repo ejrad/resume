@@ -58,7 +58,8 @@ export function CyberGlobe3D() {
       return;
     }
 
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    const pixelRatio = Math.min(Math.max(window.devicePixelRatio || 1, 0.75), 2);
+    renderer.setPixelRatio(pixelRatio);
     renderer.setSize(container.clientWidth, container.clientHeight);
     renderer.setClearColor(0x000000, 0);
     container.appendChild(renderer.domElement);
@@ -125,6 +126,7 @@ export function CyberGlobe3D() {
       blending: THREE.AdditiveBlending,
       uniforms: {
         uTime: { value: 0 },
+        uPointScale: { value: 1 },
         uColorLand: { value: new THREE.Color(0xc5d3b4) },
         uColorAccent: { value: new THREE.Color(0x9cb080) },
         uColorOcean: { value: new THREE.Color(0x2b5748) },
@@ -132,6 +134,7 @@ export function CyberGlobe3D() {
       vertexShader: /* glsl */ `
         attribute float aPhase;
         uniform float uTime;
+        uniform float uPointScale;
         varying vec3 vLocalPos;
         varying float vPulse;
 
@@ -145,7 +148,7 @@ export function CyberGlobe3D() {
 
           vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);
           float baseSize = mix(2.2, 5.4, land);
-          gl_PointSize = baseSize * (10.0 / max(-mvPosition.z, 1.0));
+          gl_PointSize = baseSize * uPointScale * (10.0 / max(-mvPosition.z, 1.0));
           gl_Position = projectionMatrix * mvPosition;
         }
       `,
@@ -320,21 +323,21 @@ export function CyberGlobe3D() {
     const shapes: StarShape[] = ["circle", "square", "pentagon", "octagon"];
 
     for (let s = 0; s < shapes.length; s++) {
-      const count = 185;
+      const count = 260;
       const sPos = new Float32Array(count * 3);
       for (let i = 0; i < count; i++) {
         // Add very-close foreground stars (z ~5.0–5.85 near camera at 6.4), mid-near, and background
-        if (i < 12) {
-          sPos[i * 3] = (Math.random() - 0.5) * 4.8;
+        if (i < 16) {
+          sPos[i * 3] = (Math.random() - 0.5) * 7.2;
           sPos[i * 3 + 1] = (Math.random() - 0.5) * 2.8;
           sPos[i * 3 + 2] = 5.0 + Math.random() * 0.85;
         } else if (i % 3 === 0) {
-          sPos[i * 3] = (Math.random() - 0.5) * 9.5;
-          sPos[i * 3 + 1] = (Math.random() - 0.5) * 5.5;
+          sPos[i * 3] = (Math.random() - 0.5) * 14.0;
+          sPos[i * 3 + 1] = (Math.random() - 0.5) * 5.2;
           sPos[i * 3 + 2] = 2.2 + Math.random() * 2.7;
         } else {
-          sPos[i * 3] = (Math.random() - 0.5) * 16;
-          sPos[i * 3 + 1] = (Math.random() - 0.5) * 9;
+          sPos[i * 3] = (Math.random() - 0.5) * 34.0;
+          sPos[i * 3 + 1] = (Math.random() - 0.5) * 8.5;
           sPos[i * 3 + 2] = -5.5 + Math.random() * 7.5;
         }
       }
@@ -400,18 +403,43 @@ export function CyberGlobe3D() {
       targetMy = Math.max(-0.45, Math.min(0.45, targetMy + dy * proximityWeight * 0.9));
     };
 
+    const BASE_CONTAINER_H = 832;
+    const BASE_VISIBLE_H = 2 * Math.tan(THREE.MathUtils.degToRad(42 / 2)) * 6.4;
+
     const onResize = () => {
       const w = Math.max(container.clientWidth, 1);
       const h = Math.max(container.clientHeight, 1);
+      const dpr = Math.min(Math.max(window.devicePixelRatio || 1, 0.75), 2);
+      renderer.setPixelRatio(dpr);
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
       renderer.setSize(w, h);
-      // Shift globe 15% further right
-      root.position.x = w < 900 ? 0.45 : 1.75;
+
+      // Keep globe diameter and position locked to the 66rem content column,
+      // invariant across browser zoom levels, ultrawide monitors, and mobile.
+      const pxPerWorld = h / BASE_VISIBLE_H;
+      const maxDiameterPx = w < 640 ? w * 0.86 : Math.min(w * 0.68, 550);
+      const widthCapScale = maxDiameterPx / (3.26 * pxPerWorld);
+      const heightCapScale = h / BASE_CONTAINER_H;
+      const globeScale = Math.max(0.55, Math.min(1, widthCapScale, heightCapScale));
+      root.scale.setScalar(globeScale);
+
+      const t = Math.max(0, Math.min(1, (w - 560) / 460));
+      const smoothT = t * t * (3 - 2 * t);
+      const xOffsetPx = smoothT * 295 + (1 - smoothT) * Math.min(w * 0.06, 28);
+      root.position.x = xOffsetPx / pxPerWorld;
+      root.position.y = -0.15 + (1 - smoothT) * 0.18;
+
+      pointsMat.uniforms.uPointScale.value = globeScale * Math.min(Math.max(dpr, 0.85), 1.35);
     };
 
     onResize();
     window.addEventListener("resize", onResize, { passive: true });
+    const ro =
+      typeof ResizeObserver !== "undefined"
+        ? new ResizeObserver(() => onResize())
+        : null;
+    ro?.observe(container);
     window.addEventListener("pointermove", onPointerMove, { passive: true });
 
     const clock = new THREE.Clock();
@@ -473,6 +501,7 @@ export function CyberGlobe3D() {
 
     return () => {
       if (raf) window.cancelAnimationFrame(raf);
+      ro?.disconnect();
       window.removeEventListener("resize", onResize);
       window.removeEventListener("pointermove", onPointerMove);
       document.removeEventListener("visibilitychange", onVisibility);

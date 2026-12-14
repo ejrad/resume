@@ -1,6 +1,7 @@
+import commitsJson from "../../data/commits.json";
 import profileJson from "../../config/profile.json";
 import thmJson from "../../data/thm.json";
-import type { Profile, ThmData, ThmRoom } from "./types";
+import type { CommitCache, Profile, ThmData, ThmRoom } from "./types";
 
 export function getProfile(): Profile {
   return profileJson as Profile;
@@ -8,6 +9,10 @@ export function getProfile(): Profile {
 
 export function getThm(): ThmData {
   return thmJson as ThmData;
+}
+
+export function getCommits(): CommitCache {
+  return commitsJson as CommitCache;
 }
 
 export function roomImageSrc(room: ThmRoom, basePath = "") {

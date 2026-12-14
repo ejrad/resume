@@ -31,7 +31,6 @@ export type Profile = {
   name: string;
   tagline: string;
   location: string;
-  phone?: string;
   email: string;
   github: string;
   linkedin?: string;
@@ -50,7 +49,6 @@ export type Profile = {
   certifications?: Certification[];
   certificationsInProgress?: { name: string; issuer?: string }[];
   education: Education[];
-  recentRoomsLimit?: number;
 };
 
 export type ThmRoom = {
@@ -79,3 +77,14 @@ export type ThmData = {
   recentRooms?: ThmRoom[];
   rooms?: ThmRoom[];
 };
+
+export type CachedCommit = {
+  sha: string;
+  shortSha: string;
+  message: string;
+  date: string;
+  url: string;
+  authorName?: string;
+};
+
+export type CommitCache = Record<string, CachedCommit>;

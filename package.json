@@ -11,7 +11,8 @@
     "lint": "eslint",
     "update": "node scripts/update.mjs",
     "update:demo": "node scripts/update.mjs --demo",
-    "update:playwright": "node scripts/fetch-thm-playwright.mjs"
+    "update:playwright": "node scripts/fetch-thm-playwright.mjs",
+    "update:commits": "node scripts/update-commits.mjs"
   },
   "dependencies": {
     "@astryxdesign/core": "^0.7.24",

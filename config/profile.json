@@ -2,7 +2,6 @@
   "name": "Ernest Raday",
   "tagline": "Computer Science @ JMU · Expected Graduation May 2028",
   "location": "Mount Airy, MD",
-  "phone": "301-525-5642",
   "email": "ernestjraday@gmail.com",
   "github": "ejrad",
   "linkedin": "https://linkedin.com/in/erad",
@@ -138,6 +137,5 @@
         "CTFs & Competitions: MWCCDC Invitational #3 (1st of 21) & #2 (3rd of 16), Bandit, NSA Codebreaker 2026, Sunshine CTF, PicoCTF/CyLab, HackTheBox & TryHackMe"
       ]
     }
-  ],
-  "recentRoomsLimit": 6
+  ]
 }

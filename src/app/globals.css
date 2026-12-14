@@ -104,21 +104,6 @@
   font-family: var(--font-sans);
 }
 
-.scramble-wrap {
-  display: inline-grid;
-  vertical-align: top;
-}
-
-.scramble-ghost {
-  grid-area: 1 / 1;
-  visibility: hidden;
-  pointer-events: none;
-}
-
-.scramble-live {
-  grid-area: 1 / 1;
-}
-
 .aero-content {
   position: relative;
   z-index: 1;
@@ -129,7 +114,7 @@
   top: 0;
   left: 0;
   width: 100%;
-  height: 100vh;
+  height: 52rem;
   pointer-events: none;
   z-index: 0;
   overflow: hidden;
@@ -145,40 +130,19 @@
   position: absolute;
   inset: 0;
   background: radial-gradient(
-    circle at 68% 42%,
+    circle at calc(50% + min(22vw, 18.5rem)) 42%,
     rgba(39, 51, 56, 0.12) 0%,
-    rgba(39, 51, 56, 0.58) 58%,
-    rgba(39, 51, 56, 0.82) 100%
+    rgba(39, 51, 56, 0.58) 46%,
+    rgba(39, 51, 56, 0.84) 80%
   );
 }
 
-/* ── 3D Tilt Cards with Specular Sheen ─────────────────── */
+/* ── 3D Tilt Cards ─────────────────────────────────────── */
 
 .tilt-card {
   position: relative;
   transform-style: preserve-3d;
   will-change: transform;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .tilt-card::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    pointer-events: none;
-    opacity: 0;
-    background: radial-gradient(
-      340px circle at var(--mx, 50%) var(--my, 50%),
-      rgba(156, 176, 128, 0.14),
-      transparent 60%
-    );
-    transition: opacity 220ms ease-out;
-  }
-
-  .tilt-card:hover::before {
-    opacity: 1;
-  }
 }
 
 /* ── Top Scroll Progress ───────────────────────────────── */
@@ -267,12 +231,14 @@
   transition: transform 220ms var(--ease-out-expo);
 }
 
-.cyber-nav-links a:hover {
+.cyber-nav-links a:hover,
+.cyber-nav-links a.is-active {
   color: var(--ink);
   text-decoration: none;
 }
 
-.cyber-nav-links a:hover::after {
+.cyber-nav-links a:hover::after,
+.cyber-nav-links a.is-active::after {
   transform: scaleX(1);
 }
 
@@ -304,13 +270,11 @@
 
 @keyframes mask-wipe-in {
   from {
-    clip-path: inset(0 0 100% 0);
-    transform: translateY(14px);
-    opacity: 0.01;
+    transform: translateY(10px);
+    opacity: 0;
   }
 
   to {
-    clip-path: inset(-8px -4px -8px -4px);
     transform: translateY(0);
     opacity: 1;
   }
@@ -321,7 +285,7 @@
 }
 
 .cyber-hero-copy > * {
-  animation: mask-wipe-in 480ms var(--ease-out-expo) both;
+  animation: mask-wipe-in 440ms var(--ease-out-expo) both;
 }
 
 .cyber-hero-copy > *:nth-child(1) {
@@ -343,18 +307,18 @@
 .cyber-hero-copy > *:nth-child(5) {
   animation-delay: 240ms;
 }
+
 .reveal {
   opacity: 0;
-  transform: perspective(900px) rotateX(6deg) translateY(18px) scale(0.98);
-  transform-origin: center top;
+  transform: translateY(12px);
   transition:
-    opacity 540ms var(--ease-out-expo),
-    transform 540ms var(--ease-out-expo);
+    opacity 460ms var(--ease-out-expo),
+    transform 460ms var(--ease-out-expo);
 }
 
 .reveal.is-visible {
   opacity: 1;
-  transform: perspective(900px) rotateX(0deg) translateY(0) scale(1);
+  transform: translateY(0);
 }
 
 /* ── Split Hero Grid (mosyaz.my inspired) ───────────────── */
@@ -535,12 +499,16 @@
 
 .cyber-wave-wrap {
   position: absolute;
-  inset: 0;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: min(100%, 64rem);
   pointer-events: none;
   z-index: 0;
   display: flex;
   align-items: center;
   justify-content: center;
+  overflow: hidden;
 }
 
 .cyber-wave-canvas {
@@ -1024,12 +992,8 @@
     transform 220ms var(--ease-spring);
 }
 
-/* Stage the focus: dim non-hovered siblings on fine-pointer devices */
+/* Highlight hovered card on fine-pointer devices */
 @media (hover: hover) and (pointer: fine) {
-  .room-list:hover li:not(:hover) {
-    opacity: 0.55;
-  }
-
   .room-list li:hover {
     transform: translateY(-2px);
   }
@@ -1112,12 +1076,8 @@
     transform 220ms var(--ease-spring);
 }
 
-/* Stage the focus: dim the rest on fine-pointer devices */
+/* Highlight hovered card on fine-pointer devices */
 @media (hover: hover) and (pointer: fine) {
-  .project-grid:hover .project-card:not(:hover) {
-    opacity: 0.55;
-  }
-
   .project-card:hover {
     border-color: var(--accent);
     box-shadow: var(--shadow-hover), inset 0 1px 0 rgba(242, 246, 238, 0.1);
@@ -1329,6 +1289,19 @@
 }
 
 @media (max-width: 680px) {
+  .cyber-globe-wrap {
+    height: 36rem;
+  }
+
+  .cyber-globe-scrim {
+    background: radial-gradient(
+      circle at 54% 38%,
+      rgba(39, 51, 56, 0.14) 0%,
+      rgba(39, 51, 56, 0.6) 54%,
+      rgba(39, 51, 56, 0.86) 86%
+    );
+  }
+
   .about-intro-row {
     flex-direction: column;
     align-items: flex-start;

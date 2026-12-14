@@ -25,7 +25,8 @@ export function CyberWave3D() {
       return;
     }
 
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    const pixelRatio = Math.min(Math.max(window.devicePixelRatio || 1, 0.75), 2);
+    renderer.setPixelRatio(pixelRatio);
     renderer.setSize(container.clientWidth, container.clientHeight);
     renderer.setClearColor(0x000000, 0);
     container.appendChild(renderer.domElement);
@@ -40,15 +41,15 @@ export function CyberWave3D() {
     camera.position.set(0, 2.3, 6.2);
     camera.lookAt(0, -0.1, 0);
 
-    // 3D dot-plane grid (centered, choppy bay-wave swells)
-    const cols = 110;
-    const rows = 68;
+    // 3D dot-plane grid (wide span so zoomed-out viewports have no abrupt sides)
+    const cols = 190;
+    const rows = 76;
     const count = cols * rows;
     const positions = new Float32Array(count * 3);
     const uvs = new Float32Array(count * 2);
 
-    const spanX = 11.5;
-    const spanZ = 7.4;
+    const spanX = 24.0;
+    const spanZ = 9.0;
 
     let ptr = 0;
     let uvPtr = 0;
@@ -76,6 +77,7 @@ export function CyberWave3D() {
       blending: THREE.AdditiveBlending,
       uniforms: {
         uTime: { value: 0 },
+        uPointScale: { value: 1 },
         uSpanX: { value: spanX },
         uSpanZ: { value: spanZ },
         uCrest: { value: new THREE.Color(0xc5d3b4) },
@@ -85,6 +87,7 @@ export function CyberWave3D() {
       vertexShader: /* glsl */ `
         attribute vec2 aUv;
         uniform float uTime;
+        uniform float uPointScale;
         uniform float uSpanX;
         uniform float uSpanZ;
         varying float vHeight;
@@ -118,7 +121,7 @@ export function CyberWave3D() {
           vHeight = clamp((y + 0.19) / 0.38, 0.0, 1.0);
 
           vec4 mv = modelViewMatrix * vec4(p, 1.0);
-          gl_PointSize = mix(2.4, 4.6, vHeight) * (9.5 / max(-mv.z, 1.0));
+          gl_PointSize = mix(2.4, 4.6, vHeight) * uPointScale * (9.5 / max(-mv.z, 1.0));
           gl_Position = projectionMatrix * mv;
         }
       `,
@@ -156,9 +159,29 @@ export function CyberWave3D() {
     const onResize = () => {
       const w = Math.max(container.clientWidth, 1);
       const h = Math.max(container.clientHeight, 1);
-      camera.aspect = w / h;
+      const aspect = w / h;
+      const dpr = Math.min(Math.max(window.devicePixelRatio || 1, 0.75), 2);
+      renderer.setPixelRatio(dpr);
+
+      const baseFov = 40;
+      const minAspect = 1.35;
+      if (aspect < minAspect) {
+        const halfHFov = Math.atan(
+          Math.tan(THREE.MathUtils.degToRad(baseFov / 2)) * minAspect
+        );
+        const responsiveFov = THREE.MathUtils.radToDeg(
+          2 * Math.atan(Math.tan(halfHFov) / Math.max(aspect, 0.4))
+        );
+        camera.fov = Math.min(68, Math.max(baseFov, responsiveFov));
+      } else {
+        camera.fov = baseFov;
+      }
+
+      camera.aspect = aspect;
       camera.updateProjectionMatrix();
       renderer.setSize(w, h);
+      mat.uniforms.uPointScale.value =
+        Math.min(Math.max(dpr, 0.85), 1.35) * (aspect < 1 ? 0.88 : 1);
     };
 
     onResize();

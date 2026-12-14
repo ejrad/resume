@@ -1,12 +1,15 @@
-export type CommitInfo = {
-  sha: string;
-  shortSha: string;
-  message: string;
-  date: string;
+import type { CachedCommit } from "./types";
+
+export type CommitInfo = CachedCommit & {
   timeAgo: string;
-  url: string;
-  authorName?: string;
 };
+
+export function withRelativeTime(cached: CachedCommit): CommitInfo {
+  return {
+    ...cached,
+    timeAgo: cached.date ? formatTimeAgo(cached.date) : "",
+  };
+}
 
 /**
  * Parses owner and repo name from a GitHub URL
@@ -76,7 +79,8 @@ export async function fetchLatestCommit(repoUrl: string): Promise<CommitInfo | n
           authorType !== "Bot" &&
           !login.includes("github-actions") &&
           !name.includes("github-actions") &&
-          !msg.startsWith("chore: refresh TryHackMe data")
+          !msg.startsWith("chore: refresh TryHackMe data") &&
+          !msg.startsWith("chore: refresh portfolio data")
         );
       }) || data[0];
     const sha = commitData.sha || "";
