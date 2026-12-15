@@ -1,9 +1,11 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useToast } from "@astryxdesign/core/Toast";
 import { Check, Copy } from "lucide-react";
 
 export function CopyEmailButton({ email }: { email: string }) {
+  const toast = useToast();
   const [copied, setCopied] = useState(false);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -29,6 +31,12 @@ export function CopyEmailButton({ email }: { email: string }) {
     }
 
     setCopied(true);
+    toast({
+      type: "info",
+      body: `Copied ${email} to clipboard`,
+      uniqueID: "copy-email",
+      autoHideDuration: 2400,
+    });
     if (timerRef.current) clearTimeout(timerRef.current);
     timerRef.current = setTimeout(() => setCopied(false), 1600);
   };

@@ -36,6 +36,8 @@ export function CertificationsSection({
                     <img
                       src={assetPath(cert.image, basePath)}
                       alt={cert.name}
+                      width={168}
+                      height={168}
                       className="cert-badge"
                       loading="lazy"
                       decoding="async"

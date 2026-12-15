@@ -1,4 +1,6 @@
+import { ActionLink } from "@/components/action-link";
 import { CopyEmailButton } from "@/components/copy-email-button";
+import { Download } from "lucide-react";
 import { assetPath } from "@/lib/assets";
 import type { Profile } from "@/lib/types";
 
@@ -20,13 +22,16 @@ export function Hero({
           <p className="cyber-hero-lead">{profile.tagline}</p>
 
           <div className="aero-cta-row">
-            <a
+            <ActionLink
               className="aero-btn"
               href={pdfPath}
               download="ErnestRadayResume.pdf"
+              toastMessage="Downloading ErnestRadayResume.pdf"
+              toastId="resume-download"
             >
-              Download resume
-            </a>
+              <Download size={16} aria-hidden="true" />
+              <span>Download resume</span>
+            </ActionLink>
             {profile.email ? <CopyEmailButton email={profile.email} /> : null}
             <a className="aero-btn aero-btn-secondary" href="#projects">
               Explore projects
@@ -63,6 +68,8 @@ export function Hero({
                 <img
                   src={assetPath("/images/thm-logo.png", basePath)}
                   alt=""
+                  width={28}
+                  height={28}
                   className="thm-btn-img"
                   aria-hidden="true"
                 />

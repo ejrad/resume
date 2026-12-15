@@ -3,6 +3,7 @@
 import dynamic from "next/dynamic";
 import { useState } from "react";
 import { ArrowUpRight, Download, Eye, EyeOff } from "lucide-react";
+import { ActionLink } from "@/components/action-link";
 import { Reveal } from "@/components/reveal";
 import type { Profile } from "@/lib/types";
 
@@ -54,23 +55,27 @@ export function ResumeDocument({
               </span>
               <span>{expanded ? "Hide resume" : "Show resume"}</span>
             </button>
-            <a
+            <ActionLink
               className="aero-btn aero-btn-secondary"
               href={pdfPath}
               download="ErnestRadayResume.pdf"
+              toastMessage="Downloading ErnestRadayResume.pdf"
+              toastId="resume-download"
             >
               <Download size={16} aria-hidden="true" />
               <span>Download PDF</span>
-            </a>
-            <a
+            </ActionLink>
+            <ActionLink
               className="aero-btn aero-btn-secondary"
               href={pdfPath}
               target="_blank"
               rel="noreferrer"
+              toastMessage="Opening resume PDF in a new tab"
+              toastId="resume-open"
             >
               <span>Open in new tab</span>
               <ArrowUpRight size={16} aria-hidden="true" />
-            </a>
+            </ActionLink>
           </div>
 
           {hasOpened ? (

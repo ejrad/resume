@@ -4,13 +4,6 @@ export type CommitInfo = CachedCommit & {
   timeAgo: string;
 };
 
-export function withRelativeTime(cached: CachedCommit): CommitInfo {
-  return {
-    ...cached,
-    timeAgo: cached.date ? formatTimeAgo(cached.date) : "",
-  };
-}
-
 /**
  * Parses owner and repo name from a GitHub URL
  */

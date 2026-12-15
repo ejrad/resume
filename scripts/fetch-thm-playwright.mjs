@@ -8,6 +8,7 @@ import { readFileSync, writeFileSync, mkdirSync, cpSync, readdirSync, existsSync
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { materializeRoomImages, writeRoomCardSvg } from "./lib/thm.mjs";
+import { refreshCommits } from "./lib/commits.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const profile = JSON.parse(readFileSync(path.join(ROOT, "config/profile.json"), "utf8"));
@@ -118,3 +119,5 @@ const thm = {
 
 writeFileSync(path.join(ROOT, "data/thm.json"), JSON.stringify(thm, null, 2) + "\n");
 log("wrote data/thm.json — streak", thm.stats.streak, "rooms", thm.rooms.length);
+
+await refreshCommits({ rootDir: ROOT, log });

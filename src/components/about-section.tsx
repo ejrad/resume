@@ -38,6 +38,8 @@ export function AboutSection({
               <img
                 src={assetPath("/images/profile.jpg", basePath)}
                 alt={profile.name}
+                width={138}
+                height={138}
                 className="about-avatar"
                 loading="lazy"
                 decoding="async"

@@ -2,8 +2,7 @@ import "./layers.css";
 import "./globals.css";
 import type { Metadata } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
-import { Theme } from "@astryxdesign/core/theme";
-import { themes, defaultThemeSlug } from "@/astryx-themes";
+import { AppShellProviders } from "@/components/app-shell-providers";
 import { getProfile } from "@/lib/data";
 
 const inter = Inter({
@@ -52,9 +51,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${inter.variable} ${jetbrainsMono.variable} h-full`}
     >
       <body className="min-h-full">
-        <Theme theme={themes[defaultThemeSlug]} mode="dark">
-          {children}
-        </Theme>
+        <AppShellProviders>{children}</AppShellProviders>
       </body>
     </html>
   );
