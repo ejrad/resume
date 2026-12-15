@@ -127,6 +127,29 @@ jobs:
           cp -a out/. "$GITHUB_WORKSPACE/out/desktop/"
           test -f "$GITHUB_WORKSPACE/out/desktop/index.html"
 
+      - name: Build 21stAstryx-Stack variant (/resume/21stAstryx-Stack)
+        run: |
+          set -euo pipefail
+          git fetch origin 21stAstryx-Stack
+          git worktree add /tmp/resume-21stAstryx-Stack origin/21stAstryx-Stack
+          cd /tmp/resume-21stAstryx-Stack
+          npm ci
+          mkdir -p data public
+          cp -f "$GITHUB_WORKSPACE/data/thm.json" data/thm.json
+          if [ -d "$GITHUB_WORKSPACE/public/rooms" ]; then
+            rm -rf public/rooms
+            cp -a "$GITHUB_WORKSPACE/public/rooms" public/rooms
+          fi
+          if [ -d "$GITHUB_WORKSPACE/assets/rooms" ]; then
+            mkdir -p assets
+            rm -rf assets/rooms
+            cp -a "$GITHUB_WORKSPACE/assets/rooms" assets/rooms
+          fi
+          NODE_ENV=production NEXT_BASE_PATH=/resume/21stAstryx-Stack npm run build
+          mkdir -p "$GITHUB_WORKSPACE/out/21stAstryx-Stack"
+          cp -a out/. "$GITHUB_WORKSPACE/out/21stAstryx-Stack/"
+          test -f "$GITHUB_WORKSPACE/out/21stAstryx-Stack/index.html"
+
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
