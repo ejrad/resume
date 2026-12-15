@@ -2,7 +2,8 @@ name: Deploy live resume
 
 on:
   schedule:
-    - cron: "0 17 * * *"
+    # Midnight EST (05:00 UTC) daily; adjust to "0 4 * * *" during EDT
+    - cron: "0 5 * * *"
   workflow_dispatch:
   push:
     branches: [main]
@@ -64,6 +65,7 @@ jobs:
       - name: Commit refreshed data on main
         continue-on-error: true
         run: |
+          git checkout -- config/profile.json || true
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/thm.json data/commits.json assets/rooms public/rooms
@@ -90,6 +92,9 @@ jobs:
           npm ci
           mkdir -p data public
           cp -f "$GITHUB_WORKSPACE/data/thm.json" data/thm.json
+          if [ -f "$GITHUB_WORKSPACE/data/commits.json" ]; then
+            cp -f "$GITHUB_WORKSPACE/data/commits.json" data/commits.json
+          fi
           if [ -d "$GITHUB_WORKSPACE/public/rooms" ]; then
             rm -rf public/rooms
             cp -a "$GITHUB_WORKSPACE/public/rooms" public/rooms
@@ -113,6 +118,9 @@ jobs:
           npm ci
           mkdir -p data public
           cp -f "$GITHUB_WORKSPACE/data/thm.json" data/thm.json
+          if [ -f "$GITHUB_WORKSPACE/data/commits.json" ]; then
+            cp -f "$GITHUB_WORKSPACE/data/commits.json" data/commits.json
+          fi
           if [ -d "$GITHUB_WORKSPACE/public/rooms" ]; then
             rm -rf public/rooms
             cp -a "$GITHUB_WORKSPACE/public/rooms" public/rooms
@@ -136,6 +144,9 @@ jobs:
           npm ci
           mkdir -p data public
           cp -f "$GITHUB_WORKSPACE/data/thm.json" data/thm.json
+          if [ -f "$GITHUB_WORKSPACE/data/commits.json" ]; then
+            cp -f "$GITHUB_WORKSPACE/data/commits.json" data/commits.json
+          fi
           if [ -d "$GITHUB_WORKSPACE/public/rooms" ]; then
             rm -rf public/rooms
             cp -a "$GITHUB_WORKSPACE/public/rooms" public/rooms

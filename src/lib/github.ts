@@ -53,6 +53,7 @@ export async function fetchLatestCommit(repoUrl: string): Promise<CommitInfo | n
     const res = await fetch(
       `https://api.github.com/repos/${repo.owner}/${repo.repo}/commits?per_page=15`,
       {
+        cache: "no-store",
         headers: {
           Accept: "application/vnd.github.v3+json",
         },
