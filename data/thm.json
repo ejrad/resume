@@ -1,12 +1,12 @@
 {
   "live": true,
   "username": "ernestjraday",
-  "fetchedAt": "2026-12-14T06:58:35.949Z",
+  "fetchedAt": "2026-12-15T01:24:05.548Z",
   "stats": {
-    "streak": "0 days",
+    "streak": "1 days",
     "rank": "Top 15%",
     "badges": 10,
-    "completedRooms": 59,
+    "completedRooms": 60,
     "level": "[0x8]",
     "profileImage": "https://lh3.googleusercontent.com/a/ACg8ocI-Nk_KQcdfbVeuRAn838R5KVFVWVPeOvlocWiY-MJapExEcA=s200-c"
   },
@@ -505,6 +505,15 @@
       "difficulty": "info",
       "completedAt": null,
       "localImage": "assets/rooms/training.png"
+    },
+    {
+      "code": "owasptopten2025one",
+      "title": "OWASP Top 10 2025: IAAA Failures",
+      "image": "https://cdn-images.tryhackme.com/room-icons/owasptopten2025one-1785241451372.png",
+      "url": "https://tryhackme.com/room/owasptopten2025one",
+      "difficulty": "easy",
+      "completedAt": null,
+      "localImage": "assets/rooms/owasptopten2025one.png"
     },
     {
       "code": "exploringwazuh",
@@ -1038,6 +1047,15 @@
       "difficulty": "info",
       "completedAt": null,
       "localImage": "assets/rooms/training.png"
+    },
+    {
+      "code": "owasptopten2025one",
+      "title": "OWASP Top 10 2025: IAAA Failures",
+      "image": "https://cdn-images.tryhackme.com/room-icons/owasptopten2025one-1785241451372.png",
+      "url": "https://tryhackme.com/room/owasptopten2025one",
+      "difficulty": "easy",
+      "completedAt": null,
+      "localImage": "assets/rooms/owasptopten2025one.png"
     },
     {
       "code": "exploringwazuh",
