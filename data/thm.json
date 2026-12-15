@@ -1,12 +1,12 @@
 {
   "live": true,
   "username": "ernestjraday",
-  "fetchedAt": "2026-12-15T04:49:59.215Z",
+  "fetchedAt": "2026-12-15T05:44:01.283Z",
   "stats": {
-    "streak": "1 days",
+    "streak": "2 days",
     "rank": "Top 15%",
     "badges": 10,
-    "completedRooms": 60,
+    "completedRooms": 65,
     "level": "[0x8]",
     "profileImage": "https://lh3.googleusercontent.com/a/ACg8ocI-Nk_KQcdfbVeuRAn838R5KVFVWVPeOvlocWiY-MJapExEcA=s200-c"
   },
@@ -489,6 +489,15 @@
       "localImage": "assets/rooms/mrphisher.png"
     },
     {
+      "code": "compiled",
+      "title": "Compiled",
+      "image": "https://cdn-images.tryhackme.com/room-icons/574f66376f860a91d9e576ce1abfc135.svg",
+      "url": "https://tryhackme.com/room/compiled",
+      "difficulty": "easy",
+      "completedAt": null,
+      "localImage": "assets/rooms/compiled.jpg"
+    },
+    {
       "code": "cryptographybasics",
       "title": "Cryptography Basics",
       "image": "https://cdn-images.tryhackme.com/room-icons/cryptographybasics-1785241444536.png",
@@ -505,6 +514,15 @@
       "difficulty": "info",
       "completedAt": null,
       "localImage": "assets/rooms/training.png"
+    },
+    {
+      "code": "aimlsecuritythreats",
+      "title": "The Building Blocks of AI",
+      "image": "https://cdn-images.tryhackme.com/room-icons/6228f0d4ca8e57005149c3e3-1784893485639",
+      "url": "https://tryhackme.com/room/aimlsecuritythreats",
+      "difficulty": "easy",
+      "completedAt": null,
+      "localImage": "assets/rooms/aimlsecuritythreats.jpg"
     },
     {
       "code": "owasptopten2025one",
@@ -525,6 +543,24 @@
       "localImage": "assets/rooms/exploringwazuh.jpg"
     },
     {
+      "code": "osint-aoc2026-ux3m6ejgdy",
+      "title": "Open House",
+      "image": "https://cdn-images.tryhackme.com/room-icons/66a0fc10eedec6c761912ac0-1795191642499",
+      "url": "https://tryhackme.com/room/osint-aoc2026-ux3m6ejgdy",
+      "difficulty": "easy",
+      "completedAt": null,
+      "localImage": "assets/rooms/osint-aoc2026-ux3m6ejgdy.jpg"
+    },
+    {
+      "code": "llmfundamentals-aoc2026-2plxn2049t",
+      "title": "hLLM Alone",
+      "image": "https://cdn-images.tryhackme.com/room-icons/66a0fc10eedec6c761912ac0-1795191666642",
+      "url": "https://tryhackme.com/room/llmfundamentals-aoc2026-2plxn2049t",
+      "difficulty": "easy",
+      "completedAt": null,
+      "localImage": "assets/rooms/llmfundamentals-aoc2026-2plxn2049t.jpg"
+    },
+    {
       "code": "passwordsecurity-aoc2026-vo0cxhha12",
       "title": "Key Under the Mat",
       "image": "https://cdn-images.tryhackme.com/room-icons/66a0fc10eedec6c761912ac0-1795195008048",
@@ -541,6 +577,15 @@
       "difficulty": "easy",
       "completedAt": null,
       "localImage": "assets/rooms/phishing-aoc2026-o2380uhfet.jpg"
+    },
+    {
+      "code": "linuxcli-aoc2026-h0bct7wopg",
+      "title": "/home Alone",
+      "image": "https://cdn-images.tryhackme.com/room-icons/68baea2454c82afe90fd7020-1795185791712",
+      "url": "https://tryhackme.com/room/linuxcli-aoc2026-h0bct7wopg",
+      "difficulty": "easy",
+      "completedAt": null,
+      "localImage": "assets/rooms/linuxcli-aoc2026-h0bct7wopg.jpg"
     },
     {
       "code": "useraccounts-aoc2026-cynuneio91",
@@ -1031,6 +1076,15 @@
       "localImage": "assets/rooms/mrphisher.png"
     },
     {
+      "code": "compiled",
+      "title": "Compiled",
+      "image": "https://cdn-images.tryhackme.com/room-icons/574f66376f860a91d9e576ce1abfc135.svg",
+      "url": "https://tryhackme.com/room/compiled",
+      "difficulty": "easy",
+      "completedAt": null,
+      "localImage": "assets/rooms/compiled.jpg"
+    },
+    {
       "code": "cryptographybasics",
       "title": "Cryptography Basics",
       "image": "https://cdn-images.tryhackme.com/room-icons/cryptographybasics-1785241444536.png",
@@ -1047,6 +1101,15 @@
       "difficulty": "info",
       "completedAt": null,
       "localImage": "assets/rooms/training.png"
+    },
+    {
+      "code": "aimlsecuritythreats",
+      "title": "The Building Blocks of AI",
+      "image": "https://cdn-images.tryhackme.com/room-icons/6228f0d4ca8e57005149c3e3-1784893485639",
+      "url": "https://tryhackme.com/room/aimlsecuritythreats",
+      "difficulty": "easy",
+      "completedAt": null,
+      "localImage": "assets/rooms/aimlsecuritythreats.jpg"
     },
     {
       "code": "owasptopten2025one",
@@ -1067,6 +1130,24 @@
       "localImage": "assets/rooms/exploringwazuh.jpg"
     },
     {
+      "code": "osint-aoc2026-ux3m6ejgdy",
+      "title": "Open House",
+      "image": "https://cdn-images.tryhackme.com/room-icons/66a0fc10eedec6c761912ac0-1795191642499",
+      "url": "https://tryhackme.com/room/osint-aoc2026-ux3m6ejgdy",
+      "difficulty": "easy",
+      "completedAt": null,
+      "localImage": "assets/rooms/osint-aoc2026-ux3m6ejgdy.jpg"
+    },
+    {
+      "code": "llmfundamentals-aoc2026-2plxn2049t",
+      "title": "hLLM Alone",
+      "image": "https://cdn-images.tryhackme.com/room-icons/66a0fc10eedec6c761912ac0-1795191666642",
+      "url": "https://tryhackme.com/room/llmfundamentals-aoc2026-2plxn2049t",
+      "difficulty": "easy",
+      "completedAt": null,
+      "localImage": "assets/rooms/llmfundamentals-aoc2026-2plxn2049t.jpg"
+    },
+    {
       "code": "passwordsecurity-aoc2026-vo0cxhha12",
       "title": "Key Under the Mat",
       "image": "https://cdn-images.tryhackme.com/room-icons/66a0fc10eedec6c761912ac0-1795195008048",
@@ -1083,6 +1164,15 @@
       "difficulty": "easy",
       "completedAt": null,
       "localImage": "assets/rooms/phishing-aoc2026-o2380uhfet.jpg"
+    },
+    {
+      "code": "linuxcli-aoc2026-h0bct7wopg",
+      "title": "/home Alone",
+      "image": "https://cdn-images.tryhackme.com/room-icons/68baea2454c82afe90fd7020-1795185791712",
+      "url": "https://tryhackme.com/room/linuxcli-aoc2026-h0bct7wopg",
+      "difficulty": "easy",
+      "completedAt": null,
+      "localImage": "assets/rooms/linuxcli-aoc2026-h0bct7wopg.jpg"
     },
     {
       "code": "useraccounts-aoc2026-cynuneio91",
