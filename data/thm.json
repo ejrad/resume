@@ -1,7 +1,7 @@
 {
   "live": true,
   "username": "ernestjraday",
-  "fetchedAt": "2026-12-16T23:22:46.157Z",
+  "fetchedAt": "2026-12-17T21:00:30.453Z",
   "stats": {
     "streak": "2 days",
     "rank": "Top 15%",
@@ -372,15 +372,6 @@
       "localImage": "assets/rooms/offensivesecurityintrokKx12.jpg"
     },
     {
-      "code": "insideacomputer",
-      "title": "Inside a Computer System",
-      "image": "https://cdn-images.tryhackme.com/room-icons/1773400154829-Room_Image.png",
-      "url": "https://tryhackme.com/room/insideacomputer",
-      "difficulty": "easy",
-      "completedAt": null,
-      "localImage": "assets/rooms/insideacomputer.png"
-    },
-    {
       "code": "computertypes",
       "title": "Computer Types",
       "image": "https://cdn-images.tryhackme.com/room-icons/1773400161307-Room_Image-3.png",
@@ -433,6 +424,15 @@
       "difficulty": "easy",
       "completedAt": null,
       "localImage": "assets/rooms/linuxfundamentalspt15vm.jpg"
+    },
+    {
+      "code": "insideacomputerQwe",
+      "title": "Cold Boot",
+      "image": "https://cdn-images.tryhackme.com/room-icons/1773400154829-Room_Image.png",
+      "url": "https://tryhackme.com/room/insideacomputerQwe",
+      "difficulty": "easy",
+      "completedAt": null,
+      "localImage": "assets/rooms/insideacomputerQwe.png"
     },
     {
       "code": "securityanalystintroda",
@@ -959,15 +959,6 @@
       "localImage": "assets/rooms/offensivesecurityintrokKx12.jpg"
     },
     {
-      "code": "insideacomputer",
-      "title": "Inside a Computer System",
-      "image": "https://cdn-images.tryhackme.com/room-icons/1773400154829-Room_Image.png",
-      "url": "https://tryhackme.com/room/insideacomputer",
-      "difficulty": "easy",
-      "completedAt": null,
-      "localImage": "assets/rooms/insideacomputer.png"
-    },
-    {
       "code": "computertypes",
       "title": "Computer Types",
       "image": "https://cdn-images.tryhackme.com/room-icons/1773400161307-Room_Image-3.png",
@@ -1020,6 +1011,15 @@
       "difficulty": "easy",
       "completedAt": null,
       "localImage": "assets/rooms/linuxfundamentalspt15vm.jpg"
+    },
+    {
+      "code": "insideacomputerQwe",
+      "title": "Cold Boot",
+      "image": "https://cdn-images.tryhackme.com/room-icons/1773400154829-Room_Image.png",
+      "url": "https://tryhackme.com/room/insideacomputerQwe",
+      "difficulty": "easy",
+      "completedAt": null,
+      "localImage": "assets/rooms/insideacomputerQwe.png"
     },
     {
       "code": "securityanalystintroda",
