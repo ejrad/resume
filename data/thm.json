@@ -1,10 +1,10 @@
 {
   "live": true,
   "username": "ernestjraday",
-  "fetchedAt": "2026-12-17T21:00:30.453Z",
+  "fetchedAt": "2026-12-18T20:59:03.991Z",
   "stats": {
-    "streak": "2 days",
-    "rank": "Top 15%",
+    "streak": "0 days",
+    "rank": 292858,
     "badges": 10,
     "completedRooms": 65,
     "level": "[0x8]",
@@ -372,15 +372,6 @@
       "localImage": "assets/rooms/offensivesecurityintrokKx12.jpg"
     },
     {
-      "code": "computertypes",
-      "title": "Computer Types",
-      "image": "https://cdn-images.tryhackme.com/room-icons/1773400161307-Room_Image-3.png",
-      "url": "https://tryhackme.com/room/computertypes",
-      "difficulty": "easy",
-      "completedAt": null,
-      "localImage": "assets/rooms/computertypes.png"
-    },
-    {
       "code": "defensivesecurityintroezn39",
       "title": "Defensive Security Intro",
       "image": "https://cdn-images.tryhackme.com/room-icons/60eeba4c12d185eee073d97e9a219ff1e4088f3604c9a07605f4aa8a42df9d60.5de96d9ca744773ea7ef8c00-1769425626237",
@@ -415,6 +406,15 @@
       "difficulty": "easy",
       "completedAt": null,
       "localImage": "assets/rooms/defensivesecurityintroexp.jpg"
+    },
+    {
+      "code": "computertypesDt",
+      "title": "Computer Types",
+      "image": "https://cdn-images.tryhackme.com/room-icons/1773400161307-Room_Image-3.png",
+      "url": "https://tryhackme.com/room/computertypesDt",
+      "difficulty": "easy",
+      "completedAt": null,
+      "localImage": "assets/rooms/computertypesDt.png"
     },
     {
       "code": "linuxfundamentalspt15vm",
@@ -959,15 +959,6 @@
       "localImage": "assets/rooms/offensivesecurityintrokKx12.jpg"
     },
     {
-      "code": "computertypes",
-      "title": "Computer Types",
-      "image": "https://cdn-images.tryhackme.com/room-icons/1773400161307-Room_Image-3.png",
-      "url": "https://tryhackme.com/room/computertypes",
-      "difficulty": "easy",
-      "completedAt": null,
-      "localImage": "assets/rooms/computertypes.png"
-    },
-    {
       "code": "defensivesecurityintroezn39",
       "title": "Defensive Security Intro",
       "image": "https://cdn-images.tryhackme.com/room-icons/60eeba4c12d185eee073d97e9a219ff1e4088f3604c9a07605f4aa8a42df9d60.5de96d9ca744773ea7ef8c00-1769425626237",
@@ -1002,6 +993,15 @@
       "difficulty": "easy",
       "completedAt": null,
       "localImage": "assets/rooms/defensivesecurityintroexp.jpg"
+    },
+    {
+      "code": "computertypesDt",
+      "title": "Computer Types",
+      "image": "https://cdn-images.tryhackme.com/room-icons/1773400161307-Room_Image-3.png",
+      "url": "https://tryhackme.com/room/computertypesDt",
+      "difficulty": "easy",
+      "completedAt": null,
+      "localImage": "assets/rooms/computertypesDt.png"
     },
     {
       "code": "linuxfundamentalspt15vm",
