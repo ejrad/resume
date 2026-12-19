@@ -1,5 +1,6 @@
+import { ActionLink } from "@/components/action-link";
 import { CopyEmailButton } from "@/components/copy-email-button";
-import { ScrambleText } from "@/components/scramble-text";
+import { Download } from "lucide-react";
 import { assetPath } from "@/lib/assets";
 import type { Profile } from "@/lib/types";
 
@@ -16,27 +17,21 @@ export function Hero({
     <section id="top" className="cyber-hero">
       <div className="cyber-hero-grid hero-reveal">
         <div className="cyber-hero-copy">
-          <h1>
-            <ScrambleText text={profile.name} immediate charMs={34} />
-          </h1>
+          <h1>{profile.name}</h1>
 
-          <p className="cyber-hero-lead">
-            <ScrambleText
-              text={profile.tagline}
-              immediate
-              delay={180}
-              charMs={18}
-            />
-          </p>
+          <p className="cyber-hero-lead">{profile.tagline}</p>
 
           <div className="aero-cta-row">
-            <a
+            <ActionLink
               className="aero-btn"
               href={pdfPath}
               download="ErnestRadayResume.pdf"
+              toastMessage="Downloading ErnestRadayResume.pdf"
+              toastId="resume-download"
             >
-              Download resume
-            </a>
+              <Download size={16} aria-hidden="true" />
+              <span>Download resume</span>
+            </ActionLink>
             {profile.email ? <CopyEmailButton email={profile.email} /> : null}
             <a className="aero-btn aero-btn-secondary" href="#projects">
               Explore projects
@@ -73,6 +68,8 @@ export function Hero({
                 <img
                   src={assetPath("/images/thm-logo.png", basePath)}
                   alt=""
+                  width={28}
+                  height={28}
                   className="thm-btn-img"
                   aria-hidden="true"
                 />

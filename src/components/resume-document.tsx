@@ -2,9 +2,9 @@
 
 import dynamic from "next/dynamic";
 import { useState } from "react";
-import { Eye, EyeOff } from "lucide-react";
+import { ArrowUpRight, Download, Eye, EyeOff } from "lucide-react";
+import { ActionLink } from "@/components/action-link";
 import { Reveal } from "@/components/reveal";
-import { ScrambleText } from "@/components/scramble-text";
 import type { Profile } from "@/lib/types";
 
 const InlinePdf = dynamic(() => import("./inline-pdf").then((m) => m.InlinePdf), {
@@ -38,9 +38,7 @@ export function ResumeDocument({
       <div className="aero-band-inner">
         <Reveal>
           <div className="aero-section-head">
-            <h2>
-              <ScrambleText text="Resume" />
-            </h2>
+            <h2>Resume</h2>
           </div>
 
           <div className="aero-section-actions" style={{ marginBottom: expanded ? "1.25rem" : 0 }}>
@@ -57,25 +55,27 @@ export function ResumeDocument({
               </span>
               <span>{expanded ? "Hide resume" : "Show resume"}</span>
             </button>
-            {expanded ? (
-              <>
-                <a
-                  className="aero-btn aero-btn-secondary resume-action-in"
-                  href={pdfPath}
-                  download="ErnestRadayResume.pdf"
-                >
-                  Download PDF
-                </a>
-                <a
-                  className="aero-btn aero-btn-secondary resume-action-in"
-                  href={pdfPath}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  Open in tab
-                </a>
-              </>
-            ) : null}
+            <ActionLink
+              className="aero-btn aero-btn-secondary"
+              href={pdfPath}
+              download="ErnestRadayResume.pdf"
+              toastMessage="Downloading ErnestRadayResume.pdf"
+              toastId="resume-download"
+            >
+              <Download size={16} aria-hidden="true" />
+              <span>Download PDF</span>
+            </ActionLink>
+            <ActionLink
+              className="aero-btn aero-btn-secondary"
+              href={pdfPath}
+              target="_blank"
+              rel="noreferrer"
+              toastMessage="Opening resume PDF in a new tab"
+              toastId="resume-open"
+            >
+              <span>Open in new tab</span>
+              <ArrowUpRight size={16} aria-hidden="true" />
+            </ActionLink>
           </div>
 
           {hasOpened ? (

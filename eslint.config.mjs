@@ -14,7 +14,16 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     ".agents/**",
     "public/pdf.worker.min.mjs",
+    "src/themes/**/resume.js",
+    "src/themes/**/resume.d.ts",
+    "src/themes/**/resume.variants.d.ts",
   ]),
+  {
+    files: ["**/*.doc.mjs"],
+    rules: {
+      "import/no-anonymous-default-export": "off",
+    },
+  },
 ]);
 
 export default eslintConfig;

@@ -2,7 +2,6 @@
   "name": "Ernest Raday",
   "tagline": "Computer Science @ JMU · Expected Graduation May 2028",
   "location": "Mount Airy, MD",
-  "phone": "301-525-5642",
   "email": "ernestjraday@gmail.com",
   "github": "ejrad",
   "linkedin": "https://linkedin.com/in/erad",
@@ -42,38 +41,49 @@
       "name": "CCDC Wazuh IDS Deployment Setup",
       "url": "https://github.com/ejrad/shortandmemorablerepositoryname",
       "blurb": "Wazuh · Logging · SIEM Management — 2026. Automated Wazuh SIEM/IDS deployment with 100+ custom MITRE ATT&CK detection rules across Windows and Linux telemetry for CCDC environments.",
-      "showCommitTicker": true
+      "showCommitTicker": true,
+      "image": "/images/projects/wazuh-siem.jpg",
+      "imageAlt": "Wazuh CCDC Live Triage Dashboard showing incident reports, persistence alerts, and MITRE mappings"
     },
     {
       "name": "PasteLibrary",
       "url": "https://github.com/ejrad/PasteLibrary",
       "blurb": "JavaScript · Chrome Manifest V3 · Antigravity — Nov 2026. Browser extension built for the JMU Cyber Defense Club to convert repository text files into a one-click copy library during DFIR and SIEM setup.",
-      "showCommitTicker": true
+      "showCommitTicker": true,
+      "image": "/images/projects/pastelibrary.png",
+      "imageAlt": "PasteLibrary browser extension showing repository file browser and one-click clipboard copy",
+      "imageFit": "contain"
     },
     {
       "name": "Live Portfolio & Resume",
       "url": "https://github.com/ejrad/resume",
       "blurb": "Next.js · Three.js · GitHub Actions — 2026. Cyber portfolio & live resume featuring automated daily TryHackMe room syncing, live GitHub commit monitoring, and an interactive WebGL globe.",
-      "showCommitTicker": true
+      "showCommitTicker": true,
+      "mediaFallback": "live-site"
     },
     {
       "name": "StringTheories",
       "url": "https://ejrad.github.io/StringTheories/",
       "repoUrl": "https://github.com/ejrad/StringTheories",
       "blurb": "TypeScript · CSS · Physics — Nov 2026. Interactive detective corkboard web app with Verlet-physics strings, resizable evidence photos, and sticky notes.",
-      "showCommitTicker": true
+      "showCommitTicker": true,
+      "image": "/images/projects/stringtheories.jpg",
+      "imageAlt": "StringTheories corkboard with pinned photos, sticky note, and red Verlet-physics strings"
     },
     {
       "name": "EmbedPreview",
       "url": "https://ejrad.github.io/EmbedPreview/",
       "repoUrl": "https://github.com/ejrad/EmbedPreview",
       "blurb": "JavaScript · CSS · OpenGraph — Dec 2026. Preview how any link looks across Discord, Slack, X, iMessage, WhatsApp, Instagram, LinkedIn, Facebook, Google Search, and Browser Tabs.",
-      "showCommitTicker": true
+      "showCommitTicker": true,
+      "image": "/images/projects/embedpreview.jpg",
+      "imageAlt": "EmbedPreview displaying OpenGraph link previews across Discord, iMessage, Slack, WhatsApp, Instagram, and X"
     },
     {
       "name": "Lexical AAC",
       "url": "https://github.com/ejrad/LexicalAAC",
-      "blurb": "Open Source · Accessibility — A free, open source AAC application. (Planning, requesting rights from Dynavoxx for their image library.)"
+      "blurb": "Open Source · Accessibility — A free, open source AAC application. (Planning, requesting rights from Dynavoxx for their image library.)",
+      "mediaFallback": "planning"
     }
   ],
   "skills": {
@@ -138,6 +148,5 @@
         "CTFs & Competitions: MWCCDC Invitational #3 (1st of 21) & #2 (3rd of 16), Bandit, NSA Codebreaker 2026, Sunshine CTF, PicoCTF/CyLab, HackTheBox & TryHackMe"
       ]
     }
-  ],
-  "recentRoomsLimit": 6
+  ]
 }

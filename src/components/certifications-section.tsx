@@ -1,5 +1,4 @@
 import { Reveal } from "@/components/reveal";
-import { ScrambleText } from "@/components/scramble-text";
 import { TiltCard } from "@/components/tilt-card";
 import { assetPath } from "@/lib/assets";
 import type { Profile } from "@/lib/types";
@@ -19,9 +18,7 @@ export function CertificationsSection({
       <div className="aero-band-inner">
         <Reveal>
           <div className="aero-section-head">
-            <h2>
-              <ScrambleText text="Certifications" />
-            </h2>
+            <h2>Certifications</h2>
           </div>
 
           {certs.length > 0 ? (
@@ -39,14 +36,14 @@ export function CertificationsSection({
                     <img
                       src={assetPath(cert.image, basePath)}
                       alt={cert.name}
+                      width={168}
+                      height={168}
                       className="cert-badge"
                       loading="lazy"
                       decoding="async"
                     />
                   </a>
-                  <h3 className="cert-title">
-                    <ScrambleText text={cert.name} />
-                  </h3>
+                  <h3 className="cert-title">{cert.name}</h3>
                 </TiltCard>
               ))}
             </ul>
@@ -56,28 +53,17 @@ export function CertificationsSection({
             <div className="cert-subsection">
               <h3 className="subhead">Studying For</h3>
               <ul className="cert-progress-list">
-                {inProgress.map((item, idx) => (
-                  <TiltCard
+                {inProgress.map((item) => (
+                  <li
                     key={item.name}
-                    as="li"
                     className="cyber-card cert-progress-item"
                   >
                     <span className="cert-progress-dot" aria-hidden="true" />
                     <div>
-                      <h4>
-                        <ScrambleText text={item.name} delay={idx * 70} />
-                      </h4>
-                      {item.issuer ? (
-                        <p>
-                          <ScrambleText
-                            text={item.issuer}
-                            delay={idx * 70 + 60}
-                            charMs={18}
-                          />
-                        </p>
-                      ) : null}
+                      <h4>{item.name}</h4>
+                      {item.issuer ? <p>{item.issuer}</p> : null}
                     </div>
-                  </TiltCard>
+                  </li>
                 ))}
               </ul>
             </div>

@@ -17,6 +17,7 @@ import {
   materializeRoomImages,
   writeRoomCardSvg,
 } from "./lib/thm.mjs";
+import { refreshCommits } from "./lib/commits.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const PROFILE_PATH = path.join(ROOT, "config/profile.json");
@@ -158,6 +159,10 @@ async function main() {
   syncPublicRooms();
   log("wrote data/thm.json");
   log("streak:", thm.stats?.streak, "| rooms:", (thm.rooms || thm.recentRooms || []).length);
+
+  if (!forceDemo) {
+    await refreshCommits({ rootDir: ROOT, log });
+  }
 }
 
 main().catch((err) => {

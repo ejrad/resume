@@ -1,28 +1,29 @@
 import { GithubCommitTicker } from "@/components/github-commit-ticker";
+import { ProjectMedia } from "@/components/project-media";
 import { Reveal } from "@/components/reveal";
-import { ScrambleText } from "@/components/scramble-text";
-import { TiltCard } from "@/components/tilt-card";
+import { getCommits } from "@/lib/data";
 import { parseProject } from "@/lib/projects";
 import type { Profile } from "@/lib/types";
 
 export function ProjectsSection({
   profile,
+  basePath = "",
 }: {
   profile: Profile;
+  basePath?: string;
 }) {
   const projects = profile.projects || [];
   if (projects.length === 0) return null;
 
   const parsedProjects = projects.map(parseProject);
+  const cachedCommits = getCommits();
 
   return (
     <section id="projects" className="aero-band aero-band-projects">
       <div className="aero-band-inner">
         <Reveal>
           <div className="aero-section-head">
-            <h2>
-              <ScrambleText text="Projects" />
-            </h2>
+            <h2>Projects</h2>
             {profile.github ? (
               <a
                 className="aero-btn aero-btn-secondary"
@@ -38,57 +39,61 @@ export function ProjectsSection({
 
         <Reveal delay={80}>
           <ul className="project-grid">
-            {parsedProjects.map((project, idx) => {
+            {parsedProjects.map((project) => {
               const githubRepoUrl =
                 project.repoUrl ||
                 (project.url.includes("github.com") ? project.url : null);
 
               return (
-                <TiltCard key={project.name} as="li" className="project-card">
-                  <div className="project-card-top">
-                    <h3 className="project-card-title">
-                      <ScrambleText text={project.name} delay={idx * 60} />
-                    </h3>
-                    {project.dateRange ? (
-                      <span className="project-card-date">{project.dateRange}</span>
-                    ) : null}
-                  </div>
+                <li key={project.name} className="project-card">
+                  <ProjectMedia project={project} basePath={basePath} />
 
-                  {githubRepoUrl ? (
-                    <div className="project-card-commit-row">
-                      <GithubCommitTicker repoUrl={githubRepoUrl} />
+                  <div className="project-card-body">
+                    <div className="project-card-top">
+                      <h3 className="project-card-title">{project.name}</h3>
+                      {project.dateRange ? (
+                        <span className="project-card-date">
+                          {project.dateRange}
+                        </span>
+                      ) : null}
                     </div>
-                  ) : null}
 
-                  {project.tags.length > 0 ? (
-                    <ul className="project-tags" aria-label="Technologies used">
-                      {project.tags.map((tag) => (
-                        <li key={tag} className="project-tag">
-                          {tag}
-                        </li>
-                      ))}
-                    </ul>
-                  ) : null}
+                    {githubRepoUrl ? (
+                      <div className="project-card-commit-row">
+                        <GithubCommitTicker
+                          repoUrl={githubRepoUrl}
+                          fallback={cachedCommits[githubRepoUrl]}
+                        />
+                      </div>
+                    ) : null}
 
-                  <p className="project-card-desc">
-                    <ScrambleText
-                      text={project.description}
-                      delay={idx * 60 + 80}
-                      charMs={14}
-                    />
-                  </p>
+                    {project.tags.length > 0 ? (
+                      <ul
+                        className="project-tags"
+                        aria-label="Technologies used"
+                      >
+                        {project.tags.map((tag) => (
+                          <li key={tag} className="project-tag">
+                            {tag}
+                          </li>
+                        ))}
+                      </ul>
+                    ) : null}
 
-                  <div className="project-card-footer">
-                    <a
-                      className="project-card-link"
-                      href={project.url}
-                      target="_blank"
-                      rel="noreferrer"
-                    >
-                      View project ↗
-                    </a>
+                    <p className="project-card-desc">{project.description}</p>
+
+                    <div className="project-card-footer">
+                      <a
+                        className="project-card-link"
+                        href={project.url}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        View project ↗
+                      </a>
+                    </div>
                   </div>
-                </TiltCard>
+                </li>
               );
             })}
           </ul>

@@ -1,11 +1,7 @@
-export type CommitInfo = {
-  sha: string;
-  shortSha: string;
-  message: string;
-  date: string;
+import type { CachedCommit } from "./types";
+
+export type CommitInfo = CachedCommit & {
   timeAgo: string;
-  url: string;
-  authorName?: string;
 };
 
 /**
@@ -57,6 +53,7 @@ export async function fetchLatestCommit(repoUrl: string): Promise<CommitInfo | n
     const res = await fetch(
       `https://api.github.com/repos/${repo.owner}/${repo.repo}/commits?per_page=15`,
       {
+        cache: "no-store",
         headers: {
           Accept: "application/vnd.github.v3+json",
         },
@@ -76,7 +73,8 @@ export async function fetchLatestCommit(repoUrl: string): Promise<CommitInfo | n
           authorType !== "Bot" &&
           !login.includes("github-actions") &&
           !name.includes("github-actions") &&
-          !msg.startsWith("chore: refresh TryHackMe data")
+          !msg.startsWith("chore: refresh TryHackMe data") &&
+          !msg.startsWith("chore: refresh portfolio data")
         );
       }) || data[0];
     const sha = commitData.sha || "";
