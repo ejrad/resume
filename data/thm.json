@@ -1,12 +1,12 @@
 {
   "live": true,
   "username": "ernestjraday",
-  "fetchedAt": "2026-12-20T10:31:44.072Z",
+  "fetchedAt": "2026-12-21T12:29:53.552Z",
   "stats": {
-    "streak": "0 days",
-    "rank": 293198,
+    "streak": "1 days",
+    "rank": 288358,
     "badges": 10,
-    "completedRooms": 65,
+    "completedRooms": 67,
     "level": "[0x8]",
     "profileImage": "https://lh3.googleusercontent.com/a/ACg8ocI-Nk_KQcdfbVeuRAn838R5KVFVWVPeOvlocWiY-MJapExEcA=s200-c"
   },
@@ -561,6 +561,15 @@
       "localImage": "assets/rooms/llmfundamentals-aoc2026-2plxn2049t.jpg"
     },
     {
+      "code": "directorybruteforcing-aoc2026-x8fj2k4rqp",
+      "title": "Behind Every Door",
+      "image": "https://cdn-images.tryhackme.com/room-icons/62a7685ca6e7ce005d3f3afe-1795502352863",
+      "url": "https://tryhackme.com/room/directorybruteforcing-aoc2026-x8fj2k4rqp",
+      "difficulty": "easy",
+      "completedAt": null,
+      "localImage": "assets/rooms/directorybruteforcing-aoc2026-x8fj2k4rqp.jpg"
+    },
+    {
       "code": "passwordsecurity-aoc2026-vo0cxhha12",
       "title": "Key Under the Mat",
       "image": "https://cdn-images.tryhackme.com/room-icons/66a0fc10eedec6c761912ac0-1795195008048",
@@ -586,6 +595,15 @@
       "difficulty": "easy",
       "completedAt": null,
       "localImage": "assets/rooms/linuxcli-aoc2026-h0bct7wopg.jpg"
+    },
+    {
+      "code": "webbasics-aoc2026-hap1rzb4an",
+      "title": "Home (Page) Alone",
+      "image": "https://cdn-images.tryhackme.com/room-icons/66a0fc10eedec6c761912ac0-1795191685845",
+      "url": "https://tryhackme.com/room/webbasics-aoc2026-hap1rzb4an",
+      "difficulty": "easy",
+      "completedAt": null,
+      "localImage": "assets/rooms/webbasics-aoc2026-hap1rzb4an.jpg"
     },
     {
       "code": "useraccounts-aoc2026-cynuneio91",
@@ -1148,6 +1166,15 @@
       "localImage": "assets/rooms/llmfundamentals-aoc2026-2plxn2049t.jpg"
     },
     {
+      "code": "directorybruteforcing-aoc2026-x8fj2k4rqp",
+      "title": "Behind Every Door",
+      "image": "https://cdn-images.tryhackme.com/room-icons/62a7685ca6e7ce005d3f3afe-1795502352863",
+      "url": "https://tryhackme.com/room/directorybruteforcing-aoc2026-x8fj2k4rqp",
+      "difficulty": "easy",
+      "completedAt": null,
+      "localImage": "assets/rooms/directorybruteforcing-aoc2026-x8fj2k4rqp.jpg"
+    },
+    {
       "code": "passwordsecurity-aoc2026-vo0cxhha12",
       "title": "Key Under the Mat",
       "image": "https://cdn-images.tryhackme.com/room-icons/66a0fc10eedec6c761912ac0-1795195008048",
@@ -1173,6 +1200,15 @@
       "difficulty": "easy",
       "completedAt": null,
       "localImage": "assets/rooms/linuxcli-aoc2026-h0bct7wopg.jpg"
+    },
+    {
+      "code": "webbasics-aoc2026-hap1rzb4an",
+      "title": "Home (Page) Alone",
+      "image": "https://cdn-images.tryhackme.com/room-icons/66a0fc10eedec6c761912ac0-1795191685845",
+      "url": "https://tryhackme.com/room/webbasics-aoc2026-hap1rzb4an",
+      "difficulty": "easy",
+      "completedAt": null,
+      "localImage": "assets/rooms/webbasics-aoc2026-hap1rzb4an.jpg"
     },
     {
       "code": "useraccounts-aoc2026-cynuneio91",
