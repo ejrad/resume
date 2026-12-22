@@ -1,12 +1,12 @@
 {
   "live": true,
   "username": "ernestjraday",
-  "fetchedAt": "2026-12-21T12:29:53.552Z",
+  "fetchedAt": "2026-12-22T12:20:21.665Z",
   "stats": {
-    "streak": "1 days",
-    "rank": 288358,
+    "streak": "2 days",
+    "rank": 285316,
     "badges": 10,
-    "completedRooms": 67,
+    "completedRooms": 70,
     "level": "[0x8]",
     "profileImage": "https://lh3.googleusercontent.com/a/ACg8ocI-Nk_KQcdfbVeuRAn838R5KVFVWVPeOvlocWiY-MJapExEcA=s200-c"
   },
@@ -552,6 +552,24 @@
       "localImage": "assets/rooms/osint-aoc2026-ux3m6ejgdy.jpg"
     },
     {
+      "code": "idor-aoc2026-n8fbmwsa5v",
+      "title": "Next Door Neighbour",
+      "image": "https://cdn-images.tryhackme.com/room-icons/66a0fc10eedec6c761912ac0-1795191712401",
+      "url": "https://tryhackme.com/room/idor-aoc2026-n8fbmwsa5v",
+      "difficulty": "easy",
+      "completedAt": null,
+      "localImage": "assets/rooms/idor-aoc2026-n8fbmwsa5v.jpg"
+    },
+    {
+      "code": "promptinjection-aoc2026-t66h53dwa0",
+      "title": "Say the Magic Words",
+      "image": "https://cdn-images.tryhackme.com/room-icons/63c131e50a24c3005eb34678-1795450425734",
+      "url": "https://tryhackme.com/room/promptinjection-aoc2026-t66h53dwa0",
+      "difficulty": "easy",
+      "completedAt": null,
+      "localImage": "assets/rooms/promptinjection-aoc2026-t66h53dwa0.jpg"
+    },
+    {
       "code": "llmfundamentals-aoc2026-2plxn2049t",
       "title": "hLLM Alone",
       "image": "https://cdn-images.tryhackme.com/room-icons/66a0fc10eedec6c761912ac0-1795191666642",
@@ -586,6 +604,15 @@
       "difficulty": "easy",
       "completedAt": null,
       "localImage": "assets/rooms/phishing-aoc2026-o2380uhfet.jpg"
+    },
+    {
+      "code": "sqli-aoc2026-doaxahxvpp",
+      "title": "Let Myself In",
+      "image": "https://cdn-images.tryhackme.com/room-icons/66a0fc10eedec6c761912ac0-1795191757018",
+      "url": "https://tryhackme.com/room/sqli-aoc2026-doaxahxvpp",
+      "difficulty": "easy",
+      "completedAt": null,
+      "localImage": "assets/rooms/sqli-aoc2026-doaxahxvpp.jpg"
     },
     {
       "code": "linuxcli-aoc2026-h0bct7wopg",
@@ -1157,6 +1184,24 @@
       "localImage": "assets/rooms/osint-aoc2026-ux3m6ejgdy.jpg"
     },
     {
+      "code": "idor-aoc2026-n8fbmwsa5v",
+      "title": "Next Door Neighbour",
+      "image": "https://cdn-images.tryhackme.com/room-icons/66a0fc10eedec6c761912ac0-1795191712401",
+      "url": "https://tryhackme.com/room/idor-aoc2026-n8fbmwsa5v",
+      "difficulty": "easy",
+      "completedAt": null,
+      "localImage": "assets/rooms/idor-aoc2026-n8fbmwsa5v.jpg"
+    },
+    {
+      "code": "promptinjection-aoc2026-t66h53dwa0",
+      "title": "Say the Magic Words",
+      "image": "https://cdn-images.tryhackme.com/room-icons/63c131e50a24c3005eb34678-1795450425734",
+      "url": "https://tryhackme.com/room/promptinjection-aoc2026-t66h53dwa0",
+      "difficulty": "easy",
+      "completedAt": null,
+      "localImage": "assets/rooms/promptinjection-aoc2026-t66h53dwa0.jpg"
+    },
+    {
       "code": "llmfundamentals-aoc2026-2plxn2049t",
       "title": "hLLM Alone",
       "image": "https://cdn-images.tryhackme.com/room-icons/66a0fc10eedec6c761912ac0-1795191666642",
@@ -1191,6 +1236,15 @@
       "difficulty": "easy",
       "completedAt": null,
       "localImage": "assets/rooms/phishing-aoc2026-o2380uhfet.jpg"
+    },
+    {
+      "code": "sqli-aoc2026-doaxahxvpp",
+      "title": "Let Myself In",
+      "image": "https://cdn-images.tryhackme.com/room-icons/66a0fc10eedec6c761912ac0-1795191757018",
+      "url": "https://tryhackme.com/room/sqli-aoc2026-doaxahxvpp",
+      "difficulty": "easy",
+      "completedAt": null,
+      "localImage": "assets/rooms/sqli-aoc2026-doaxahxvpp.jpg"
     },
     {
       "code": "linuxcli-aoc2026-h0bct7wopg",
