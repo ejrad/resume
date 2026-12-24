@@ -1,12 +1,12 @@
 {
   "live": true,
   "username": "ernestjraday",
-  "fetchedAt": "2026-12-23T11:57:03.721Z",
+  "fetchedAt": "2026-12-24T12:01:55.962Z",
   "stats": {
-    "streak": "0 days",
-    "rank": 285757,
+    "streak": "1 days",
+    "rank": 274018,
     "badges": 10,
-    "completedRooms": 70,
+    "completedRooms": 72,
     "level": "[0x8]",
     "profileImage": "https://lh3.googleusercontent.com/a/ACg8ocI-Nk_KQcdfbVeuRAn838R5KVFVWVPeOvlocWiY-MJapExEcA=s200-c"
   },
@@ -57,15 +57,6 @@
       "localImage": "assets/rooms/httpindetail.png"
     },
     {
-      "code": "whatisnetworking",
-      "title": "What is Networking?",
-      "image": "https://cdn-images.tryhackme.com/room-icons/presec-room-image4.png",
-      "url": "https://tryhackme.com/room/whatisnetworking",
-      "difficulty": "info",
-      "completedAt": null,
-      "localImage": "assets/rooms/whatisnetworking.png"
-    },
-    {
       "code": "introtolan",
       "title": "Intro to LAN",
       "image": "https://cdn-images.tryhackme.com/room-icons/presec-room-image5.png",
@@ -462,6 +453,15 @@
       "localImage": "assets/rooms/careersincybersnwtz.jpg"
     },
     {
+      "code": "whatisnetworking7qn",
+      "title": "What is Networking?",
+      "image": "https://cdn-images.tryhackme.com/room-icons/c1d0e2b1b8e9ac51f01df9652e96fcb8163a303aa8d637c263e1a881494340e2.png",
+      "url": "https://tryhackme.com/room/whatisnetworking7qn",
+      "difficulty": "info",
+      "completedAt": null,
+      "localImage": "assets/rooms/whatisnetworking7qn.png"
+    },
+    {
       "code": "linuxfundamentalspart3",
       "title": "Linux Fundamentals Part 3",
       "image": "https://cdn-images.tryhackme.com/room-icons/linuxfundamentalspart3-1785241447458.png",
@@ -570,6 +570,15 @@
       "localImage": "assets/rooms/promptinjection-aoc2026-t66h53dwa0.jpg"
     },
     {
+      "code": "raceconditions-aoc2026-k7m4qz9x2p",
+      "title": "Last Cookie Standing",
+      "image": "https://cdn-images.tryhackme.com/room-icons/5f5ed9259575d24307292950-1795454622453",
+      "url": "https://tryhackme.com/room/raceconditions-aoc2026-k7m4qz9x2p",
+      "difficulty": "easy",
+      "completedAt": null,
+      "localImage": "assets/rooms/raceconditions-aoc2026-k7m4qz9x2p.jpg"
+    },
+    {
       "code": "llmfundamentals-aoc2026-2plxn2049t",
       "title": "hLLM Alone",
       "image": "https://cdn-images.tryhackme.com/room-icons/66a0fc10eedec6c761912ac0-1795191666642",
@@ -640,6 +649,15 @@
       "difficulty": "easy",
       "completedAt": null,
       "localImage": "assets/rooms/useraccounts-aoc2026-cynuneio91.jpg"
+    },
+    {
+      "code": "snowtrail",
+      "title": "Snow Trail",
+      "image": "https://cdn-images.tryhackme.com/room-icons/663793a00c66bf1e09d583e1-1794914325356",
+      "url": "https://tryhackme.com/room/snowtrail",
+      "difficulty": "medium",
+      "completedAt": null,
+      "localImage": "assets/rooms/snowtrail.jpg"
     }
   ],
   "recentRooms": [
@@ -689,15 +707,6 @@
       "localImage": "assets/rooms/httpindetail.png"
     },
     {
-      "code": "whatisnetworking",
-      "title": "What is Networking?",
-      "image": "https://cdn-images.tryhackme.com/room-icons/presec-room-image4.png",
-      "url": "https://tryhackme.com/room/whatisnetworking",
-      "difficulty": "info",
-      "completedAt": null,
-      "localImage": "assets/rooms/whatisnetworking.png"
-    },
-    {
       "code": "introtolan",
       "title": "Intro to LAN",
       "image": "https://cdn-images.tryhackme.com/room-icons/presec-room-image5.png",
@@ -1094,6 +1103,15 @@
       "localImage": "assets/rooms/careersincybersnwtz.jpg"
     },
     {
+      "code": "whatisnetworking7qn",
+      "title": "What is Networking?",
+      "image": "https://cdn-images.tryhackme.com/room-icons/c1d0e2b1b8e9ac51f01df9652e96fcb8163a303aa8d637c263e1a881494340e2.png",
+      "url": "https://tryhackme.com/room/whatisnetworking7qn",
+      "difficulty": "info",
+      "completedAt": null,
+      "localImage": "assets/rooms/whatisnetworking7qn.png"
+    },
+    {
       "code": "linuxfundamentalspart3",
       "title": "Linux Fundamentals Part 3",
       "image": "https://cdn-images.tryhackme.com/room-icons/linuxfundamentalspart3-1785241447458.png",
@@ -1202,6 +1220,15 @@
       "localImage": "assets/rooms/promptinjection-aoc2026-t66h53dwa0.jpg"
     },
     {
+      "code": "raceconditions-aoc2026-k7m4qz9x2p",
+      "title": "Last Cookie Standing",
+      "image": "https://cdn-images.tryhackme.com/room-icons/5f5ed9259575d24307292950-1795454622453",
+      "url": "https://tryhackme.com/room/raceconditions-aoc2026-k7m4qz9x2p",
+      "difficulty": "easy",
+      "completedAt": null,
+      "localImage": "assets/rooms/raceconditions-aoc2026-k7m4qz9x2p.jpg"
+    },
+    {
       "code": "llmfundamentals-aoc2026-2plxn2049t",
       "title": "hLLM Alone",
       "image": "https://cdn-images.tryhackme.com/room-icons/66a0fc10eedec6c761912ac0-1795191666642",
@@ -1272,6 +1299,15 @@
       "difficulty": "easy",
       "completedAt": null,
       "localImage": "assets/rooms/useraccounts-aoc2026-cynuneio91.jpg"
+    },
+    {
+      "code": "snowtrail",
+      "title": "Snow Trail",
+      "image": "https://cdn-images.tryhackme.com/room-icons/663793a00c66bf1e09d583e1-1794914325356",
+      "url": "https://tryhackme.com/room/snowtrail",
+      "difficulty": "medium",
+      "completedAt": null,
+      "localImage": "assets/rooms/snowtrail.jpg"
     }
   ]
 }
