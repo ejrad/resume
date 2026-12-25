@@ -1,12 +1,12 @@
 {
   "live": true,
   "username": "ernestjraday",
-  "fetchedAt": "2026-12-24T12:01:55.962Z",
+  "fetchedAt": "2026-12-25T11:54:03.845Z",
   "stats": {
     "streak": "1 days",
-    "rank": 274018,
+    "rank": 264135,
     "badges": 10,
-    "completedRooms": 72,
+    "completedRooms": 74,
     "level": "[0x8]",
     "profileImage": "https://lh3.googleusercontent.com/a/ACg8ocI-Nk_KQcdfbVeuRAn838R5KVFVWVPeOvlocWiY-MJapExEcA=s200-c"
   },
@@ -597,6 +597,15 @@
       "localImage": "assets/rooms/directorybruteforcing-aoc2026-x8fj2k4rqp.jpg"
     },
     {
+      "code": "socfundamentals-aoc2026-ta70kvk9k1",
+      "title": "Neighbourhood Watch",
+      "image": "https://cdn-images.tryhackme.com/room-icons/5e8dd9a4a45e18443162feab-1795529812556",
+      "url": "https://tryhackme.com/room/socfundamentals-aoc2026-ta70kvk9k1",
+      "difficulty": "easy",
+      "completedAt": null,
+      "localImage": "assets/rooms/socfundamentals-aoc2026-ta70kvk9k1.jpg"
+    },
+    {
       "code": "passwordsecurity-aoc2026-vo0cxhha12",
       "title": "Key Under the Mat",
       "image": "https://cdn-images.tryhackme.com/room-icons/66a0fc10eedec6c761912ac0-1795195008048",
@@ -640,6 +649,15 @@
       "difficulty": "easy",
       "completedAt": null,
       "localImage": "assets/rooms/webbasics-aoc2026-hap1rzb4an.jpg"
+    },
+    {
+      "code": "malwareawareness-aoc2026-593d0b1e31",
+      "title": "The Pickpocket",
+      "image": "https://cdn-images.tryhackme.com/room-icons/6a3931407e04600c0d3f524d-1796047026704",
+      "url": "https://tryhackme.com/room/malwareawareness-aoc2026-593d0b1e31",
+      "difficulty": "easy",
+      "completedAt": null,
+      "localImage": "assets/rooms/malwareawareness-aoc2026-593d0b1e31.jpg"
     },
     {
       "code": "useraccounts-aoc2026-cynuneio91",
@@ -1247,6 +1265,15 @@
       "localImage": "assets/rooms/directorybruteforcing-aoc2026-x8fj2k4rqp.jpg"
     },
     {
+      "code": "socfundamentals-aoc2026-ta70kvk9k1",
+      "title": "Neighbourhood Watch",
+      "image": "https://cdn-images.tryhackme.com/room-icons/5e8dd9a4a45e18443162feab-1795529812556",
+      "url": "https://tryhackme.com/room/socfundamentals-aoc2026-ta70kvk9k1",
+      "difficulty": "easy",
+      "completedAt": null,
+      "localImage": "assets/rooms/socfundamentals-aoc2026-ta70kvk9k1.jpg"
+    },
+    {
       "code": "passwordsecurity-aoc2026-vo0cxhha12",
       "title": "Key Under the Mat",
       "image": "https://cdn-images.tryhackme.com/room-icons/66a0fc10eedec6c761912ac0-1795195008048",
@@ -1290,6 +1317,15 @@
       "difficulty": "easy",
       "completedAt": null,
       "localImage": "assets/rooms/webbasics-aoc2026-hap1rzb4an.jpg"
+    },
+    {
+      "code": "malwareawareness-aoc2026-593d0b1e31",
+      "title": "The Pickpocket",
+      "image": "https://cdn-images.tryhackme.com/room-icons/6a3931407e04600c0d3f524d-1796047026704",
+      "url": "https://tryhackme.com/room/malwareawareness-aoc2026-593d0b1e31",
+      "difficulty": "easy",
+      "completedAt": null,
+      "localImage": "assets/rooms/malwareawareness-aoc2026-593d0b1e31.jpg"
     },
     {
       "code": "useraccounts-aoc2026-cynuneio91",
