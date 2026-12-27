@@ -1,12 +1,12 @@
 {
   "live": true,
   "username": "ernestjraday",
-  "fetchedAt": "2026-12-26T18:33:23.662Z",
+  "fetchedAt": "2026-12-27T11:31:40.450Z",
   "stats": {
-    "streak": "0 days",
-    "rank": 264382,
+    "streak": "1 days",
+    "rank": 259993,
     "badges": 10,
-    "completedRooms": 74,
+    "completedRooms": 75,
     "level": "[0x8]",
     "profileImage": "https://lh3.googleusercontent.com/a/ACg8ocI-Nk_KQcdfbVeuRAn838R5KVFVWVPeOvlocWiY-MJapExEcA=s200-c"
   },
@@ -640,6 +640,15 @@
       "difficulty": "easy",
       "completedAt": null,
       "localImage": "assets/rooms/linuxcli-aoc2026-h0bct7wopg.jpg"
+    },
+    {
+      "code": "networktrafficanalysis-aoc2026-f9nsphgbrg",
+      "title": "Who Turned Out the Lights?",
+      "image": "https://cdn-images.tryhackme.com/room-icons/69d514a8a643762d5700ec6f-1795450112045",
+      "url": "https://tryhackme.com/room/networktrafficanalysis-aoc2026-f9nsphgbrg",
+      "difficulty": "easy",
+      "completedAt": null,
+      "localImage": "assets/rooms/networktrafficanalysis-aoc2026-f9nsphgbrg.jpg"
     },
     {
       "code": "webbasics-aoc2026-hap1rzb4an",
@@ -1308,6 +1317,15 @@
       "difficulty": "easy",
       "completedAt": null,
       "localImage": "assets/rooms/linuxcli-aoc2026-h0bct7wopg.jpg"
+    },
+    {
+      "code": "networktrafficanalysis-aoc2026-f9nsphgbrg",
+      "title": "Who Turned Out the Lights?",
+      "image": "https://cdn-images.tryhackme.com/room-icons/69d514a8a643762d5700ec6f-1795450112045",
+      "url": "https://tryhackme.com/room/networktrafficanalysis-aoc2026-f9nsphgbrg",
+      "difficulty": "easy",
+      "completedAt": null,
+      "localImage": "assets/rooms/networktrafficanalysis-aoc2026-f9nsphgbrg.jpg"
     },
     {
       "code": "webbasics-aoc2026-hap1rzb4an",
