@@ -13,6 +13,8 @@ export function Hero({
   pdfPath: string;
   basePath?: string;
 }) {
+  const pdfFilename = profile.resumePdf || "ErnestJRadayResume.pdf";
+
   return (
     <section id="top" className="cyber-hero">
       <div className="cyber-hero-grid hero-reveal">
@@ -25,8 +27,8 @@ export function Hero({
             <ActionLink
               className="aero-btn"
               href={pdfPath}
-              download="ErnestRadayResume.pdf"
-              toastMessage="Downloading ErnestRadayResume.pdf"
+              download={pdfFilename}
+              toastMessage={`Downloading ${pdfFilename}`}
               toastId="resume-download"
             >
               <Download size={16} aria-hidden="true" />

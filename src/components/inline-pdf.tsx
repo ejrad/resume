@@ -50,7 +50,7 @@ export function InlinePdf({ file, workerSrc }: { file: string; workerSrc: string
         <p className="muted">Loading resume…</p>
       ) : failed ? (
         <p className="muted">
-          Couldn’t render the PDF inline. <a href={file}>Download ErnestRadayResume.pdf</a>
+          Couldn’t render the PDF inline. <a href={file}>Download ErnestJRadayResume.pdf</a>
         </p>
       ) : (
         <Document

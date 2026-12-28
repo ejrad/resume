@@ -22,7 +22,8 @@ export function ResumeDocument({
   const [expanded, setExpanded] = useState(false);
   const [hasOpened, setHasOpened] = useState(false);
   const prefix = basePath.replace(/\/$/, "");
-  const pdfPath = `${prefix}/${profile.resumePdf || "ErnestRadayResume.pdf"}`;
+  const pdfFilename = profile.resumePdf || "ErnestJRadayResume.pdf";
+  const pdfPath = `${prefix}/${pdfFilename}`;
   const workerSrc = `${prefix}/pdf.worker.min.mjs`;
 
   const toggle = () => {
@@ -58,8 +59,8 @@ export function ResumeDocument({
             <ActionLink
               className="aero-btn aero-btn-secondary"
               href={pdfPath}
-              download="ErnestRadayResume.pdf"
-              toastMessage="Downloading ErnestRadayResume.pdf"
+              download={pdfFilename}
+              toastMessage={`Downloading ${pdfFilename}`}
               toastId="resume-download"
             >
               <Download size={16} aria-hidden="true" />

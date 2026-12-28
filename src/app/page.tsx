@@ -17,7 +17,7 @@ export default function Home() {
   const profile = getProfile();
   const thm = getThm();
   const basePath = getBasePath();
-  const pdfPath = assetPath(`/${profile.resumePdf || "ErnestRadayResume.pdf"}`, basePath);
+  const pdfPath = assetPath(`/${profile.resumePdf || "ErnestJRadayResume.pdf"}`, basePath);
 
   return (
     <div className="aero-page">
