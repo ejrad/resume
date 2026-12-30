@@ -20,8 +20,9 @@
       "org": "James Madison University Cyber Defense Club · SIEM Management, DFIR, Hardening",
       "dates": "Aug. 2026 – Present",
       "bullets": [
-        "Placed 1st of 21 (MWCCDC Invitational #3) and 3rd of 16 (MWCCDC Invitational #2) defending live competition networks; anticipating competing in WRCCDC Invitational #5 & MACCDC ’27",
-        "Created a Wazuh SIEM deployment setup with 100+ custom detection rules mapped to MITRE ATT&CK techniques across Windows and Linux telemetry with dashboards highlighting network, file integrity, and process monitoring for real-time incident response, utilizing agentic development with custom skills to reduce false positives"
+        "Built a Wazuh SIEM deployment across Windows and Linux with custom dashboards and detection rules mapped to MITRE ATT&CK techniques",
+        "Placed 1st of 21 (MWCCDC Invitational #3) and 3rd of 16 (MWCCDC Invitational #2) defending live competition networks; preparing for MACCDC ’27",
+        "Used Splunk and Velociraptor in early competitions, then completed Wazuh training modules to lead the team’s transition to Wazuh"
       ]
     },
     {
@@ -29,10 +30,9 @@
       "org": "Self-Employed · Monetization, UX, Agentic Programming",
       "dates": "2022 – 2026",
       "bullets": [
-        "Collaborated with international developers to architect and ship revenue-generating Roblox Studio projects",
-        "Optimized in-game UX and monetization funnels using telemetry-driven iteration to improve player conversion and algorithmic visibility",
-        "Built client-server architecture, persistent data stores, and used third-party REST API integrations for live analytics tracking",
-        "Delivered ongoing feature updates, debugging, and production support for client releases"
+        "Delivered ongoing feature updates, debugging, and production support for client releases",
+        "Optimized in-game UX and monetization funnels using data-driven iteration to improve conversion rates and algorithmic performance",
+        "Built client-server architecture, persistent data stores, and used third-party REST API integrations for live analytics tracking"
       ]
     }
   ],
@@ -78,12 +78,6 @@
       "showCommitTicker": true,
       "image": "/images/projects/embedpreview.jpg",
       "imageAlt": "EmbedPreview displaying OpenGraph link previews across Discord, iMessage, Slack, WhatsApp, Instagram, and X"
-    },
-    {
-      "name": "Lexical AAC",
-      "url": "https://github.com/ejrad/LexicalAAC",
-      "blurb": "Open Source · Accessibility — A free, open source AAC application. (Planning, requesting rights from Dynavoxx for their image library.)",
-      "mediaFallback": "planning"
     }
   ],
   "skills": {
@@ -92,13 +86,15 @@
       "Java",
       "JavaScript",
       "HTML/CSS",
-      "Lua/LuaU"
+      "Lua/LuaU",
+      "SQL"
     ],
     "Security & SIEM": [
       "Wazuh",
       "Splunk",
       "Velociraptor",
       "Alert Triage",
+      "MITRE ATT&CK",
       "DFIR",
       "Beginner CTF"
     ],
@@ -141,12 +137,17 @@
     {
       "school": "James Madison University",
       "detail": "Bachelor of Science in Computer Science",
-      "dates": "Aug 2024 – Expected May 2028",
+      "dates": "Aug. 2024 – Expected May 2028",
       "bullets": [
         "Relevant Coursework: Intro to Programming, Advanced Programming, Discrete Structures I & II, Software Engineering, Data Structures, Computer Systems I, Computer Information Systems",
-        "Activities: Cyber Defense Club (CCDC Intrusion Detection & Logging Lead), Boarderline Ski & Snowboard Club",
+        "Activities: Cyber Defense Club (CCDC, Team CTFs), HackTheBox & TryHackMe CTFs, Boarderline Ski & Snowboard Club",
         "CTFs & Competitions: MWCCDC Invitational #3 (1st of 21) & #2 (3rd of 16), Bandit, NSA Codebreaker 2026, Sunshine CTF, PicoCTF/CyLab, HackTheBox & TryHackMe"
       ]
+    },
+    {
+      "school": "Carroll County Community College",
+      "detail": "Dually Enrolled in High School",
+      "dates": "Aug. 2023 – May 2024"
     }
   ]
 }

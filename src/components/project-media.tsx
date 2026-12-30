@@ -1,6 +1,3 @@
-"use client";
-
-import { StatusDot } from "@astryxdesign/core/StatusDot";
 import { assetPath } from "@/lib/assets";
 import type { ParsedProject } from "@/lib/projects";
 
@@ -38,26 +35,9 @@ export function ProjectMedia({
         aria-hidden="true"
       >
         <div className="project-media-chrome">
-          <span className="project-media-status">
-            <StatusDot
-              variant="success"
-              label="Live — currently viewing this portfolio"
-            />
-            <span>LIVE · YOU ARE HERE</span>
-          </span>
           <span className="project-media-route">ejrad.github.io/resume</span>
         </div>
         <div className="project-media-live-stage">
-          <div className="project-media-live-copy">
-            <span className="project-media-kicker">Current Page</span>
-            <span className="project-media-headline">
-              Interactive Portfolio &amp; Live Sync
-            </span>
-            <span className="project-media-sub">
-              You&apos;re viewing this build live right now — WebGL globe,
-              automated THM stats &amp; cached commit feed.
-            </span>
-          </div>
           <svg
             className="project-media-globe-glyph"
             viewBox="0 0 96 96"
@@ -97,37 +77,5 @@ export function ProjectMedia({
     );
   }
 
-  return (
-    <div
-      className="project-card-media project-card-media--planning"
-      aria-hidden="true"
-    >
-      <div className="project-media-chrome">
-        <span className="project-media-status project-media-status--muted">
-          <StatusDot
-            variant="neutral"
-            label="In planning — early concept wireframe"
-          />
-          <span>IN PLANNING · EARLY DESIGN</span>
-        </span>
-        <span className="project-media-route">AAC Symbol Grid</span>
-      </div>
-      <div className="project-media-blueprint">
-        <div className="project-media-aac-grid">
-          <span className="aac-tile aac-tile--accent" />
-          <span className="aac-tile" />
-          <span className="aac-tile" />
-          <span className="aac-tile" />
-          <span className="aac-tile" />
-          <span className="aac-tile aac-tile--accent" />
-          <span className="aac-tile" />
-          <span className="aac-tile" />
-        </div>
-        <span className="project-media-blueprint-note">
-          Interface &amp; symbol-library licensing in progress — UI preview
-          coming soon
-        </span>
-      </div>
-    </div>
-  );
+  return null;
 }

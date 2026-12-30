@@ -580,6 +580,7 @@
 .about-bullets {
   margin: 0;
   padding-left: 1.2rem;
+  list-style: disc;
   color: var(--ink-soft);
   font-size: 0.94rem;
 }
@@ -709,6 +710,7 @@
 .timeline-bullets {
   margin: 0;
   padding-left: 1.1rem;
+  list-style: disc;
   font-size: 0.86rem;
   color: var(--ink-soft);
 }
@@ -817,19 +819,7 @@
 }
 
 .cert-progress-item {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
   padding: 0.9rem 1.05rem;
-}
-
-.cert-progress-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--accent);
-  opacity: 0.85;
-  flex-shrink: 0;
 }
 
 .cert-progress-item h4 {
@@ -1100,8 +1090,7 @@
   border-radius: 6px;
 }
 
-.project-card-media--live,
-.project-card-media--planning {
+.project-card-media--live {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -1109,38 +1098,18 @@
   background:
     linear-gradient(rgba(97, 135, 100, 0.07) 1px, transparent 1px),
     linear-gradient(90deg, rgba(97, 135, 100, 0.07) 1px, transparent 1px),
-    radial-gradient(circle at 82% 58%, rgba(43, 87, 72, 0.34), #172024 74%);
+    radial-gradient(circle at 50% 54%, rgba(43, 87, 72, 0.34), #172024 74%);
   background-size: 22px 22px, 22px 22px, auto;
-}
-
-.project-card-media--planning {
-  background:
-    linear-gradient(rgba(97, 135, 100, 0.06) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(97, 135, 100, 0.06) 1px, transparent 1px),
-    linear-gradient(160deg, rgba(35, 71, 59, 0.24), #172024 78%);
-  background-size: 20px 20px, 20px 20px, auto;
 }
 
 .project-media-chrome {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   gap: 0.5rem;
   font-family: var(--font-mono);
   font-size: 0.68rem;
   letter-spacing: 0.04em;
-  color: var(--ink-soft);
-}
-
-.project-media-status {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  color: var(--accent);
-  font-weight: 600;
-}
-
-.project-media-status--muted {
   color: var(--ink-soft);
 }
 
@@ -1154,79 +1123,17 @@
 .project-media-live-stage {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 0.9rem;
+  justify-content: center;
   margin: auto 0;
   padding: 0.35rem 0;
 }
 
-.project-media-live-copy {
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-  min-width: 0;
-}
-
-.project-media-kicker {
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--accent);
-}
-
-.project-media-headline {
-  font-size: 1rem;
-  font-weight: 700;
-  color: var(--ink);
-  line-height: 1.25;
-}
-
-.project-media-sub {
-  font-size: 0.78rem;
-  line-height: 1.45;
-  color: var(--ink-soft);
-  max-width: 34ch;
-}
-
 .project-media-globe-glyph {
-  width: 78px;
-  height: 78px;
+  width: 108px;
+  height: 108px;
   flex-shrink: 0;
   color: var(--accent);
   opacity: 0.85;
-}
-
-.project-media-blueprint {
-  display: flex;
-  flex-direction: column;
-  gap: 0.6rem;
-  margin: auto 0;
-}
-
-.project-media-aac-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 0.45rem;
-}
-
-.aac-tile {
-  height: 36px;
-  border-radius: 6px;
-  border: 1px dashed rgba(97, 135, 100, 0.45);
-  background: rgba(30, 40, 44, 0.72);
-}
-
-.aac-tile--accent {
-  border-color: rgba(156, 176, 128, 0.55);
-  background: rgba(43, 87, 72, 0.48);
-}
-
-.project-media-blueprint-note {
-  font-family: var(--font-mono);
-  font-size: 0.71rem;
-  color: var(--ink-soft);
-  opacity: 0.88;
 }
 
 .project-card-body {

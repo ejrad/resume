@@ -58,7 +58,6 @@ export function CertificationsSection({
                     key={item.name}
                     className="cyber-card cert-progress-item"
                   >
-                    <span className="cert-progress-dot" aria-hidden="true" />
                     <div>
                       <h4>{item.name}</h4>
                       {item.issuer ? <p>{item.issuer}</p> : null}
