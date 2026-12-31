@@ -58,6 +58,11 @@
           "src": "/images/projects/api-key-honeypot-metrics.png",
           "alt": "Cloudflare D1 metrics showing 764k queries, 51M rows read, 3M rows written, and 2.77 GB storage used",
           "fit": "contain"
+        },
+        {
+          "src": "/images/projects/api-key-honeypot-geo.jpg",
+          "alt": "Cloudflare analytics world map showing 883.27k requests by country led by Singapore, Netherlands, United States, and Kyrgyzstan",
+          "fit": "contain"
         }
       ]
     },
