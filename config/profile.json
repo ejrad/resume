@@ -43,8 +43,23 @@
       "blurb": "Cloudflare Workers · D1 · JavaScript · SQL · Workers AI — Dec 2026. OpenAI-compatible honeypot targeting LLM API key scrapers and autonomous agent harnesses, logging 500k+ requests and full operator context to D1.",
       "showCommitTicker": true,
       "featured": true,
-      "image": "/images/projects/api-key-honeypot.png",
-      "imageAlt": "Cloudflare D1 query results showing intercepted API key honeypot requests across agent harnesses"
+      "images": [
+        {
+          "src": "/images/projects/api-key-honeypot.png",
+          "alt": "Cloudflare D1 query results showing intercepted API key honeypot requests across agent harnesses",
+          "fit": "contain"
+        },
+        {
+          "src": "/images/projects/api-key-honeypot-webhook.png",
+          "alt": "Discord webhook alert capturing an intercepted agent harness request",
+          "fit": "contain"
+        },
+        {
+          "src": "/images/projects/api-key-honeypot-abuse.png",
+          "alt": "Discord abuse-detection alert blocking a jailbreak and code-generation probe",
+          "fit": "contain"
+        }
+      ]
     },
     {
       "name": "CCDC Wazuh IDS Deployment Setup",

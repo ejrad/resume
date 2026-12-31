@@ -1066,6 +1066,114 @@
   aspect-ratio: 21 / 9;
 }
 
+/* ── Project Image Carousel ────────────────────────────── */
+
+.project-carousel {
+  position: relative;
+  overflow: hidden;
+}
+
+.project-carousel-track {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  transition: transform 360ms var(--ease-out-expo);
+}
+
+.project-carousel-slide {
+  flex: 0 0 100%;
+  width: 100%;
+  height: 100%;
+}
+
+.project-carousel-slide--contain {
+  padding: 0.75rem 3.25rem 2rem;
+  background: radial-gradient(
+    circle at 50% 45%,
+    rgba(43, 87, 72, 0.28),
+    #161f23 82%
+  );
+}
+
+.project-carousel-slide--contain img {
+  object-fit: contain;
+  object-position: center;
+  border-radius: 6px;
+}
+
+.project-carousel-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: rgba(30, 40, 44, 0.85);
+  color: var(--ink);
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  transition:
+    background-color 140ms ease-out,
+    border-color 140ms ease-out,
+    transform 140ms var(--ease-out-expo);
+}
+
+.project-carousel-btn--prev {
+  left: 0.75rem;
+}
+
+.project-carousel-btn--next {
+  right: 0.75rem;
+}
+
+.project-carousel-btn:hover {
+  background: var(--surface);
+  border-color: var(--accent);
+}
+
+.project-carousel-btn:active {
+  transform: translateY(-50%) scale(0.95);
+}
+
+.project-carousel-dots {
+  position: absolute;
+  left: 50%;
+  bottom: 0.6rem;
+  transform: translateX(-50%);
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.28rem 0.55rem;
+  border-radius: 999px;
+  background: rgba(30, 40, 44, 0.78);
+  border: 1px solid var(--border-soft);
+  backdrop-filter: blur(6px);
+}
+
+.project-carousel-dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(197, 211, 180, 0.35);
+  cursor: pointer;
+  transition:
+    width 200ms var(--ease-out-expo),
+    background-color 160ms ease-out;
+}
+
+.project-carousel-dot.is-active {
+  width: 20px;
+  background: var(--accent);
+}
+
 .project-card-media {
   position: relative;
   width: 100%;
@@ -1466,6 +1574,9 @@
   .thm-stats li,
   .project-card,
   .project-card-link,
+  .project-carousel-track,
+  .project-carousel-btn,
+  .project-carousel-dot,
   .room-list li {
     transition: none !important;
   }

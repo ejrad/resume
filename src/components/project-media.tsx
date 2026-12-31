@@ -1,3 +1,4 @@
+import { ProjectCarousel } from "@/components/project-carousel";
 import { assetPath } from "@/lib/assets";
 import type { ParsedProject } from "@/lib/projects";
 
@@ -8,6 +9,16 @@ export function ProjectMedia({
   project: ParsedProject;
   basePath: string;
 }) {
+  if (project.images && project.images.length > 0) {
+    return (
+      <ProjectCarousel
+        images={project.images}
+        name={project.name}
+        basePath={basePath}
+      />
+    );
+  }
+
   if (project.image) {
     const isContain = project.imageFit === "contain";
     return (

@@ -5,6 +5,12 @@ export type Experience = {
   bullets: string[];
 };
 
+export type ProjectImage = {
+  src: string;
+  alt?: string;
+  fit?: "cover" | "contain";
+};
+
 export type Project = {
   name: string;
   url: string;
@@ -15,6 +21,7 @@ export type Project = {
   image?: string;
   imageAlt?: string;
   imageFit?: "cover" | "contain";
+  images?: ProjectImage[];
   mediaFallback?: "live-site" | "planning";
 };
 
