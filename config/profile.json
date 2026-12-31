@@ -53,6 +53,11 @@
           "src": "/images/projects/api-key-honeypot-alerts.png",
           "alt": "Discord abuse-detection and agent-harness hit webhook alerts captured by the API key honeypot",
           "fit": "contain"
+        },
+        {
+          "src": "/images/projects/api-key-honeypot-metrics.png",
+          "alt": "Cloudflare D1 metrics showing 764k queries, 51M rows read, 3M rows written, and 2.77 GB storage used",
+          "fit": "contain"
         }
       ]
     },
