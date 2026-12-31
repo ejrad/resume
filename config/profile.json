@@ -55,13 +55,6 @@
       "imageFit": "contain"
     },
     {
-      "name": "Live Portfolio & Resume",
-      "url": "https://github.com/ejrad/resume",
-      "blurb": "Next.js · Three.js · GitHub Actions — 2026. Cyber portfolio & live resume featuring automated daily TryHackMe room syncing, live GitHub commit monitoring, and an interactive WebGL globe.",
-      "showCommitTicker": true,
-      "mediaFallback": "live-site"
-    },
-    {
       "name": "StringTheories",
       "url": "https://ejrad.github.io/StringTheories/",
       "repoUrl": "https://github.com/ejrad/StringTheories",
