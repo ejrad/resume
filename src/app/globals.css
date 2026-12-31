@@ -1266,22 +1266,6 @@
   padding: 1.15rem 1.25rem 1.25rem;
 }
 
-/* Elevate hovered card smoothly into the foreground on fine-pointer devices */
-@media (hover: hover) and (pointer: fine) {
-  .project-card:hover,
-  .project-card:focus-within {
-    z-index: 20;
-    background: #232f34;
-    border-color: rgba(175, 194, 149, 0.65);
-    box-shadow:
-      0 28px 60px -12px rgba(0, 0, 0, 0.62),
-      0 12px 24px -8px rgba(0, 0, 0, 0.38),
-      0 0 0 1px rgba(156, 176, 128, 0.22),
-      inset 0 1px 0 rgba(242, 246, 238, 0.16);
-    transform: translate3d(0, -10px, 0) scale(1.05);
-  }
-}
-
 .project-card-top {
   display: flex;
   align-items: baseline;
