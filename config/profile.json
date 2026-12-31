@@ -50,13 +50,8 @@
           "fit": "contain"
         },
         {
-          "src": "/images/projects/api-key-honeypot-webhook.png",
-          "alt": "Discord webhook alert capturing an intercepted agent harness request",
-          "fit": "contain"
-        },
-        {
-          "src": "/images/projects/api-key-honeypot-abuse.png",
-          "alt": "Discord abuse-detection alert blocking a jailbreak and code-generation probe",
+          "src": "/images/projects/api-key-honeypot-alerts.png",
+          "alt": "Discord abuse-detection and agent-harness hit webhook alerts captured by the API key honeypot",
           "fit": "contain"
         }
       ]
