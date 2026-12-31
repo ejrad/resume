@@ -1063,7 +1063,8 @@
 }
 
 .project-card--featured .project-card-media {
-  aspect-ratio: 21 / 9;
+  aspect-ratio: auto;
+  height: clamp(220px, 28vw, 310px);
 }
 
 /* ── Project Image Carousel ────────────────────────────── */
