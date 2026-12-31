@@ -40,7 +40,7 @@
     {
       "name": "API Key Honeypot",
       "url": "https://github.com/ejrad/api-key-honeypot",
-      "blurb": "Cloudflare Workers · D1 · JavaScript · SQL · Workers AI — Dec 2026. Honeypot seeded with canary API keys in public GitHub Gists, capturing 500k+ requests across 60+ agent harnesses to track stolen-key abuse and key-laundering relays while defending against retaliatory flooding, prompt extraction, and resource exhaustion.",
+      "blurb": "Cloudflare Workers · D1 · JavaScript · SQL · Workers AI — Dec 2026. Honeypot seeded with canary API keys in public GitHub Gists, capturing 500k+ requests across 60+ agent harnesses to track stolen-key abuse and key-laundering relays while defending against retaliatory flooding, prompt extraction, jailbreaking, and resource exhaustion.",
       "showCommitTicker": true,
       "featured": true,
       "images": [
