@@ -1134,6 +1134,25 @@
   border-radius: 0;
 }
 
+.project-carousel-counter {
+  position: absolute;
+  top: 0.65rem;
+  right: 0.65rem;
+  z-index: 3;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+  background: rgba(22, 31, 35, 0.88);
+  border: 1px solid rgba(156, 176, 128, 0.55);
+  border-radius: 999px;
+  padding: 0.2rem 0.58rem;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+
 .project-carousel-btn {
   position: absolute;
   top: 50%;
@@ -1142,69 +1161,98 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 36px;
-  height: 36px;
+  width: 40px;
+  height: 40px;
   border-radius: 999px;
-  border: 1px solid var(--border);
-  background: rgba(30, 40, 44, 0.85);
-  color: var(--ink);
+  border: 1.5px solid rgba(156, 176, 128, 0.75);
+  background: rgba(22, 31, 35, 0.9);
+  color: var(--accent);
   cursor: pointer;
   backdrop-filter: blur(6px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.48);
   transition:
     background-color 140ms ease-out,
     border-color 140ms ease-out,
+    color 140ms ease-out,
     transform 140ms var(--ease-out-expo);
 }
 
 .project-carousel-btn--prev {
-  left: 0.75rem;
+  left: 0.7rem;
 }
 
 .project-carousel-btn--next {
-  right: 0.75rem;
+  right: 0.7rem;
 }
 
 .project-carousel-btn:hover {
-  background: var(--surface);
+  background: var(--accent);
   border-color: var(--accent);
+  color: #1e282c;
 }
 
 .project-carousel-btn:active {
-  transform: translateY(-50%) scale(0.95);
+  transform: translateY(-50%) scale(0.94);
 }
 
 .project-carousel-dots {
   position: absolute;
   left: 50%;
-  bottom: 0.6rem;
+  bottom: 0.65rem;
   transform: translateX(-50%);
   z-index: 3;
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  padding: 0.28rem 0.55rem;
+  padding: 0.34rem 0.62rem;
   border-radius: 999px;
-  background: rgba(30, 40, 44, 0.78);
-  border: 1px solid var(--border-soft);
+  background: rgba(22, 31, 35, 0.88);
+  border: 1px solid rgba(156, 176, 128, 0.45);
   backdrop-filter: blur(6px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
 }
 
 .project-carousel-dot {
-  width: 8px;
-  height: 8px;
+  position: relative;
+  overflow: hidden;
+  width: 9px;
+  height: 9px;
   padding: 0;
   border: 0;
   border-radius: 999px;
   background: rgba(197, 211, 180, 0.35);
   cursor: pointer;
   transition:
-    width 200ms var(--ease-out-expo),
+    width 220ms var(--ease-out-expo),
     background-color 160ms ease-out;
 }
 
 .project-carousel-dot.is-active {
-  width: 20px;
+  width: 28px;
+  background: rgba(156, 176, 128, 0.32);
+}
+
+.project-carousel-dot.is-active::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
   background: var(--accent);
+  transform-origin: left center;
+  transform: scaleX(1);
+}
+
+.project-carousel-dot.is-active.is-playing::after {
+  animation: carousel-progress 5500ms linear forwards;
+}
+
+@keyframes carousel-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
 }
 
 .project-card-media {
@@ -1567,6 +1615,7 @@
   .resume-wipe,
   .resume-page,
   .room-list li,
+  .project-carousel-dot.is-active.is-playing::after,
   .aero-ticker-track--scrolling {
     animation: none !important;
   }

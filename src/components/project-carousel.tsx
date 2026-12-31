@@ -1,9 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState, type KeyboardEvent } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { assetPath } from "@/lib/assets";
 import type { ProjectImage } from "@/lib/types";
+
+const AUTO_ADVANCE_MS = 5500;
 
 export function ProjectCarousel({
   images,
@@ -15,10 +17,35 @@ export function ProjectCarousel({
   basePath: string;
 }) {
   const [index, setIndex] = useState(0);
+  const [paused, setPaused] = useState(false);
   const count = images.length;
 
   const prev = () => setIndex((i) => (i - 1 + count) % count);
   const next = () => setIndex((i) => (i + 1) % count);
+
+  useEffect(() => {
+    if (count <= 1 || paused) return;
+    const prefersReduced =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReduced) return;
+
+    const id = window.setTimeout(() => {
+      setIndex((i) => (i + 1) % count);
+    }, AUTO_ADVANCE_MS);
+
+    return () => window.clearTimeout(id);
+  }, [index, paused, count]);
+
+  const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
+    if (e.key === "ArrowLeft") {
+      e.preventDefault();
+      prev();
+    } else if (e.key === "ArrowRight") {
+      e.preventDefault();
+      next();
+    }
+  };
 
   return (
     <div
@@ -26,6 +53,12 @@ export function ProjectCarousel({
       role="region"
       aria-roledescription="carousel"
       aria-label={`${name} screenshots`}
+      tabIndex={count > 1 ? 0 : undefined}
+      onKeyDown={count > 1 ? onKeyDown : undefined}
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onFocus={() => setPaused(true)}
+      onBlur={() => setPaused(false)}
     >
       <div
         className="project-carousel-track"
@@ -54,13 +87,17 @@ export function ProjectCarousel({
 
       {count > 1 ? (
         <>
+          <span className="project-carousel-counter" aria-live="polite">
+            {index + 1} / {count}
+          </span>
+
           <button
             type="button"
             className="project-carousel-btn project-carousel-btn--prev"
             onClick={prev}
             aria-label="Previous screenshot"
           >
-            <ChevronLeft size={18} aria-hidden="true" />
+            <ChevronLeft size={20} strokeWidth={2.4} aria-hidden="true" />
           </button>
           <button
             type="button"
@@ -68,9 +105,14 @@ export function ProjectCarousel({
             onClick={next}
             aria-label="Next screenshot"
           >
-            <ChevronRight size={18} aria-hidden="true" />
+            <ChevronRight size={20} strokeWidth={2.4} aria-hidden="true" />
           </button>
-          <div className="project-carousel-dots" role="tablist" aria-label="Choose screenshot">
+
+          <div
+            className="project-carousel-dots"
+            role="tablist"
+            aria-label="Choose screenshot"
+          >
             {images.map((img, i) => (
               <button
                 key={img.src}
@@ -78,7 +120,7 @@ export function ProjectCarousel({
                 role="tab"
                 aria-selected={i === index}
                 aria-label={`Screenshot ${i + 1} of ${count}`}
-                className={`project-carousel-dot${i === index ? " is-active" : ""}`}
+                className={`project-carousel-dot${i === index ? " is-active" : ""}${i === index && !paused ? " is-playing" : ""}`}
                 onClick={() => setIndex(i)}
               />
             ))}
