@@ -1098,7 +1098,7 @@
   );
 }
 
-.project-carousel-slide--contain img {
+.project-card-media .project-carousel-slide--contain img {
   width: auto;
   height: 100%;
   max-width: 100%;
