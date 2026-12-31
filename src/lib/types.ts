@@ -11,6 +11,7 @@ export type Project = {
   repoUrl?: string;
   blurb: string;
   showCommitTicker?: boolean;
+  featured?: boolean;
   image?: string;
   imageAlt?: string;
   imageFit?: "cover" | "contain";

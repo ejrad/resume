@@ -1,4 +1,12 @@
 {
+  "https://github.com/ejrad/api-key-honeypot": {
+    "sha": "1135f4c19094cff4974a690f8771a9dcc3a7c793241dfe9028ab4f9bc82b29c2",
+    "shortSha": "1135f4c",
+    "message": "Dedupe body text to save storage space",
+    "date": "2026-12-31T20:15:43Z",
+    "url": "https://github.com/ejrad/api-key-honeypot/commit/1135f4c19094cff4974a690f8771a9dcc3a7c793241dfe9028ab4f9bc82b29c2",
+    "authorName": "EJ Raday"
+  },
   "https://github.com/ejrad/shortandmemorablerepositoryname": {
     "sha": "613d492d5832fc58c74b2fbbbb800170ff61ea60",
     "shortSha": "613d492",
@@ -13,14 +21,6 @@
     "message": "Added expanding folders of codeblocks from markdown files",
     "date": "2026-11-27T08:37:58Z",
     "url": "https://github.com/ejrad/PasteLibrary/commit/f353afe7c782e49312a68bf8608316c2a6994350",
-    "authorName": "EJ Raday"
-  },
-  "https://github.com/ejrad/resume": {
-    "sha": "df19cd86c6eeea6c138cb704782a9ed181d50f6f",
-    "shortSha": "df19cd8",
-    "message": "Updated resume and site",
-    "date": "2026-12-30T00:18:43Z",
-    "url": "https://github.com/ejrad/resume/commit/df19cd86c6eeea6c138cb704782a9ed181d50f6f",
     "authorName": "EJ Raday"
   },
   "https://github.com/ejrad/StringTheories": {

@@ -38,6 +38,15 @@
   ],
   "projects": [
     {
+      "name": "API Key Honeypot",
+      "url": "https://github.com/ejrad/api-key-honeypot",
+      "blurb": "Cloudflare Workers · D1 · JavaScript · SQL · Workers AI — Dec 2026. OpenAI-compatible honeypot targeting LLM API key scrapers and autonomous agent harnesses, logging 500k+ requests and full operator context to D1.",
+      "showCommitTicker": true,
+      "featured": true,
+      "image": "/images/projects/api-key-honeypot.png",
+      "imageAlt": "Cloudflare D1 query results showing intercepted API key honeypot requests across agent harnesses"
+    },
+    {
       "name": "CCDC Wazuh IDS Deployment Setup",
       "url": "https://github.com/ejrad/shortandmemorablerepositoryname",
       "blurb": "Wazuh · Logging · SIEM Management — 2026. Automated Wazuh SIEM/IDS deployment with 100+ custom MITRE ATT&CK detection rules across Windows and Linux telemetry for CCDC environments.",

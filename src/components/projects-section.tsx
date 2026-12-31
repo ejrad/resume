@@ -45,7 +45,10 @@ export function ProjectsSection({
                 (project.url.includes("github.com") ? project.url : null);
 
               return (
-                <li key={project.name} className="project-card">
+                <li
+                  key={project.name}
+                  className={`project-card${project.featured ? " project-card--featured" : ""}`}
+                >
                   <ProjectMedia project={project} basePath={basePath} />
 
                   <div className="project-card-body">
