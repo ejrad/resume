@@ -1,10 +1,10 @@
 {
   "https://github.com/ejrad/api-key-honeypot": {
-    "sha": "0143538127436efd9a89197dae5f2f664d90a7ec0eea116746b62de7a3cbe53e",
-    "shortSha": "0143538",
-    "message": "Add more believable refusal responses to prompt guard",
-    "date": "2027-01-01T01:05:10Z",
-    "url": "https://github.com/ejrad/api-key-honeypot/commit/0143538127436efd9a89197dae5f2f664d90a7ec0eea116746b62de7a3cbe53e",
+    "sha": "e405c92be063500ab80eb972b998ea98dbbc236e31eeabde66fe51d69bb5ce93",
+    "shortSha": "e405c92",
+    "message": "Add Attacker/Bounty classification to datasette, autogist calls gen-bait, gen-bait updated to upload itself",
+    "date": "2027-01-01T21:36:52Z",
+    "url": "https://github.com/ejrad/api-key-honeypot/commit/e405c92be063500ab80eb972b998ea98dbbc236e31eeabde66fe51d69bb5ce93",
     "authorName": "EJ Raday"
   },
   "https://github.com/ejrad/shortandmemorablerepositoryname": {
