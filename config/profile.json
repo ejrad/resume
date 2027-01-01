@@ -47,22 +47,30 @@
         {
           "src": "/images/projects/api-key-honeypot.png",
           "alt": "Cloudflare D1 query results showing intercepted API key honeypot requests across agent harnesses",
-          "fit": "contain"
+          "fit": "contain",
+          "width": 1557,
+          "height": 770
         },
         {
           "src": "/images/projects/api-key-honeypot-alerts.png",
           "alt": "Discord abuse-detection and agent-harness hit webhook alerts captured by the API key honeypot",
-          "fit": "contain"
+          "fit": "contain",
+          "width": 1771,
+          "height": 729
         },
         {
           "src": "/images/projects/api-key-honeypot-metrics.png",
           "alt": "Cloudflare D1 metrics showing 764k queries, 51M rows read, 3M rows written, and 2.77 GB storage used",
-          "fit": "contain"
+          "fit": "contain",
+          "width": 1585,
+          "height": 615
         },
         {
           "src": "/images/projects/api-key-honeypot-geo.jpg",
           "alt": "Cloudflare analytics world map showing 883.27k requests by country led by Singapore, Netherlands, United States, and Kyrgyzstan",
-          "fit": "contain"
+          "fit": "contain",
+          "width": 1368,
+          "height": 672
         }
       ]
     },

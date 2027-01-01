@@ -9,6 +9,8 @@ export type ProjectImage = {
   src: string;
   alt?: string;
   fit?: "cover" | "contain";
+  width?: number;
+  height?: number;
 };
 
 export type Project = {
@@ -22,7 +24,6 @@ export type Project = {
   imageAlt?: string;
   imageFit?: "cover" | "contain";
   images?: ProjectImage[];
-  mediaFallback?: "live-site" | "planning";
 };
 
 export type Certification = {

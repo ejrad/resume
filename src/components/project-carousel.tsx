@@ -1,11 +1,12 @@
 "use client";
 
-import { useEffect, useState, type KeyboardEvent } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent, type TouchEvent } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { assetPath } from "@/lib/assets";
 import type { ProjectImage } from "@/lib/types";
 
 const AUTO_ADVANCE_MS = 5500;
+const SWIPE_THRESHOLD_PX = 40;
 
 export function ProjectCarousel({
   images,
@@ -18,6 +19,7 @@ export function ProjectCarousel({
 }) {
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
+  const touchStartRef = useRef<{ x: number; y: number } | null>(null);
   const count = images.length;
 
   const prev = () => setIndex((i) => (i - 1 + count) % count);
@@ -47,6 +49,27 @@ export function ProjectCarousel({
     }
   };
 
+  const onTouchStart = (e: TouchEvent<HTMLDivElement>) => {
+    if (count <= 1 || e.touches.length !== 1) return;
+    touchStartRef.current = {
+      x: e.touches[0].clientX,
+      y: e.touches[0].clientY,
+    };
+  };
+
+  const onTouchEnd = (e: TouchEvent<HTMLDivElement>) => {
+    const start = touchStartRef.current;
+    touchStartRef.current = null;
+    if (!start || count <= 1 || e.changedTouches.length !== 1) return;
+    const dx = e.changedTouches[0].clientX - start.x;
+    const dy = e.changedTouches[0].clientY - start.y;
+    if (Math.abs(dx) < SWIPE_THRESHOLD_PX || Math.abs(dx) <= Math.abs(dy)) {
+      return;
+    }
+    if (dx < 0) next();
+    else prev();
+  };
+
   return (
     <div
       className="project-card-media project-carousel"
@@ -55,6 +78,8 @@ export function ProjectCarousel({
       aria-label={`${name} screenshots`}
       tabIndex={count > 1 ? 0 : undefined}
       onKeyDown={count > 1 ? onKeyDown : undefined}
+      onTouchStart={onTouchStart}
+      onTouchEnd={onTouchEnd}
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}
@@ -76,6 +101,8 @@ export function ProjectCarousel({
               <img
                 src={assetPath(img.src, basePath)}
                 alt={img.alt || `${name} screenshot ${i + 1}`}
+                width={img.width}
+                height={img.height}
                 loading={i === 0 ? "eager" : "lazy"}
                 decoding="async"
                 draggable={false}
@@ -87,7 +114,10 @@ export function ProjectCarousel({
 
       {count > 1 ? (
         <>
-          <span className="project-carousel-counter" aria-live="polite">
+          <span
+            className="project-carousel-counter"
+            aria-live={paused ? "polite" : "off"}
+          >
             {index + 1} / {count}
           </span>
 
@@ -110,19 +140,20 @@ export function ProjectCarousel({
 
           <div
             className="project-carousel-dots"
-            role="tablist"
+            role="group"
             aria-label="Choose screenshot"
           >
             {images.map((img, i) => (
               <button
                 key={img.src}
                 type="button"
-                role="tab"
-                aria-selected={i === index}
+                aria-current={i === index ? "true" : undefined}
                 aria-label={`Screenshot ${i + 1} of ${count}`}
                 className={`project-carousel-dot${i === index ? " is-active" : ""}${i === index && !paused ? " is-playing" : ""}`}
                 onClick={() => setIndex(i)}
-              />
+              >
+                <span className="project-carousel-dot-track" aria-hidden="true" />
+              </button>
             ))}
           </div>
         </>
