@@ -1,10 +1,10 @@
 {
   "https://github.com/ejrad/api-key-honeypot": {
-    "sha": "e405c92be063500ab80eb972b998ea98dbbc236e31eeabde66fe51d69bb5ce93",
-    "shortSha": "e405c92",
-    "message": "Add Attacker/Bounty classification to datasette, autogist calls gen-bait, gen-bait updated to upload itself",
-    "date": "2027-01-01T21:36:52Z",
-    "url": "https://github.com/ejrad/api-key-honeypot/commit/e405c92be063500ab80eb972b998ea98dbbc236e31eeabde66fe51d69bb5ce93",
+    "sha": "3244e1d374386bc9150d1445749c9d2ed817f90885d07866369d4a88247d58da",
+    "shortSha": "3244e1d",
+    "message": "Loosened prompt guard, re-allowed code generation through worker with caps",
+    "date": "2027-01-02T04:02:51Z",
+    "url": "https://github.com/ejrad/api-key-honeypot/commit/3244e1d374386bc9150d1445749c9d2ed817f90885d07866369d4a88247d58da",
     "authorName": "EJ Raday"
   },
   "https://github.com/ejrad/shortandmemorablerepositoryname": {
